@@ -375,6 +375,11 @@
           margin-top: 8px;
         }
       }
+      #macro .step .big {
+        display: block;
+        color: var(--gold);
+        font-weight: 650;
+      }
     </style>
   </head>
   <body>
@@ -1579,7 +1584,7 @@
       const profiles = {
         dive: "Akali Alistar Ambessa Amumu Briar Camille Diana Ekko Elise Evelynn Fiddlesticks Fizz Galio Gragas Hecarim Irelia JarvanIV Jax Kassadin Katarina Kayn Khazix Kled Leblanc LeeSin Leona Malphite MasterYi MonkeyKing Naafiri Nautilus Nocturne Pantheon Qiyana Rakan RekSai Rell Rengar Riven Sejuani Shyvana Talon Vi Viego Volibear Warwick XinZhao Yasuo Yone Zac Zed",
         poke: "Caitlyn Ezreal Hwei Jayce Jhin Karma KogMaw Lux Mel Nidalee Seraphine Varus Velkoz Xerath Ziggs Zoe Zyra",
-        heal: "Aatrox Briar DrMundo Fiora Illaoi Maokai Nami Olaf Rhaast RedKayn Renekton Senna Seraphine Sona Soraka Swain Sylas Taric Vladimir Volibear Warwick Yuumi Zaahen",
+        heal: "Aatrox Briar DrMundo Fiora Illaoi Maokai Nami Olaf Renekton Senna Seraphine Sona Soraka Swain Sylas Taric Vladimir Volibear Warwick Yuumi Zaahen",
         guard:
           "Braum Ivern Janna Lulu Milio Nami Renata TahmKench Taric Thresh Zilean",
         engage:
@@ -1758,18 +1763,19 @@
           );
         $("summary").textContent =
           (dives.length
-            ? "Entrada de " + names(dives.slice(0, 2))
+            ? "Guarda tu salida contra " + names(dives.slice(0, 2))
             : poke.length
-              ? "Desgaste de " + names(poke.slice(0, 2))
+              ? "Evita el desgaste de " + names(poke.slice(0, 2))
               : front.length
-                ? "Primera línea de " + names(front.slice(0, 2))
+                ? "Pega desde rango contra " + names(front.slice(0, 2))
                 : enemies.length
                   ? "Objetivo seguro primero"
                   : "Draft abierto") +
           " · " +
           { ahead: "Con ventaja", even: "Igualado", behind: "Por detrás" }[
             state
-          ];
+          ] +
+          (champ ? " · " + champ.plans[state][0] : "");
         $("reason").textContent =
           pick === "Jinx"
             ? has("guard", support)
