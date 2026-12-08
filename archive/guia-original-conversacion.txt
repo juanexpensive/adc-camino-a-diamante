@@ -1,0 +1,1801 @@
+
+A ver, te voy a contar qué es exactamente lo que quiero. Estoy buscando la manera de hacer una especie de guía para el LOL, ¿vale? La idea sería hacer, o sea yo ahora mismo soy como platino esmeralda más o menos, quizá incluso oro. Llevo mucho tiempo sin jugar, mi pico fue esmeralda 2, creo, hace como tres años quizá o dos años. Y bueno estoy intentando mirar porque bueno, me gustaría volver a llegar a ese nivel y me gustaría tocar diamante, básicamente. Me gustaría llegar a diamante. ¿Para eso qué? Pues mira, pues lo que estoy buscando es una manera consistente y estable de jugar. Es decir, tener pues una serie, unas champion pool que consideres que con esa puedo llegar a diamante con un plan, es decir, tener para cada personaje un plan de qué es lo que tendría que estar ocurriendo en cada caso. Es decir, en el momento en el que voy bien, voy neutro o voy mal, ¿no? O algo así. Estrategias que debo de tener, supports que debo priorizar, mentalidad que debo de tener, cómo afrontar partidas en los que, yo qué sé, hay muchos asesinos, qué es lo que debo evitar, reglas de oro que debería mantener, ¿no? Pues mira, si no sabes hacer nada, si haces esto, pues bueno, de manera consistente subirás, ¿no? Bueno, pues entonces quiero eso, como una especie de guía que incluya todo eso. Tiene que incluir bastante. Quiero que busques, bueno, pues recomendaciones y me pases toda la información posible, bueno, de cómo hacer eso para el rol de AD Carry, ¿vale? Para el rol de AD Carry. Por ejemplo, también ten en cuenta si juegas duo queue, pues prueba esto, no sé qué. Quiero que seas muy ambicioso, quiero que busques mucha información. Tómate tu tiempo para dar la mejor guía posible para que eso, para que yo pueda afrontar las partidas y de manera consistente pues poder ganarlas, ¿no? No sé si esto te vendrá bien, pero bueno te voy a contar un poco cómo juego yo normalmente. Solo soy una persona que durante mucho tiempo me pasó que hacía poco daño. Podía ir bien en KDA, pero hacía poco daño. Y yo creo que eso es porque me metía poco en peleas o llegaba tarde o me da miedo. Supongo que así, más o menos como jugaba. En la fase de líneas nunca me he sentido cómodo. No me siento que juegue bien. Creo que hay muchos matchups que pierdo que en teoría debería ganar. Y la itemización lo que suelo hacer siempre es lo que me diga PGG y ya está, ¿no? No pienso más de eso. No sé si a lo mejor, mira, pues tienes que tener en cuenta este ítem viene muy bien contra este o cualquier cosa. Entonces eso, quiero que te mantengas como en reglas de oro de manera consistente y que pueda llegar a ser diamante con eso
+Guía ADC: de Oro/Platino a Diamante
+Objetivo: convertirte en un ADC consistente, capaz de generar ventajas, recuperarse de malas fases de líneas y tener un impacto real en las partidas.
+
+Voy a plantear esta guía como un manual que puedas consultar antes de jugar, durante la selección de campeón y después de cada partida. No quiero que dependa exclusivamente del meta ni de que tengas un buen support.
+
+Por tu pico de Esmeralda II, no considero que debas aprender el juego desde cero. Tu problema parece estar más relacionado con la calidad y consistencia de tus decisiones.
+
+1. Qué tipo de ADC debes convertirte
+Por lo que me cuentas, hay cinco problemas que debemos corregir:
+
+Problema
+
+Objetivo
+
+Buen KDA, pero poco daño
+
+Aprender a identificar ventanas de agresividad.
+
+Inseguridad en fase de líneas
+
+Entrar con un plan definido para cada matchup.
+
+Llegar tarde a las peleas
+
+Anticipar cuándo y dónde se va a luchar.
+
+Perder matchups favorables
+
+Entender rangos, habilidades, oleadas y power spikes.
+
+Copiar builds de OP.GG
+
+Aprender a adaptar los objetos a cada partida.
+
+Tu objetivo no debe ser simplemente morir menos. Probablemente ya tengas suficientemente desarrollado ese instinto.
+
+Debes aprender a jugar al límite de tu zona de seguridad, no en el centro de ella.
+
+El equilibrio que debe buscar un ADC
+
+Un ADC que termina 5/1/6 no necesariamente ha jugado mejor que uno que termina 8/4/12. Importa cuánto daño útil ha realizado, qué objetivos ha conseguido y en qué momentos ha muerto.
+
+La pregunta que debes hacerte constantemente es: ¿estoy haciendo todo el daño que podría hacer sin asumir un riesgo innecesario?
+
+2. La champion pool que utilizaría para llegar a Diamante
+A fecha del 6 de diciembre de 2026, el parche activo es el 26.23. El 26.24 está previsto para el 9 de diciembre. No construiría tu champion pool alrededor de una tier list que cambiará cada pocas semanas. 
+
+leagueoflegends.com
++1
+
+Elegiría tres campeones que cubran diferentes situaciones, sean relativamente accesibles mecánicamente y te permitan concentrarte en aprender el rol.
+
+The 31 Hottest 'League Of Legends' Champions, Ranked By Fans
+Jinx — Main principal
+60 % de tus partidas
+Daño sostenido, escalado, asedio de torres y capacidad para destrozar teamfights. Te obligará a mejorar tu posicionamiento y participación en peleas.
+
+The 31 Hottest 'League Of Legends' Champions, Ranked By Fans
+Ashe — Alternativa generalista
+25 % de tus partidas
+Presión en línea, control de enemigos, iniciación y visión. Puede aportar mucho incluso cuando va por detrás.
+
+롤, 최초의 듀오 챔피언 ‘자야’와 ‘라칸’ 공개 - 게임조선
+Xayah — Respuesta al dive
+15 % de tus partidas
+Autoprotección, daño sostenido y herramientas para castigar a asesinos y luchadores que intenten saltar sobre ti.
+
+Los porcentajes son una propuesta de entrenamiento, no estadísticas de rendimiento.
+
+¿Por qué estos tres?
+Característica
+
+Jinx
+
+Ashe
+
+Xayah
+
+Escalado
+
+Excelente
+
+Bueno
+
+Muy bueno
+
+Utilidad cuando va mal
+
+Media
+
+Excelente
+
+Media
+
+Autoprotección
+
+Baja
+
+Media
+
+Alta
+
+Presión en línea
+
+Media
+
+Alta
+
+Situacional
+
+Contra tanques
+
+Excelente
+
+Buena
+
+Buena
+
+Contra dive
+
+Baja
+
+Media-baja
+
+Excelente
+
+Dificultad mecánica
+
+Baja-media
+
+Baja-media
+
+Media
+
+Jinx, además, presenta buenos resultados en las estadísticas del parche actual. Skill Capped recoge aproximadamente un 51,2 % de victorias en su conjunto de datos. 
+
+Skill Capped Builds
++1
+
+No empezaría con Ezreal, Kai'Sa, Vayne, Kalista, Aphelios o Draven, aunque sean perfectamente válidos para subir. Añaden exigencias mecánicas o patrones de juego particulares que pueden distraerte de los problemas que necesitas solucionar.
+
+Tampoco utilizaría inicialmente Jhin como main: su cadencia de disparo es muy particular y quiero que desarrolles especialmente el daño sostenido y el kiting.
+
+Qué campeón seleccionar en cada partida
+Selector de campeón
+Utilízalo como referencia durante la selección.
+Composición enemiga
+
+Equilibrada
+
+Muchos asesinos o campeones de dive
+
+Mucho rango y poke
+Tu support
+
+Desconocido o mago
+
+Lulu, Milio, Janna u otro encantador
+
+Nautilus, Leona, Thresh, etc.
+
+Rakan
+Qué necesita tu equipo
+
+Composición equilibrada
+
+Capacidad de iniciación
+
+Daño sostenido contra tanques
+Elección orientativa
+Ashe
+Aprovecha tu rango, ralentizaciones y capacidad de generar oportunidades con la definitiva.
+El selector es una simplificación. Tu dominio de un campeón siempre tendrá más importancia que una pequeña ventaja teórica en la selección.
+
+3. Las 20 reglas de oro del ADC
+Si tuvieras que quedarte únicamente con un apartado de toda la guía, sería este.
+
+01
+
+Juega un máximo de tres campeones.
+
+No cambies de main por perder dos partidas.
+
+02
+
+No regales oleadas por peleas aleatorias.
+
+Una kill hipotética no compensa automáticamente el oro y la experiencia garantizados.
+
+03
+
+Identifica quién puede matarte.
+
+Antes de cada pelea, no después.
+
+04
+
+Ataca al objetivo accesible más seguro.
+
+No necesitas llegar al ADC enemigo para cumplir tu función.
+
+05
+
+Castiga las habilidades falladas.
+
+Cuando una amenaza importante entra en cooldown, avanza si las demás condiciones lo permiten.
+
+06
+
+Juega en paralelo a tu support.
+
+Evita convertir voluntariamente un 2v2 en un 1v2.
+
+07
+
+Respeta las diferencias de nivel.
+
+Especialmente los niveles 2, 3 y 6.
+
+08
+
+No luches por sistema dentro de una oleada enemiga grande.
+
+Los súbditos también hacen daño.
+
+09
+
+Intenta hacer crash antes de volver a base.
+
+Evita que el rival pueda congelarte la línea.
+
+10
+
+No necesitas ganar todas las fases de líneas.
+
+Salir igualado de un matchup desfavorable puede ser una victoria.
+
+11
+
+No intentes recuperar una desventaja inmediatamente.
+
+Evita encadenar muertes por desesperación.
+
+12
+
+Llega antes a los objetivos.
+
+Compra, empuja y rota antes de que empiece la pelea.
+
+13
+
+No entres primero en una zona sin visión.
+
+Que otro jugador se equivoque no te obliga a seguirlo.
+
+14
+
+Gasta tu oro.
+
+Tener 2.000 de oro sin comprar no te hace más fuerte en la siguiente pelea.
+
+15
+
+Utiliza Flash antes del control de masas cuando sea necesario.
+
+Morir con todos los recursos disponibles es un error revisable.
+
+16
+
+Adapta tus objetos al enemigo que realmente importa.
+
+No copies seis objetos sin mirar la partida.
+
+17
+
+No abandones una pelea únicamente por haber recibido daño.
+
+Recolócate y vuelve a atacar si existe una ventana.
+
+18
+
+Convierte las kills en objetivos.
+
+Oleadas, torres, dragones, Nashor o control territorial.
+
+19
+
+No persigas enemigos sin un propósito.
+
+Tu tiempo también es un recurso.
+
+20
+
+Evalúa tus decisiones, no solamente el resultado.
+
+Una buena decisión puede terminar mal y una mala decisión puede salir bien.
+
+PARTE I — Fase de líneas
+4. Cómo dejar de perder matchups favorables
+Una botlane nunca es solamente Jinx contra Kai'Sa. Es una combinación de cuatro campeones, sus habilidades disponibles, sus niveles y la posición de la oleada.
+
+Es posible que tu campeón gane teóricamente al ADC enemigo, pero que tu combinación de support y ADC sea inferior durante determinados momentos.
+
+Antes de comenzar, responde mentalmente estas preguntas:
+
+¿Quién tiene más rango?
+
+¿Quién gana los intercambios cortos?
+
+¿Quién gana los intercambios largos?
+
+¿Quién tiene mejor all-in?
+
+¿Quién escala mejor?
+
+¿Qué habilidad enemiga necesito esquivar para poder avanzar?
+
+Los cuatro tipos de botlane
+Nautilus Support Build, Runas, Items, Counters, Matchups, Guía - LoL
+Engage / All-in
+
+Leona, Nautilus, Rell, Rakan
+Quieren inmovilizar a un objetivo y matarlo rápidamente. Contra ellos, controla las distancias y castiga sus intentos fallidos.
+
+League of Legends Lux Comic: 3 Takeaways from the Second Lux Comic
+Poke
+
+Lux, Xerath, Zyra, Vel'Koz
+Quieren reducir tu vida progresivamente. No intercambies vida por súbditos sin valorar las consecuencias.
+
+League of Legends: Soraka is an S tier support after Patch 10.10 buffs
+Sustain
+
+Soraka, Sona, Nami
+Pueden recuperar parte del daño recibido. Los intercambios pequeños pueden favorecerles si tienen maná suficiente.
+
+League of Legends Champions Released in 2012
+Protección y disengage
+
+Janna, Lulu, Milio, Braum
+Quieren neutralizar los intentos de iniciación y mantener vivo al carry. No gastes todos tus recursos antes de que utilicen sus herramientas defensivas.
+
+Estas categorías se solapan: Nami, por ejemplo, también tiene herramientas de poke e iniciación.
+
+Cómo afrontar cada combinación
+Tu botlane
+
+Botlane enemiga
+
+Plan habitual
+
+Engage
+
+Poke
+
+Conserva vida y busca un all-in favorable.
+
+Engage
+
+Sustain
+
+Busca peleas decisivas, no intercambios pequeños interminables.
+
+Poke
+
+Engage
+
+Castiga a distancia sin entrar en rango de iniciación.
+
+Poke
+
+Sustain
+
+Presiona su maná y aprovecha las ventanas en las que no puedan curarse.
+
+Sustain
+
+Poke
+
+Intercambia eficientemente y mantén recursos.
+
+Protección
+
+Engage
+
+Neutraliza la iniciación y contraataca.
+
+Escalado
+
+Línea agresiva
+
+Conserva experiencia, farm y vida.
+
+No son reglas absolutas, pero sí un buen punto de partida para evitar jugar todas las líneas exactamente igual.
+
+5. Las tres primeras oleadas
+Son especialmente importantes porque pueden determinar quién controla los primeros minutos.
+
+En una botlane con experiencia compartida normalmente alcanzas nivel 2 al matar la primera oleada y los tres súbditos cuerpo a cuerpo de la segunda. 
+
+MOBAFire
++1
+
+La carrera hacia el nivel 2
+
+Si llegas tú antes: adelanta tu posición justo antes de subir de nivel y amenaza al enemigo.
+
+Si llegan ellos antes: retrocede antes de que maten el último súbdito, no cuando ya hayan iniciado sobre ti.
+
+Primera oleada
+Determina si puedes disputar el push. Si juegas Ashe con Karma contra una botlane más débil a nivel 1, no deberías empezar únicamente dando last hits y cediendo terreno gratuitamente.
+
+Si juegas Jinx con un support débil a nivel 1 contra una combinación agresiva, puede ser mejor conceder el push y conservar vida.
+
+Segunda oleada
+Aprovecha la diferencia de nivel. No hace falta conseguir una kill: puedes obtener ventaja de vida, expulsar al enemigo de la experiencia o forzar un hechizo de invocador.
+
+Tercera oleada
+Si has ganado el push, puedes buscar un crash bajo torre. Esto te permite colocar visión, buscar un intercambio favorable cuando el enemigo farmea bajo torre o preparar un reset si te interesa.
+
+No empujes automáticamente todas las oleadas posteriores. Considera el jungla enemigo y qué ocurrirá cuando la oleada rebote.
+
+6. Trading: cuándo debes pegar al enemigo
+Este probablemente sea uno de los apartados que más te ayude.
+
+No debes esperar a que el support inicie una pelea completa. Existen pequeñas ventanas de agresividad constantemente.
+
+Situación
+
+Qué hacer
+
+El ADC enemigo va a dar un last hit
+
+Amenaza con un básico cuando sea seguro.
+
+Lux falla su Q
+
+Avanza si no existe otra amenaza inmediata.
+
+Nautilus falla su gancho
+
+Aprovecha su ventana de vulnerabilidad.
+
+Tu support avanza
+
+Acompaña su posición si puede generar presión.
+
+Tienes ventaja de nivel
+
+Amenaza un intercambio o all-in.
+
+Tienes más súbditos
+
+Busca intercambios favorables.
+
+El enemigo está aislado
+
+Intenta generar una situación de 2v1.
+
+El enemigo tiene menos maná
+
+Presiona su capacidad de responder.
+
+Acabas de comprar y él no
+
+Aprovecha tu ventaja temporal de objetos.
+
+La regla del last hit
+Cuando el ADC enemigo va a matar un súbdito, tiene que decidir si utiliza su ataque para farmear o para pegarte.
+
+Puedes aprovechar ese instante para realizar un ataque básico y retroceder.
+
+Un solo ataque parece insignificante. Repetir este patrón varias veces puede crear una diferencia de vida suficiente para controlar la línea, forzar un reset o preparar una kill.
+
+Posicionamiento en paralelo con el support
+
+Jugar en paralelo significa mantener capacidad de respuesta mutua, no necesariamente estar en la misma coordenada ni separados por una distancia fija.
+Si tu Nautilus está presionando hacia delante y tú estás demasiado atrás, puede que pierda un intercambio que habría ganado con tu ayuda.
+
+Igualmente, si tu support está muy atrás, no debes avanzar como si estuviese contigo.
+
+La posición relativa de ambos jugadores y la disponibilidad de habilidades son dos de los fundamentos más importantes del trading, también destacados en las guías de coaching de ADC. 
+
+Mobalytics
++1
+
+Tu ejercicio durante las próximas 20 partidas
+Intenta identificar activamente cada habilidad importante que falle el enemigo. No estás obligado a iniciar un all-in, pero sí a preguntarte si puedes conseguir algo: un básico, un súbdito, presión o espacio.
+
+Necesitas dejar de jugar únicamente de forma reactiva.
+
+7. Control de oleadas
+Debes saber qué quieres conseguir antes de atacar a los súbditos.
+
+Freeze
+Congelar cerca de tu torre
+Para farmear protegido, negar recursos al enemigo cuando vas por delante o facilitar un gank.
+Slow push
+Acumular una oleada grande
+Para preparar un dive, presionar, protegerte durante los intercambios o conseguir tiempo para rotar.
+Fast push + crash
+Empujar rápidamente bajo torre enemiga
+Para volver a base, rotar, conseguir placas o impedir que el rival congele.
+Qué oleada debes buscar
+Situación
+
+Decisión habitual
+
+Enemigo muerto y puedes empujar
+
+Crash antes de resetear.
+
+Enemigo acaba de comprar
+
+Evita enfrentarte sin haber gastado tu oro.
+
+Tu jungla quiere gankear
+
+Mantén al enemigo alejado de su torre si es seguro.
+
+Tu support está haciendo roam
+
+Intenta recibir la oleada en una zona segura.
+
+Quieres disputar un dragón
+
+Empuja con antelación si tienes capacidad.
+
+Vas ganando y el enemigo no puede acercarse
+
+Considera congelar y negarle farm.
+
+No sabes dónde está el jungla enemigo
+
+Evita sobreextenderte sin motivo.
+
+El enemigo ha congelado
+
+Pide ayuda para romper la congelación si hacerlo solo es peligroso.
+
+No congeles por congelar. Si tienes una oportunidad de llevarte una torre o tu equipo va a disputar un objetivo importante, mantener un freeze puede dejar de ser la mejor decisión.
+
+Puedes consultar la guía de control de oleadas de Mobalytics para profundizar en estos conceptos.
+
+8. Cómo ganar una línea sin conseguir kills
+No necesitas salir 4/0 para haber ganado.
+
+Imagina que juegas Jinx contra una botlane agresiva:
+
+Estadística al minuto 15
+
+Tú
+
+Rival
+
+Kills
+
+0
+
+1
+
+Muertes
+
+0
+
+1
+
+CS
+
+125
+
+92
+
+Nivel
+
+9
+
+8
+
+Aunque no hayas conseguido ninguna kill, has generado una ventaja relevante de recursos y probablemente tengas una situación favorable para el resto de la partida.
+
+Además, si llevas varios años sin jugar, debes saber que en 2026 se introdujeron misiones específicas de rol. La de botlane recompensa el progreso con ventajas económicas y permite liberar el espacio de las botas en el inventario al completarla. Esto refuerza el valor de conseguir recursos consistentemente. 
+
+leagueoflegends.com
++1
+
+Tu objetivo en línea, por orden general, será conservar experiencia, conseguir oro, evitar muertes evitables, generar presión y convertirla en ventajas de mapa.
+
+Las kills son una herramienta, no el objetivo exclusivo.
+
+PARTE II — Manual de cada campeón
+9. Jinx: tu campeón principal
+
+Jinx
+Hipercarry · Daño sostenido · Resets
+Condición de victoria: llegar a las peleas importantes con suficientes objetos, activar la pasiva y aprovechar el aumento de velocidad para dominar la pelea.
+
+Plan de juego
+Jinx es un campeón excelente para aprender a ser un ADC tradicional. No tienes un dash que arregle un error de posicionamiento. Necesitas aprender a anticipar amenazas, medir distancias y cambiar correctamente entre las armas de la Q.
+
+Si vas ganando
+
+Si vas igualado
+
+Si vas perdiendo
+
+Presiona torres y oleadas.
+
+Prioriza farm y compras.
+
+Evita forzar 2v2.
+
+Fuerza al enemigo a responder.
+
+Busca peleas favorables.
+
+Conserva experiencia.
+
+Juega alrededor de tus objetos.
+
+Aprovecha los errores del rival.
+
+Utiliza los cohetes para farmear a distancia.
+
+Protege tu recompensa por racha.
+
+No regales ventajas.
+
+Busca resets en teamfights.
+
+Uso de habilidades
+Q, ametralladora: DPS contra objetivos individuales, torres cuando sea apropiado y enemigos a los que puedas atacar con seguridad.
+
+Q, cohetes: rango adicional, poke, daño en área y situaciones donde acercarte más sea peligroso.
+
+W: poke, ralentización, seguimiento y remate. Evita lanzarla gratuitamente si puedes estar realizando básicos más eficientes.
+
+E: seguimiento del control de masas de tus compañeros, bloqueo de rutas y autoprotección. No la desperdicies si esperas que un asesino salte sobre ti.
+
+R: remates a distancia y participación en peleas donde no puedes llegar físicamente.
+
+Supports que priorizaría
+Support
+
+Motivo
+
+Lulu
+
+Protección y amplificación de tu daño.
+
+Milio
+
+Rango adicional y herramientas defensivas.
+
+Thresh
+
+Iniciación, peel y linterna.
+
+Nami
+
+Presión en línea y utilidad.
+
+Janna
+
+Excelente contra composiciones de dive.
+
+Nautilus
+
+Facilita conectar trampas y conseguir resets.
+
+Tu error más probable jugando Jinx
+Esperar demasiado para empezar a pegar porque no tienes movilidad.
+
+Tienes que utilizar el rango de los cohetes para estar causando daño antes de que se active tu pasiva. No puedes depender de que tu equipo consiga la primera kill sin tu participación.
+
+Cuando consigas el reset, aumenta progresivamente tu agresividad, pero recuerda que la pasiva no te hace invulnerable.
+
+Regla de oro de Jinx: el primer objetivo de la teamfight no es necesariamente matar al carry enemigo; es conseguir una baja segura que permita empezar a dominar la pelea.
+
+Build actualizada de Jinx · Estadísticas y matchups
+
+10. Ashe: tu campeón para aprender a dominar la línea
+【心得】艾希基礎觀念談~新手適用 @英雄聯盟 League of Legends 哈啦板 - 巴哈姆特
+Ashe
+Control · Iniciación · Kiting
+Condición de victoria: controlar el espacio mediante rango y ralentizaciones, generar ventajas de información y facilitar peleas favorables.
+
+Ashe es probablemente el campeón que más te ayudará a corregir tu inseguridad en fase de líneas.
+
+Sus ralentizaciones permiten castigar a los enemigos que se posicionan mal. También puede aportar utilidad a su equipo aunque no haya conseguido una ventaja económica.
+
+Si vas ganando
+
+Si vas igualado
+
+Si vas perdiendo
+
+Niega espacio y farm.
+
+Aprovecha tu rango.
+
+Utiliza la R para generar oportunidades.
+
+Castiga enemigos aislados.
+
+Busca iniciaciones favorables.
+
+Utiliza la E para dar información.
+
+Controla el ritmo de la línea.
+
+Mantén el DPS y el kiting.
+
+Acompaña al jugador que lleva ventaja.
+
+Fuerza peleas con superioridad.
+
+No fuerces flechas imposibles.
+
+Conserva tu vida y consigue recursos.
+
+Uso de habilidades
+Pasiva: tus ataques ralentizan. Aprovecha esto para perseguir objetivos vulnerables y retroceder contra los que intentan alcanzarte.
+
+Q: herramienta de daño sostenido. Intenta tenerla preparada cuando exista una pelea previsible.
+
+W: presión en línea, poke y ralentización. No agotes tu maná empujando sin propósito.
+
+E: localiza al jungla, comprueba rutas y explora objetivos sin exponerte.
+
+R: iniciación, seguimiento o autoprotección.
+
+No tires todas tus definitivas desde base esperando conseguir una jugada espectacular. Una flecha fácil de acertar a corta o media distancia que permita conseguir una kill puede tener mucho más valor.
+
+Supports que priorizaría
+Support
+
+Motivo
+
+Braum
+
+Excelente coordinación con ataques básicos.
+
+Karma
+
+Presión en línea y control del espacio.
+
+Nautilus
+
+Encadenamiento de control de masas.
+
+Seraphine
+
+Control, poke y utilidad.
+
+Milio
+
+Potencia la ventaja de rango.
+
+Leona
+
+All-ins facilitados por tus ralentizaciones.
+
+Tu error más probable jugando Ashe
+Jugar como si fueras un hipercarry débil que solamente necesita farmear.
+
+Ashe tiene herramientas para dominar muchas fases de líneas y generar jugadas. Si no aprovechas tu rango, tus ralentizaciones y tu definitiva, estás renunciando a una parte esencial del campeón.
+
+Regla de oro de Ashe: cuando no puedes ganar mediante daño bruto, gana mediante control, información y superioridad numérica.
+
+Build actualizada de Ashe · Estadísticas y matchups
+
+11. Xayah: tu respuesta contra asesinos y dive
+How to play Xayah in League of Legends **guide**
+Xayah
+Autoprotección · Contraataque · Control de zona
+Condición de victoria: conseguir que los enemigos entren en tu zona de daño y castigar sus iniciaciones utilizando las plumas.
+
+La elegiría especialmente cuando el enemigo tenga varios personajes que necesiten acercarse a ti: Vi, Nocturne, Zed, Diana, Hecarim, Rengar o luchadores similares.
+
+Eso no significa que ganes automáticamente contra ellos. Significa que tienes herramientas para responder sin depender completamente de tu support.
+
+Si vas ganando
+
+Si vas igualado
+
+Si vas perdiendo
+
+Controla oleadas y entradas estrechas.
+
+Juega alrededor de la E y la R.
+
+Limpia oleadas desde una posición segura.
+
+Obliga al enemigo a entrar hacia ti.
+
+Genera zonas de amenaza con plumas.
+
+Conserva la R para sobrevivir.
+
+Usa tu ventaja para presionar objetivos.
+
+Evita perseguir campeones de mayor rango.
+
+Busca contraataques en lugar de iniciar.
+
+Uso de habilidades
+Q: coloca plumas, facilita el poke y prepara raíces.
+
+W: tu herramienta principal para realizar daño sostenido mediante ataques básicos.
+
+E: recupera las plumas. Es tanto una habilidad de daño como una herramienta de control y autoprotección.
+
+R: te permite volverte inalcanzable temporalmente, esquivar muchas amenazas y generar plumas para contraatacar.
+
+Supports que priorizaría
+Support
+
+Motivo
+
+Rakan
+
+Sinergia específica del campeón e iniciación coordinada.
+
+Rell
+
+Agrupa e inmoviliza enemigos.
+
+Nautilus
+
+Facilita colocar plumas sobre objetivos controlados.
+
+Leona
+
+All-in y seguimiento de raíces.
+
+Thresh
+
+Iniciación y protección.
+
+Braum
+
+Protege frente a enemigos que avanzan hacia ti.
+
+Xayah y Rakan siguen siendo una combinación con buenos resultados en el parche actual. Una recopilación del 29 de noviembre de 2026 situaba su winrate conjunto en el 54,3 %, sobre 2.263 partidas de su muestra. Es un dato orientativo, no una garantía de rendimiento. 
+
+Gamercraft
+
+Tu error más probable jugando Xayah
+Utilizar la definitiva simplemente para añadir daño y quedarte sin defensa cuando aparezca el asesino enemigo.
+
+También debes evitar gastar todas las plumas en una E mediocre justo antes de que el enemigo inicie.
+
+Regla de oro de Xayah: contra una composición de dive, muchas veces es el enemigo quien tiene que venir hacia ti. No le facilites el trabajo.
+
+Build actualizada de Xayah · Habilidades oficiales
+
+PARTE III — Mid game y macro
+12. Qué hacer después de la fase de líneas
+Muchos ADC pierden una parte importante de sus recursos durante el mid game porque dejan de saber qué hacer cuando cae la primera torre.
+
+La peor situación es permanecer constantemente cerca de tus compañeros en mid, compartiendo farm y esperando una pelea que quizá nunca ocurra.
+
+El ciclo que debes repetir
+
+¿Qué línea deberías ocupar?
+Generalmente, mid es una buena posición para un ADC después de la fase de líneas porque es una línea corta, está relativamente cerca de ambos objetivos épicos y facilita recibir protección.
+
+Sin embargo, no debes luchar con tu midlaner por las mismas oleadas durante diez minutos.
+
+Estado del mapa
+
+Qué hacer
+
+Tu midlaner puede ir a side
+
+Pide el cambio y ocupa mid.
+
+Mid está ocupado
+
+Recoge una oleada lateral segura.
+
+Nashor es el siguiente objetivo
+
+Prioriza una posición que facilite llegar.
+
+Dragón está próximo
+
+Evita desplazarte demasiado lejos.
+
+Hay asesinos desaparecidos
+
+No avances por una side sin información.
+
+Vais muy por detrás
+
+Recoge recursos cerca de vuestras torres.
+
+Tu equipo está asediando
+
+Ayuda si podéis conseguir algo sin exponerte.
+
+No eres un splitpusher por defecto. Tu supervivencia importa especialmente cuando tu equipo necesita tu daño para objetivos y teamfights.
+
+13. Cuándo debes ir a una pelea
+Este apartado es especialmente importante para ti, porque has comentado que muchas veces llegas tarde.
+
+Existen dos problemas diferentes: no acudir a una pelea que debías disputar y acudir a una pelea que nunca debiste disputar.
+
+Antes de rotar, realiza esta evaluación:
+
+
+No uses este esquema como excusa para farmear permanentemente. Si la pelea es razonablemente favorable y estás cerca, tu tendencia personal debería ser participar.
+
+Si la pelea es decisiva y perderla supone perder el nexo o un objetivo determinante, no puedes exigir condiciones perfectas para entrar.
+
+Peleas que normalmente evitaría
+Invades improvisados sin prioridad de líneas.
+
+Persecuciones largas por la jungla enemiga.
+
+Peleas en inferioridad numérica sin una oportunidad clara.
+
+Peleas iniciadas cuando tienes poca vida, mucho oro sin gastar y una compra disponible.
+
+Rescates desesperados de compañeros que ya no pueden salvarse.
+
+14. Preparación de objetivos
+No empieces a pensar en el dragón cuando aparezca.
+
+Tu preparación ideal antes de un objetivo
+60-90 segundos antes
+
+Comprueba tu oro, objetos, vida, maná y hechizos. Decide si necesitas volver a base.
+
+45-60 segundos antes
+
+Compra y vuelve al mapa con suficiente tiempo.
+
+20-40 segundos antes
+
+Recoge o empuja la oleada relevante si es seguro. Desplázate hacia tu equipo.
+
+Antes de que comience
+
+Identifica las rutas enemigas, los posibles flancos y el compañero que puede protegerte.
+
+Durante el objetivo
+
+Decide si conviene golpear al monstruo o girarse contra los enemigos. No te quedes pegando al dragón mientras tu equipo pierde la pelea a tu lado.
+
+Son tiempos orientativos. La idea es que llegues a las peleas preparado, no que tengas que cumplir un cronómetro rígido.
+
+En tu caso, esta anticipación puede aumentar considerablemente tu daño sin que tengas que jugar más agresivo mecánicamente.
+
+PARTE IV — Teamfights y daño
+15. Cómo dejar de hacer poco daño
+Un buen ADC no es quien se coloca lo más lejos posible del peligro. Es quien consigue el máximo tiempo de actividad ofensiva sin morir innecesariamente.
+
+Esto se conoce como damage uptime: el tiempo durante el cual realmente estás aplicando daño.
+
+Ejemplo de una teamfight de 12 segundos
+Dos ADC sobreviven, pero su participación es muy diferente.
+
+Ejemplo conceptual. Recolocarse, esquivar o esperar habilidades peligrosas también puede ser una decisión correcta.
+No necesitas mejorar tus reflejos de forma espectacular para aumentar este tiempo. Debes aprender a reconocer cuándo ha desaparecido una amenaza.
+
+16. Identifica las habilidades que te impiden jugar
+Antes de cada teamfight, elige mentalmente las dos o tres amenazas más importantes.
+
+Por ejemplo:
+
+Equipo enemigo: Malphite, Vi, Zed, Jhin y Nautilus.
+
+Tus amenazas principales son la R de Malphite, la R de Vi, la entrada de Zed y el control de Nautilus. Si intentas tener presentes absolutamente todas las habilidades enemigas, puedes acabar paralizado.
+
+Prioriza las que realmente pueden matarte.
+
+Amenaza
+
+Mientras esté disponible
+
+Cuando la haya utilizado
+
+R de Malphite
+
+Respeta su alcance y evita agruparte.
+
+Busca una posición más agresiva.
+
+R de Vi
+
+Mantente cerca de protección y prepara tu respuesta.
+
+Aprovecha si la utiliza sobre otro objetivo.
+
+Entrada de Zed
+
+Controla dónde está y conserva defensas.
+
+Ataca cuando se comprometa o pierda sus recursos.
+
+Gancho de Nautilus
+
+Mantén distancia o cobertura.
+
+Avanza si su definitiva y otras amenazas lo permiten.
+
+El método del semáforo
+Rojo — No puedo avanzar
+
+El asesino está desaparecido, las habilidades de iniciación enemigas están disponibles y no tengo protección.
+
+Amarillo — Daño controlado
+
+Puedo pegar al objetivo accesible, pero debo conservar distancia, Flash o mis herramientas defensivas.
+
+Verde — Ventana de agresividad
+
+Las amenazas principales han gastado sus habilidades, están controladas o no pueden alcanzarme. Debo aumentar mi daño y avanzar si es necesario.
+
+Tengo la impresión, por cómo describes tu estilo, de que puedes estar jugando demasiadas teamfights permanentemente en amarillo, incluso cuando la situación ya ha pasado a verde.
+
+Eso es lo que quiero que corrijas.
+
+17. A quién debes pegar en una teamfight
+Existe una creencia bastante perjudicial: que un ADC siempre debe matar al ADC o al mago enemigo.
+
+No.
+
+Tu objetivo por defecto es el enemigo al que puedes atacar de forma segura y eficiente.
+
+
+Ejemplo de teamfight front-to-back: elimina las amenazas delanteras mientras mantienes a tu equipo entre tú y los enemigos.
+Si puedes atacar al carry enemigo sin asumir un riesgo mayor, normalmente será un objetivo valioso. Pero no atravieses la frontline simplemente porque el tanque no te parece un objetivo atractivo.
+
+Especialmente con Jinx y Ashe, puedes generar una enorme cantidad de daño útil eliminando a la primera línea enemiga.
+
+Cuándo sí debes cambiar de objetivo
+Cuando aparece un enemigo vulnerable, cuando puedes eliminar rápidamente una amenaza de mayor prioridad, cuando el tanque activa una defensa que reduce enormemente tu daño o cuando un asesino entra en tu rango y necesita ser neutralizado.
+
+No cambies constantemente de objetivo sin motivo. Intenta convertir tu daño en bajas y control territorial.
+
+18. Cómo afrontar diferentes composiciones
+Composición enemiga
+
+Plan principal
+
+ADC preferido
+
+Muchos asesinos
+
+Conserva defensas, controla flancos y espera sus entradas.
+
+Xayah
+
+Mucho dive
+
+Juega cerca de peel y prepara el contraataque.
+
+Xayah
+
+Varios tanques
+
+Prioriza daño sostenido y penetración de armadura.
+
+Jinx
+
+Composición de poke
+
+Evita asedios eternos, busca iniciaciones favorables.
+
+Ashe
+
+Mucho control de masas
+
+Mantén distancia y adapta hechizos y objetos.
+
+Ashe o Xayah
+
+Composición equilibrada
+
+Juega front-to-back y aprovecha tus spikes.
+
+Jinx
+
+Mucha movilidad
+
+Prioriza control y seguimiento de habilidades.
+
+Ashe
+
+Contra asesinos
+Es especialmente importante que evites farmear solo en zonas profundas, atravesar arbustos sin visión, utilizar Flash innecesariamente antes de objetivos y colocarte demasiado lejos de tus compañeros.
+
+Un error frecuente es intentar mantenerse tan lejos del enemigo que también acabas demasiado lejos del jugador que puede protegerte.
+
+Mantente a una distancia razonable de tu Lulu, Thresh, Braum o cualquier compañero con herramientas de protección. Pero tampoco te agrupes directamente encima de ellos contra daño en área.
+
+Si el asesino entra, sobrevive, retrocede y busca volver a participar. No abandones automáticamente toda la pelea por haber tenido que alejarte durante dos segundos.
+
+Contra tanques
+No tengas miedo de golpear al tanque.
+
+Compra penetración cuando corresponda, mantén tus básicos y evita desperdiciar segundos intentando buscar al enemigo más frágil.
+
+Un tanque que pierde toda su vida y no puede mantenerse en primera línea cambia completamente la estructura de la pelea.
+
+Contra mucho poke
+La peor situación es esperar durante 30 segundos delante de un objetivo mientras Xerath, Jayce o Ziggs van reduciendo tu vida.
+
+Busca oportunidades para iniciar, presiona desde una posición segura o repliega cuando no puedas disputar el terreno. Compra herramientas de sustain si encajan en tu build.
+
+Con Ashe puedes facilitar el inicio de una pelea antes de que el enemigo haya debilitado a todo tu equipo.
+
+PARTE V — Itemización, runas y configuración
+19. Cómo dejar de depender completamente de OP.GG
+Consultar OP.GG, U.GG o Lolalytics está bien. El problema no es copiar una build, sino desconocer por qué estás comprando cada objeto.
+
+Dividiría tu build en tres bloques:
+
+Primer bloque
+Core
+
+Los objetos que necesita tu campeón para funcionar correctamente.
+
+Segundo bloque
+Daño adaptativo
+
+Los objetos que responden a la resistencia y características del enemigo.
+
+Tercer bloque
+Supervivencia
+
+Los objetos que permiten mantenerte vivo y seguir haciendo daño.
+
+En algunos casos necesitarás adelantar un componente defensivo antes de terminar el core.
+
+Diccionario de objetos situacionales
+Objeto
+
+Cuándo considerarlo
+
+Filo infinito (Infinity Edge)
+
+Potenciar el daño crítico en campeones con builds de crítico.
+
+Recuerdos de lord Dominik
+
+Enemigos con bastante armadura.
+
+Recordatorio letal
+
+Necesitas penetración de armadura y reducir curaciones.
+
+Sanguinaria
+
+Necesitas sustain y resistencia frente al desgaste.
+
+Ángel de la guarda
+
+Amenazas que pueden eliminarte y compañeros capaces de proteger tu resurrección.
+
+Fauces de Malmortius
+
+Daño mágico explosivo que amenaza con eliminarte.
+
+Arcoescudo inmortal
+
+Supervivencia frente a burst, si encaja en tu build.
+
+Fajín de mercurio
+
+Una habilidad de control limpiable determina tu supervivencia.
+
+Bailarín espectral
+
+Velocidad de ataque y movimiento para mejorar el DPS y el kiting.
+
+Huracán de Runaan
+
+Daño contra múltiples enemigos y sinergias específicas como las de Jinx.
+
+Hojas raudas de Navori
+
+Campeones que se benefician mucho de reducir sus enfriamientos mediante básicos, como Xayah.
+
+Los objetos exactos y sus prioridades pueden cambiar de parche. Las guías actuales de Skill Capped, por ejemplo, destacan Navori en Xayah y Bailarín espectral en Ashe, junto con diferentes opciones situacionales de penetración y supervivencia. 
+
+Patch 26.23
++1
+
+Asistente de itemización
+¿Qué problema necesitas solucionar?
+
+Los tanques tienen demasiada armadura
+
+El enemigo recupera demasiada vida
+
+Un campeón AP me elimina rápidamente
+
+Un asesino AD me elimina rápidamente
+
+Muero por una habilidad de control concreta
+
+Llego a las peleas con poca vida por el poke
+
+No tengo un problema específico
+Objeto que debes considerar
+Continúa tu core de daño
+No compres objetos defensivos por costumbre si no existe una amenaza que los justifique.
+Tres ejemplos reales de decisiones
+Ejemplo 1. Eres Jinx y el equipo enemigo tiene un Ornn y un Sejuani que están acumulando armadura. Puede ser más importante adelantar la penetración que terminar automáticamente el siguiente objeto de la build más popular.
+
+Ejemplo 2. Eres Ashe, vas 6/1 y el Fizz enemigo va 9/0. No tiene sentido aumentar únicamente tu daño si mueres al principio de cada pelea. Un componente de resistencia mágica puede permitirte mantener varios segundos adicionales de actividad.
+
+Ejemplo 3. Eres Xayah y el enemigo tiene un Malzahar que utiliza siempre su definitiva sobre ti. Debes valorar comprar Fajín de mercurio, porque puede eliminar la supresión. Limpiar, en cambio, no elimina supresiones ni levantamientos por los aires. 
+
+League of Legends Wiki
++1
+
+Cuidado con las estadísticas de objetos
+Que Ángel de la guarda tenga un porcentaje de victorias superior al de un primer objeto no significa que debas comprarlo primero.
+
+Los objetos de quinto o sexto slot suelen comprarlos jugadores que ya han conseguido muchos recursos. Su winrate está condicionado por el estado de las partidas en las que se compran.
+
+Utiliza las estadísticas para descubrir opciones, no como sustituto del razonamiento.
+
+20. Runas y hechizos de invocador
+No necesitas memorizar veinte páginas de runas diferentes.
+
+Utiliza la configuración habitual de cada campeón como punto de partida y modifica lo necesario.
+
+Situación
+
+Qué priorizar
+
+Peleas largas
+
+Runas de daño sostenido compatibles con tu campeón.
+
+Línea de mucho poke
+
+Sustain y supervivencia si la pérdida de daño compensa.
+
+Enemigos fáciles de atacar
+
+Runas que potencien básicos y DPS.
+
+Mucho control de masas
+
+Valora Limpiar.
+
+Mucho burst
+
+Valora Barrera u otras alternativas defensivas.
+
+Necesidad de reposicionamiento
+
+Fantasmal puede ser útil en determinados enfrentamientos.
+
+Flash será tu elección habitual. El segundo hechizo debes decidirlo según tu campeón, tu support y las amenazas enemigas.
+
+Por ejemplo, contra Ashe y Leona, Limpiar puede tener mucho valor. Contra Vi y Malphite, no resolverá sus levantamientos por los aires.
+
+21. Configuración mecánica recomendada
+Ajuste
+
+Recomendación
+
+Ataque-movimiento
+
+Asígnalo a una tecla cómoda, por ejemplo A.
+
+Ataque-movimiento hacia el cursor
+
+Actívalo y aprende su comportamiento.
+
+Solo seleccionar campeones
+
+Ten una tecla accesible para dives y situaciones entre súbditos.
+
+Cámara
+
+Aprende a desbloquearla para obtener información.
+
+Centrar cámara
+
+Utiliza espacio cuando necesites recuperar tu posición.
+
+Lanzamiento rápido
+
+Úsalo en las habilidades que domines.
+
+FPS
+
+Prioriza una tasa estable sobre la calidad gráfica.
+
+Ten en cuenta que seleccionar únicamente campeones no convierte el ataque-movimiento en una orden exclusiva para atacar campeones.
+
+Kiting
+
+Realiza el movimiento después de que salga el ataque. Evita cancelar tus básicos antes de completar la animación necesaria.
+No necesitas moverte compulsivamente entre todos los ataques si estás en una posición completamente segura. El objetivo del kiting es mantener una distancia favorable mientras conservas el mayor DPS posible.
+
+PARTE VI — Duo Queue
+22. Con quién deberías jugar dúo
+Para corregir tus problemas actuales, priorizaría jugar con un support de confianza antes que con un jungla.
+
+Un buen dúo ADC-support permite aprender qué oportunidades existían en fase de líneas y por qué funcionaron o no. Con un jungla puedes mejorar el control del mapa y la coordinación de objetivos, pero no solucionarás directamente todos tus problemas de 2v2.
+
+Las combinaciones que utilizaría
+징크스 스킨
+Original Lulu - Lulu Skin | LOLValue
+Jinx + Lulu
+
+Escalado y teamfights
+Plan estable de protección y daño sostenido.
+
+애쉬 스킨
+Champions
+Ashe + Braum
+
+Control y peleas prolongadas
+Fácil coordinación mediante básicos y control de masas.
+
+Xayah Art League of Legends Wallpaper, HD Games 4K Wallpapers, Images and Background - Wallpapers Den
+라칸 스킨
+Xayah + Rakan
+
+Iniciación y contraataque
+Excelente coordinación de habilidades y control de enemigos.
+
+애쉬 스킨
+노틸러스 스킨
+Ashe + Nautilus
+
+Agresividad y picks
+Buena opción para trabajar tu iniciativa en línea.
+
+징크스 스킨
+League of Legends: a beginner’s guide | TechRadar
+Jinx + Thresh
+
+Versatilidad
+Permite iniciar, protegerte y salvar situaciones comprometidas.
+
+Son combinaciones elegidas por la compatibilidad de sus habilidades y por su valor para tu aprendizaje, no un ranking estadístico de los mejores dúos del parche.
+
+Qué debéis comunicaros
+No necesitáis narrar todo lo que sucede durante la partida. Las comunicaciones más útiles son cortas y anticipadas.
+
+Momento
+
+Comunicación
+
+Primera oleada
+
+«Disputamos nivel 2».
+
+Enemigo falla habilidad
+
+«Nautilus sin Q, podemos pegar».
+
+Ventaja de vida
+
+«Si conecta, entramos».
+
+Preparar reset
+
+«Pusheamos esta y base».
+
+Support quiere roam
+
+«Espera al crash».
+
+Jungla desaparecido
+
+«No podemos avanzar más».
+
+Teamfight
+
+«Guarda el peel para Zed».
+
+Amenaza neutralizada
+
+«Malphite sin R, podemos avanzar».
+
+Si tu support es malo
+Debes adaptar tus decisiones a lo que hace realmente, no a lo que debería hacer.
+
+Si juega demasiado atrás, reduce tu exposición. Si inicia una pelea claramente perdida, no tienes obligación de morir con él. Si se marcha de la línea, conserva experiencia y farmea desde una posición segura.
+
+Pero tampoco des por hecho que tu support está jugando mal cada vez que inicia. Revisa si estaba viendo una oportunidad que tú no detectaste.
+
+Una parte importante de tu entrenamiento será distinguir ambos casos.
+
+PARTE VII — Mentalidad y entrenamiento
+23. Qué mentalidad debes tener para subir
+Cuando vas muy por delante
+No necesitas demostrar constantemente que eres más fuerte. Necesitas convertir tu ventaja en una victoria.
+
+Presiona torres, protege tu recompensa, juega alrededor de los objetivos y evita peleas sin propósito.
+
+Muchas partidas aparentemente imposibles de perder se pierden porque el jugador más fed empieza a asumir riesgos que no necesita.
+
+Cuando vas igualado
+Tu trabajo es construir ventajas pequeñas y repetibles.
+
+Consigue mejores resets, recoge más oleadas, castiga errores, llega antes a los objetivos y aprovecha los spikes de objetos.
+
+No tienes que forzar una jugada espectacular para romper el empate.
+
+Cuando vas por detrás
+Cambia temporalmente tu condición de victoria.
+
+Si tu midlaner va 7/0 y tú vas 0/3, quizá tu función sea conservar recursos y ayudarle a ganar las siguientes peleas.
+
+Que no seas el carry principal durante una parte de la partida no significa que hayas dejado de ser importante.
+
+Cuando tu equipo va perdiendo
+Evita la mentalidad de que necesitas conseguir una kill inmediatamente para remontar.
+
+El enemigo puede cometer errores, especialmente en Oro, Platino y Esmeralda. Tu objetivo es mantener suficientes recursos para aprovecharlos cuando ocurran.
+
+Cuando pierdes varias partidas
+Establecería un máximo habitual de tres clasificatorias consecutivas por bloque. Si pierdes dos seguidas y notas que estás tomando decisiones por frustración, termina el bloque.
+
+No se trata de que el matchmaking te vaya a castigar por perder. Se trata de que tu nivel de atención y toma de decisiones puede deteriorarse.
+
+24. Qué estadísticas debes controlar
+No utilizaría el KDA como tu principal indicador de progreso.
+
+Métrica
+
+Objetivo orientativo
+
+CS al minuto 10
+
+70-80, buscando superar esa cifra en líneas favorables.
+
+CS al minuto 15
+
+110-125 o más, según la partida.
+
+CS/min general
+
+7-8 de forma consistente.
+
+CS/min en partidas favorables
+
+8-9 o más cuando el mapa lo permita.
+
+Muertes evitables
+
+Reducirlas progresivamente.
+
+Diferencia de oro al 15
+
+Mejorar respecto a tus partidas anteriores.
+
+Participación en peleas importantes
+
+Llegar preparado a aquellas que debías disputar.
+
+Daño por minuto
+
+Mejorar respecto a tu media con cada campeón.
+
+Daño a objetivos
+
+Comprobar si conviertes las ventajas en progreso.
+
+Estas cifras son objetivos de entrenamiento, no requisitos oficiales para alcanzar Diamante.
+
+No debes dejar perder un Nashor decisivo para mantener 8 CS por minuto. Tampoco inflar el daño golpeando permanentemente a un tanque que se cura sin conseguir ninguna ventaja.
+
+Calculadora de CS por minuto
+Duración en minutos
+30
+CS totales
+210
+Tu ritmo de farmeo
+7.00 CS/min
+Objetivo a 7 CS/min
+210 CS
+
+Objetivo a 8 CS/min
+240 CS
+
+Buen punto de partida para trabajar la consistencia.
+25. Cómo revisar tus partidas
+No necesitas ver una repetición completa de 40 minutos cada vez que pierdes.
+
+Dedica entre 5 y 10 minutos a revisar los momentos importantes.
+
+Revisión de fase de líneas
+Observa las primeras tres oleadas, el primer intercambio importante, tu primera vuelta a base y tu primera muerte.
+
+Comprueba si respetaste el nivel 2, si estuviste coordinado con el support y si aprovechaste las habilidades enemigas falladas.
+
+Revisión de teamfights
+Selecciona una pelea donde hayas hecho poco daño. Visualízala desde tu perspectiva, preferiblemente sin información adicional de los enemigos que no tenías durante la partida.
+
+Pregúntate:
+
+¿Cuándo podría haber llegado?
+
+¿Qué habilidad estaba esperando que utilizara el enemigo?
+
+¿Podía haber realizado algún básico adicional?
+
+¿En qué momento pude avanzar y no lo hice?
+
+¿Me alejé demasiado de mi support?
+
+¿Utilicé mis hechizos defensivos correctamente?
+
+¿Dejé de atacar cuando todavía podía hacerlo?
+
+Para ti, probablemente sea tan importante revisar una pelea en la que sobreviviste haciendo poco daño como una pelea en la que moriste.
+
+Clasifica tus muertes
+Tipo de muerte
+
+Corrección
+
+Mecánica
+
+Practicar kiting, habilidades y Flash.
+
+Falta de visión
+
+Revisar rutas y posición enemiga.
+
+Exceso de agresividad
+
+Respetar habilidades y superioridad numérica.
+
+Mala anticipación
+
+Preparar objetivos y desplazamientos antes.
+
+Mala economía
+
+Comprar antes de luchar.
+
+Error de equipo seguido voluntariamente
+
+Aprender a abandonar malas jugadas.
+
+Busca patrones. Una muerte aislada puede ser accidental; repetir el mismo error en diez partidas indica qué debes entrenar.
+
+26. Plan de entrenamiento de 60 partidas
+No intentaría corregir todo simultáneamente. Eso puede hacer que juegues peor mientras estás pensando en demasiadas cosas.
+
+Fase 1 — Recuperar fundamentos
+Partidas 1-10
+Campeones: Jinx y Ashe.
+
+Trabaja farmeo, nivel 2, posición respecto al support y resets. No te obsesiones con el rango inicial.
+
+Fase 2 — Trading y agresividad
+Partidas 11-25
+Campeón prioritario: Ashe.
+
+Castiga last hits, habilidades falladas y ventajas de nivel. Aprende a generar oportunidades sin esperar permanentemente al support.
+
+Fase 3 — Macro y recursos
+Partidas 26-40
+Campeón prioritario: Jinx.
+
+Trabaja CS durante el mid game, rotaciones, compras y preparación de objetivos.
+
+Fase 4 — Teamfights
+Partidas 41-50
+Campeones: Jinx y Xayah.
+
+Identifica amenazas, aumenta tu tiempo realizando daño y revisa todas las peleas importantes donde hayas sido excesivamente pasivo.
+
+Fase 5 — Consistencia competitiva
+Partidas 51-60
+Selecciona correctamente entre los tres campeones, adapta objetos y evalúa qué problemas siguen apareciendo.
+Estas 60 partidas constituyen un ciclo de entrenamiento, no una estimación del número de partidas que necesitas para alcanzar Diamante.
+
+Calentamiento antes de jugar
+Dedicaría aproximadamente diez minutos al modo práctica: cinco minutos de last hit, tres de kiting y dos de habilidades específicas de tu campeón.
+
+Con Jinx practica los cambios de arma. Con Ashe, el espaciado y la alternancia entre ataque y movimiento. Con Xayah, la colocación y recuperación de plumas.
+
+No hace falta convertirlo en una obligación de media hora diaria.
+
+27. Cuántas partidas pueden hacer falta para llegar a Diamante
+Subir de manera consistente no significa ganar el 70 % de tus partidas.
+
+Un 55-57 % mantenido durante un volumen suficiente de partidas puede producir un ascenso considerable si tus ganancias y pérdidas de LP son similares.
+
+Simulador de ascenso a Diamante IV
+Rango de partida
+800
+LP actuales de tu división
+0 LP
+
+Winrate
+56%
+45%55%65%75%
+LP por victoria
+25
+LP por derrota
+25
+Partidas estimadas
+267
+LP esperados por partida
++3.0
+
+Modelo teórico con LP constantes. No contempla cambios de MMR, placements, reinicios de temporada ni variaciones de rendimiento.
+Si vuelves a alcanzar Esmeralda II y mantienes un 56 % de victorias con ganancias y pérdidas de 25 LP, el modelo estima aproximadamente 67 partidas adicionales para recorrer los 200 LP hasta Diamante IV.
+
+No necesitas dominar todas las partidas. Necesitas ser ligeramente mejor que tus rivales de manera repetida.
+
+PARTE VIII — Recursos para aprender
+28. Jugadores, guías y canales recomendados
+De todo el material que he consultado, priorizaría especialmente el coaching de ADC sobre los montajes de grandes jugadas y las partidas en cuentas de elo inferior.
+
+Twitch
+How to Lane on ADC — xFSN Saber
+
+Guía extensa de fase de líneas publicada en mayo de 2026. La utilizaría como primer recurso para solucionar tus problemas de trading.
+
+Fase de líneas · Prioridad muy alta
+Twitch
+When to fight in lane as ADC — xFSN Saber
+
+Centrado en reconocer cuándo puedes luchar en fase de líneas. Especialmente relevante si pierdes matchups que deberías ganar.
+
+Trading · Prioridad muy alta
+wtf is that damage - xFSN_Saber on Twitch
+If you can't carry on ADC — xFSN Saber
+
+Sesión de coaching centrada en los problemas para tener impacto como ADC.
+
+Coaching · Capacidad de carry
+League of Legends ADC Guide: Positioning, Kiting, and Carrying Games
+The Ultimate ADC Guide
+
+Recorrido por fundamentos, fase de líneas, control de oleadas y teamfights. Algunas cuestiones específicas de temporada pueden haber cambiado.
+
+Guía general
+Páginas que utilizaría
+Web
+
+Para qué utilizarla
+
+Skill Capped
+
+Comprender por qué se recomiendan determinados objetos.
+
+Lolalytics
+
+Analizar matchups, objetos y estadísticas detalladas.
+
+U.GG
+
+Consultar rápidamente builds y rendimiento por parche.
+
+OP.GG
+
+Revisar historial y rendimiento personal.
+
+Mobalytics
+
+Fundamentos de macro y fase de líneas.
+
+League of Legends Wiki
+
+Consultar funcionamiento exacto de habilidades, objetos y mecánicas.
+
+Notas oficiales de Riot
+
+Comprobar cambios que afecten a tu champion pool.
+
+Mi recomendación es consumir contenido con un objetivo específico. Si estás trabajando el nivel 2 y los intercambios, no dediques dos horas a ver guías sobre Nashor y macro avanzado.
+
+PARTE IX — Chuleta para todas tus partidas
+29. Checklist interactiva
+Puedes utilizar esta sección antes de cada clasificatoria y marcar los puntos conforme los hayas considerado.
+
+Checklist ADC
+0/20
+Selección de campeón
+
+He identificado cómo quiere ganar la botlane enemiga.
+
+He seleccionado un campeón de mi pool con un propósito.
+
+Sé qué enemigos pueden matarme.
+
+He elegido los hechizos adecuados.
+Fase de líneas
+
+Sé si puedo disputar el nivel 2.
+
+Estoy coordinando mi posición con el support.
+
+Castigo habilidades falladas y last hits.
+
+Sé qué quiero hacer con la oleada.
+
+Intento realizar resets favorables.
+Mid game
+
+Estoy recogiendo recursos sin perder tiempo innecesariamente.
+
+Estoy adaptando los objetos a la partida.
+
+Preparo los objetivos antes de que aparezcan.
+
+No estoy avanzando por zonas peligrosas sin visión.
+Teamfights
+
+Sé qué habilidades enemigas debo respetar.
+
+Estoy atacando al objetivo accesible.
+
+Avanzo cuando desaparecen las amenazas.
+
+Conservo herramientas defensivas cuando las necesito.
+
+Intento volver a participar después de recolocarme.
+Después de la partida
+
+He identificado mi error principal.
+
+Sé qué quiero mejorar en la siguiente partida.
+30. Resumen de tu estrategia para llegar a Diamante
+Tu plan personal
+lol五杀最多的英雄是谁_五杀最多的英雄介绍_3DM网游
+Jinx
+
+Main
+Ashe Runas ADC – Runa Ashe LoL S14 [16.3 ATUALIZADO]
+Ashe
+
+Control
+英雄联盟11.13霞加强怎么玩 霞加强玩法攻略_九游手机游戏
+Xayah
+
+Anti-dive
+Objetivo de farmeo
+
+7-8 CS/min
+
+Partidas consecutivas
+
+2-3
+
+Revisión posterior
+
+5-10 min
+
+Ciclo de entrenamiento
+
+60 partidas
+
+Prioridades de mejora
+
+Aprender a castigar errores enemigos en línea.
+Mejorar el posicionamiento respecto al support.
+Mantener recursos durante el mid game.
+Llegar antes a las peleas importantes.
+Aumentar el tiempo realizando daño.
+Adaptar la itemización.
+Mi diagnóstico de tu caso
+Basándome exclusivamente en lo que me has contado, sospecho que tienes un problema de exceso de respeto al enemigo y falta de iniciativa.
+
+No he analizado tu historial de partidas ni tus repeticiones, por lo que todavía no puedo confirmar ese diagnóstico. También he elegido la champion pool sin conocer cuáles eran tus antiguos mains.
+
+Es posible que durante mucho tiempo hayas interiorizado que un buen ADC es aquel que no muere, cuando en realidad un buen ADC es aquel que consigue realizar mucho daño sin morir innecesariamente.
+
+La diferencia parece pequeña, pero cambia completamente cómo afrontas una partida.
+
+Si tuviera que darte únicamente cinco instrucciones para tus próximas clasificatorias serían estas:
+
+No cedas el nivel 2 gratuitamente.
+
+Castiga las habilidades importantes que falle el enemigo.
+
+No pierdas oleadas por peleas sin propósito.
+
+Llega a los objetivos antes de que empiece la pelea.
+
+Cuando el enemigo gaste las habilidades que pueden matarte, avanza y pega.
+
+No quiero que aprendas a jugar con más miedo para subir a Diamante. Quiero que aprendas exactamente cuándo debes dejar de tenerlo.
+
+
+
+
+

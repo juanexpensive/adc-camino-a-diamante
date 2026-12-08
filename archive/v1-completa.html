@@ -1,0 +1,2849 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Manual de ADC · Camino a Diamante</title>
+    <style>
+      :root {
+        --bg: #0b0b0c;
+        --panel: #151516;
+        --line: #303033;
+        --muted: #a3a3aa;
+        --fg: #f4f4f5;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 85px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          15px/1.6 system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select,
+      input {
+        color: var(--fg);
+        background: #19191b;
+        border: 1px solid #49494e;
+        border-radius: 7px;
+        padding: 10px 12px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #ddd;
+        outline-offset: 2px;
+      }
+      button.active,
+      .primary {
+        background: #eee;
+        color: #111;
+        border-color: #eee;
+        font-weight: 700;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(44px, 7vw, 86px);
+        line-height: 0.98;
+        letter-spacing: -0.075em;
+        font-weight: 750;
+      }
+      h2 {
+        font-size: clamp(26px, 4vw, 36px);
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+      h3 {
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin-top: 8px;
+      }
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      .eyebrow {
+        font-size: 13px;
+        font-weight: 600;
+        color: #b9b9bd;
+      }
+      .shell {
+        max-width: 1450px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+      }
+      aside {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        border-right: 1px solid var(--line);
+        padding: 26px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        overflow: auto;
+      }
+      aside nav {
+        display: grid;
+        gap: 3px;
+      }
+      aside a {
+        text-decoration: none;
+        display: flex;
+        gap: 10px;
+        padding: 9px 10px;
+        border-radius: 6px;
+        color: #b9b9bd;
+        font-size: 13px;
+      }
+      aside a.current,
+      aside a:hover {
+        background: #242426;
+        color: white;
+      }
+      aside a span {
+        color: #777;
+        font-variant-numeric: tabular-nums;
+      }
+      aside .brand {
+        font-weight: 850;
+        font-size: 20px;
+        letter-spacing: -0.06em;
+      }
+      aside .foot {
+        margin-top: auto;
+      }
+      main {
+        min-width: 0;
+        padding: 0 40px 72px;
+        max-width: 1100px;
+        width: 100%;
+        margin: auto;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        background: #0b0b0cf2;
+        backdrop-filter: blur(12px);
+        z-index: 10;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding: 13px 0;
+      }
+      .top strong {
+        font-size: 13px;
+      }
+      .top .actions {
+        display: flex;
+        gap: 7px;
+      }
+      .top button {
+        font-size: 12px;
+        padding: 7px 10px;
+      }
+      .hero {
+        padding: 53px 0 32px;
+      }
+      .hero p {
+        font-size: 17px;
+        max-width: 670px;
+        color: #bbb;
+      }
+      .hero .eyebrow {
+        margin-bottom: 20px;
+      }
+      .hero h1 span {
+        color: #777;
+      }
+      .statline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .pill {
+        border: 1px solid #414145;
+        border-radius: 99px;
+        padding: 5px 11px;
+        font-size: 12px;
+        color: #ccc;
+      }
+      .section {
+        border-top: 1px solid var(--line);
+        padding: 34px 0;
+        scroll-margin-top: 10px;
+      }
+      .sectionhead {
+        display: flex;
+        align-items: baseline;
+        gap: 13px;
+        margin-bottom: 20px;
+      }
+      .num {
+        font-size: 12px;
+        font-weight: 700;
+        color: #888;
+        letter-spacing: 0.12em;
+      }
+      .lead {
+        color: #bbb;
+        margin: -8px 0 19px;
+        max-width: 750px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 18px;
+        min-width: 0;
+      }
+      .card p {
+        color: #c7c7cb;
+      }
+      .card strong {
+        color: #fff;
+      }
+      .hero-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .champ {
+        display: block;
+        text-align: left;
+        padding: 0;
+        overflow: hidden;
+        background: #151516;
+        position: relative;
+        min-width: 0;
+        border: 1px solid #38383c;
+        border-radius: 10px;
+      }
+      .champ.active {
+        border: 2px solid #fff;
+        background: #151516;
+        color: #fff;
+      }
+      .champ .art {
+        height: 130px;
+        background-size: cover;
+        background-position: center 25%;
+        filter: grayscale(100%);
+        opacity: 0.8;
+      }
+      .champ .info {
+        padding: 12px 14px;
+      }
+      .champ strong {
+        font-size: 21px;
+        display: block;
+      }
+      .champ small {
+        font-size: 12px;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 12px 0;
+      }
+      label.field {
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 650;
+        color: #c5c5c8;
+      }
+      select,
+      input[type="number"] {
+        width: 100%;
+        min-width: 0;
+      }
+      select {
+        font-size: 14px;
+      }
+      .result {
+        border-left: 3px solid #fff;
+        padding: 16px 18px;
+        background: #1e1e20;
+        border-radius: 0 9px 9px 0;
+        margin-top: 14px;
+      }
+      .result h3 {
+        font-size: 23px;
+      }
+      .result p {
+        margin: 5px 0;
+        color: #ddd;
+      }
+      .result .eyebrow {
+        margin-bottom: 4px;
+      }
+      .switch {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .switch button {
+        flex: 1;
+        min-width: 95px;
+        font-size: 13px;
+      }
+      .mini {
+        font-size: 12px;
+        color: #aaa;
+      }
+      .stack {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .rule {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 11px 0;
+        border-bottom: 1px solid #303033;
+      }
+      .rule:last-child {
+        border: 0;
+      }
+      .rule b {
+        font-size: 12px;
+        color: #888;
+        min-width: 25px;
+      }
+      .rule div {
+        flex: 1;
+      }
+      .rule p {
+        margin: 2px 0;
+        font-size: 13px;
+        color: #bdbdc2;
+      }
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 9px 0;
+        cursor: pointer;
+      }
+      .check input {
+        accent-color: #e5e5e5;
+        margin-top: 5px;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .check:has(input:checked) span {
+        color: #8e8e94;
+        text-decoration: line-through;
+      }
+      details {
+        border: 1px solid #343438;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-top: 10px;
+        background: #141415;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      details p,
+      details li {
+        color: #c7c7cb;
+      }
+      ul {
+        padding-left: 20px;
+        margin: 8px 0;
+      }
+      li {
+        margin: 5px 0;
+      }
+      .tablewrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        margin-top: 12px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+        min-width: 480px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 11px 13px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        background: #202022;
+        color: #eee;
+      }
+      td {
+        color: #c8c8cd;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .step {
+        border: 1px solid #343438;
+        padding: 14px;
+        border-radius: 8px;
+      }
+      .step .big {
+        font-size: 24px;
+        font-weight: 750;
+        letter-spacing: -0.05em;
+      }
+      .diagram {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 10px 0;
+      }
+      .meter {
+        height: 8px;
+        background: #303033;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .meter > i {
+        display: block;
+        height: 100%;
+        background: #ddd;
+        border-radius: 8px;
+        transition: width 0.2s;
+      }
+      .metric {
+        font-size: 32px;
+        font-weight: 750;
+        letter-spacing: -0.055em;
+        font-variant-numeric: tabular-nums;
+      }
+      .range {
+        width: 100%;
+        accent-color: white;
+        padding: 0;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 14px;
+      }
+      .phase-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .hide {
+        display: none !important;
+      }
+      .quick .deep {
+        display: none;
+      }
+      .wizard .section:not(.shown) {
+        display: none;
+      }
+      .wizard .hero {
+        display: none;
+      }
+      .wizard .section.shown {
+        border: 0;
+      }
+      .mobile-nav {
+        display: none;
+      }
+      .footnote {
+        font-size: 12px;
+        color: #999;
+        margin-top: 12px;
+      }
+      .progress {
+        height: 3px;
+        background: #303033;
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+      }
+      .progress i {
+        height: 100%;
+        display: block;
+        background: white;
+        width: 0;
+      }
+      .tag {
+        font-size: 11px;
+        border: 1px solid #555;
+        padding: 2px 7px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .itemline {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .itemline img {
+        width: 38px;
+        height: 38px;
+        border-radius: 5px;
+        filter: grayscale(1);
+      }
+      footer {
+        border-top: 1px solid #333;
+        padding-top: 20px;
+        color: #aaa;
+        font-size: 12px;
+      }
+      @media (max-width: 850px) {
+        .shell {
+          display: block;
+        }
+        aside {
+          display: none;
+        }
+        main {
+          padding: 0 18px 45px;
+        }
+        .mobile-nav {
+          display: block;
+          width: auto;
+          max-width: 155px;
+          font-size: 12px;
+          padding: 6px;
+        }
+        .top {
+          gap: 5px;
+        }
+        .top strong {
+          display: none;
+        }
+        .top button {
+          padding: 6px 8px;
+        }
+        .hero {
+          padding-top: 36px;
+        }
+      }
+      @media (max-width: 560px) {
+        .grid,
+        .three,
+        .controls,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .hero-cards {
+          gap: 7px;
+        }
+        .champ .art {
+          height: 75px;
+        }
+        .champ .info {
+          padding: 7px;
+        }
+        .champ strong {
+          font-size: 17px;
+        }
+        .champ small {
+          font-size: 10px;
+        }
+        .card {
+          padding: 14px;
+        }
+        .section {
+          padding: 25px 0;
+        }
+        .top .actions {
+          gap: 4px;
+        }
+        .top button {
+          font-size: 11px;
+        }
+        .sectionhead {
+          gap: 9px;
+        }
+        .compare {
+          gap: 8px;
+        }
+        .metric {
+          font-size: 25px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+        }
+        aside,
+        .top,
+        .phase-nav,
+        button {
+          display: none;
+        }
+        main {
+          padding: 0;
+        }
+        .card,
+        .result,
+        details {
+          background: white;
+          color: black;
+          border: 1px solid #aaa;
+        }
+        .card p,
+        .result p,
+        .muted,
+        small {
+          color: #333;
+        }
+        .wizard .section:not(.shown),
+        .quick .deep {
+          display: block;
+        }
+        details {
+          break-inside: avoid;
+        }
+      }
+
+      @media screen {
+        :root {
+          --accent: #ead196;
+          --panel: #18191a;
+          --line: #343536;
+        }
+        .hero {
+          display: grid;
+          grid-template-columns: 1.1fr 1fr;
+          align-items: end;
+          gap: 32px;
+          padding: 48px 0 34px;
+        }
+        .hero h1 {
+          font-family: Georgia, serif;
+          font-weight: 400;
+          font-size: clamp(44px, 5.4vw, 76px);
+          letter-spacing: -0.055em;
+          line-height: 1;
+        }
+        .hero em {
+          display: block;
+          color: var(--accent);
+          font-weight: 400;
+        }
+        .hero p {
+          margin: 0;
+          max-width: 35ch;
+          color: #d0cfca;
+        }
+        .sectionhead .num,
+        .num,
+        .top #currentChamp {
+          color: var(--accent);
+        }
+        .sectionhead {
+          margin-bottom: 16px;
+        }
+        .grid.deep > .card {
+          background: transparent;
+          border: none;
+          border-top: 1px solid var(--line);
+          border-radius: 0;
+          padding: 14px 0;
+        }
+        .grid.deep {
+          column-gap: 24px;
+        }
+        .card,
+        details {
+          border-radius: 6px;
+        }
+        .result {
+          border-color: var(--accent);
+          background: #22221f;
+          border-radius: 0;
+        }
+        .champ {
+          border-radius: 5px;
+        }
+        .champ .art {
+          height: clamp(85px, 12vw, 165px);
+          background-position: 65% 28%;
+          filter: saturate(0.65);
+          opacity: 0.88;
+        }
+        .champ.active {
+          border: 1px solid var(--accent);
+          box-shadow: inset 0 -3px var(--accent);
+        }
+        .champ.active .art,
+        .champ:hover .art {
+          filter: none;
+          opacity: 1;
+        }
+        .champ .info small {
+          font-weight: 400;
+        }
+        aside a.current {
+          box-shadow: inset 2px 0 var(--accent);
+        }
+        .itemline img {
+          filter: none;
+        }
+        .actions button,
+        .mobile-nav {
+          min-height: 40px;
+        }
+        :focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 3px;
+        }
+        @media (max-width: 600px) {
+          html {
+            scroll-padding-top: 122px;
+          }
+          .hero {
+            display: block;
+            padding: 28px 0 24px;
+          }
+          .hero h1 em {
+            display: inline;
+          }
+          .hero p {
+            font-size: 15px;
+            margin-top: 12px;
+          }
+          .top {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 5px;
+            padding: 6px 0;
+          }
+          .mobile-nav {
+            width: 100%;
+            max-width: none;
+          }
+          .actions button {
+            flex: 1;
+          }
+          .champ .art {
+            height: 74px;
+          }
+          .champ .info {
+            padding: 8px;
+          }
+          .champ small {
+            font-size: 11px;
+            line-height: 1.25;
+            display: block;
+          }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <div>
+          <div class="brand">Manual de ADC</div>
+          <small>Solo / Dúo · Parche 26.23</small>
+        </div>
+        <nav id="sideNav"></nav>
+        <div class="foot">
+          <div class="eyebrow">Progreso de sesión</div>
+          <div class="meter"><i id="checkBar"></i></div>
+          <small id="checkCount">0 tareas</small>
+          <p class="mini">El progreso se guarda en este navegador.</p>
+        </div>
+      </aside>
+      <main>
+        <div class="top">
+          <strong><span id="currentChamp"></span> · Guía de partida</strong
+          ><select
+            class="mobile-nav"
+            id="mobileNav"
+            aria-label="Navegar por secciones"
+          ></select>
+          <div class="actions">
+            <button id="quickBtn" aria-pressed="false">Modo rápido</button
+            ><button id="wizardBtn" aria-pressed="false">Por fases</button
+            ><button id="resetBtn">Nueva partida</button>
+          </div>
+          <div class="progress"><i id="scrollProgress"></i></div>
+        </div>
+        <header class="hero">
+          <h1>Camino a <em>Diamante</em></h1>
+          <p>
+            Elige tu ADC, prepara las primeras oleadas y decide qué habilidad
+            rival tienes que ver antes de entrar a pegar.
+          </p>
+        </header>
+        <section class="section" id="draft" data-name="Selección">
+          <div class="sectionhead">
+            <span class="num">01</span>
+            <h2>Selección de campeón</h2>
+          </div>
+          <p class="lead">
+            Elige el campeón que vas a jugar. Si dudas entre dos, compara las
+            composiciones en el selector de abajo.
+          </p>
+          <div class="hero-cards" id="champCards"></div>
+          <div class="card">
+            <h3>Selector de draft</h3>
+            <div class="controls">
+              <label class="field"
+                >Amenaza principal<select id="enemy">
+                  <option value="normal">Equilibrada / desconocida</option>
+                  <option value="dive">Asesinos o dive múltiple</option>
+                  <option value="poke">Poke y rango superior</option>
+                  <option value="tank">Muchos tanques</option>
+                </select></label
+              ><label class="field"
+                >Support aliado<select id="support">
+                  <option value="unknown">Desconocido / mago</option>
+                  <option value="enchant">Lulu, Milio, Janna...</option>
+                  <option value="engage">Nautilus, Leona, Rell...</option>
+                  <option value="rakan">Rakan</option>
+                  <option value="braum">Braum</option>
+                  <option value="poke">Karma, Lux, Xerath...</option>
+                </select></label
+              ><label class="field"
+                >Qué necesita tu equipo<select id="team">
+                  <option value="normal">Equilibrio</option>
+                  <option value="damage">Daño sostenido</option>
+                  <option value="engage">Iniciación / picks</option>
+                </select></label
+              ><label class="field"
+                >Tu confianza con Xayah<select id="confidence">
+                  <option value="yes">Suficiente para ranked</option>
+                  <option value="no">Todavía practicando</option>
+                </select></label
+              >
+            </div>
+            <div class="result" id="draftResult" aria-live="polite"></div>
+            <button class="primary" id="usePick" style="margin-top: 12px">
+              Usar recomendación
+            </button>
+          </div>
+          <div class="grid deep" style="margin-top: 12px">
+            <div class="card">
+              <h3>Solo queue</h3>
+              <p>
+                Prioriza Jinx si el draft es razonable; Ashe para controlar el
+                ritmo y Xayah cuando las amenazas entren hacia ti. No fuerces
+                Xayah contra alcance superior solo por ver un asesino.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Duo queue</h3>
+              <p>
+                Jinx + Lulu/Thresh · Ashe + Braum/Karma/Nautilus · Xayah +
+                Rakan/Rell. Pactad nivel 2, crash, reset y qué habilidad guardar
+                para frenar al rival que salte sobre ti.
+              </p>
+            </div>
+          </div>
+          <div id="draftChecks"></div>
+        </section>
+        <section class="section" id="champion" data-name="Plan del campeón">
+          <div class="sectionhead">
+            <span class="num">02</span>
+            <h2>Tu plan de campeón</h2>
+          </div>
+          <div class="card">
+            <div class="eyebrow" id="champLabel"></div>
+            <h3 id="champTitle" style="font-size: 26px; margin-top: 5px"></h3>
+            <p id="champWin"></p>
+            <div class="switch" id="stateBtns">
+              <button data-state="ahead">Voy ganando</button
+              ><button data-state="even">Voy igualado</button
+              ><button data-state="behind">Voy perdiendo</button>
+            </div>
+            <div class="result" id="champPlan" aria-live="polite"></div>
+            <div class="grid deep" style="margin-top: 15px">
+              <div>
+                <h3>Habilidades y ventanas</h3>
+                <div id="abilities"></div>
+              </div>
+              <div>
+                <h3>Supports y riesgos</h3>
+                <div id="synergies"></div>
+                <p id="champRisk"></p>
+                <a id="buildLink" target="_blank" rel="noopener"
+                  >Build actualizada ↗</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section" id="lane" data-name="Fase de líneas">
+          <div class="sectionhead">
+            <span class="num">03</span>
+            <h2>Fase de líneas</h2>
+          </div>
+          <p class="lead">
+            Tu prioridad de entrenamiento: dejar de regalar presión y convertir
+            los errores rivales en pequeñas ventajas.
+          </p>
+          <div class="card">
+            <h3>Plan del 2v2</h3>
+            <div class="controls">
+              <label class="field"
+                >Tu botlane<select id="ourLane">
+                  <option value="scale">Escalado / protección</option>
+                  <option value="engage">Engage / all-in</option>
+                  <option value="poke">Poke / rango</option>
+                  <option value="sustain">Sustain</option>
+                </select></label
+              ><label class="field"
+                >Botlane rival<select id="theirLane">
+                  <option value="engage">Engage / all-in</option>
+                  <option value="poke">Poke / rango</option>
+                  <option value="sustain">Sustain</option>
+                  <option value="scale">Escalado / protección</option>
+                </select></label
+              >
+            </div>
+            <div class="result" id="laneResult" aria-live="polite"></div>
+          </div>
+          <div class="steps" style="margin-top: 12px">
+            <div class="step">
+              <div class="big">01</div>
+              <h3>Primera wave</h3>
+              <p>
+                Disputa el push si tu 2v2 lo permite; si no, conserva vida y
+                experiencia.
+              </p>
+            </div>
+            <div class="step">
+              <div class="big">02</div>
+              <h3>Nivel 2</h3>
+              <p>
+                Con la experiencia compartida de toda la primera oleada, el
+                tercer súbdito cuerpo a cuerpo de la segunda suele darte nivel
+                2. Si el rival llega antes, retrocede.
+              </p>
+            </div>
+            <div class="step">
+              <div class="big">03</div>
+              <h3>Crash</h3>
+              <p>
+                Si ganaste push, lleva la wave a torre para visión, reset o
+                presión. Evita regalarte al jungla.
+              </p>
+            </div>
+          </div>
+          <div class="grid" style="margin-top: 12px">
+            <div class="card">
+              <h3>Ventanas de trading</h3>
+              <div class="stack">
+                <div>01 · ADC enemigo va a last hitear.</div>
+                <div>02 · Falla el gancho, stun o habilidad clave.</div>
+                <div>03 · Ventaja de nivel, vida, maná o compra.</div>
+                <div>04 · Tu support puede responder contigo.</div>
+              </div>
+              <p><strong>Un básico y salir ya es ganar un trade.</strong></p>
+            </div>
+            <div class="card">
+              <h3>Juega en paralelo</h3>
+              <svg
+                class="diagram"
+                viewBox="0 0 320 116"
+                role="img"
+                aria-label="Dos aliados a la misma altura permiten responder juntos; un aliado adelantado puede quedar solo"
+              >
+                <g fill="none" stroke="#555">
+                  <rect x="3" y="4" width="152" height="106" rx="8" />
+                  <rect x="165" y="4" width="152" height="106" rx="8" />
+                </g>
+                <g fill="#888">
+                  <circle cx="39" cy="30" r="9" />
+                  <circle cx="115" cy="30" r="9" />
+                  <circle cx="201" cy="30" r="9" />
+                  <circle cx="277" cy="30" r="9" />
+                </g>
+                <g fill="#eee">
+                  <circle cx="39" cy="76" r="9" />
+                  <circle cx="115" cy="76" r="9" />
+                  <circle cx="201" cy="90" r="9" />
+                  <circle cx="277" cy="54" r="9" />
+                </g>
+                <path
+                  d="M39 76H115 M201 90L277 54"
+                  stroke="#ccc"
+                  stroke-dasharray="4 5"
+                />
+                <g fill="#ccc" font-size="10" text-anchor="middle">
+                  <text x="79" y="103">Respuesta mutua</text>
+                  <text x="241" y="103">Riesgo de 1v2</text>
+                </g>
+              </svg>
+              <p>
+                La posición importa más que estar en una coordenada idéntica.
+                Respeta las habilidades y el alcance de ambos.
+              </p>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 12px">
+            <h3>¿Qué hago con la oleada?</h3>
+            <label class="field" style="margin-top: 10px"
+              >Situación<select id="wave">
+                <option value="reset">Quiero volver a base</option>
+                <option value="gank">Mi jungla quiere gankear</option>
+                <option value="ahead">
+                  Voy por delante y puedo negar farm
+                </option>
+                <option value="objective">Objetivo próximo</option>
+                <option value="roam">Mi support se ha ido</option>
+                <option value="danger">Jungla enemigo desaparecido</option>
+                <option value="frozen">Rival me ha congelado</option>
+                <option value="dead">El rival ha muerto</option>
+              </select></label
+            >
+            <div class="result" id="waveResult"></div>
+          </div>
+          <details class="deep">
+            <summary>Freeze, slow push y crash: conceptos</summary>
+            <svg
+              class="diagram"
+              viewBox="0 0 330 155"
+              aria-label="Diagramas de oleadas"
+              role="img"
+            >
+              <g fill="#aaa" font-size="11">
+                <text x="3" y="12">Freeze</text>
+                <text x="3" y="65">Slow push</text>
+                <text x="3" y="118">Fast push / crash</text>
+              </g>
+              <g fill="#333">
+                <rect x="3" y="18" width="324" height="30" rx="5" />
+                <rect x="3" y="71" width="324" height="30" rx="5" />
+                <rect x="3" y="124" width="324" height="30" rx="5" />
+              </g>
+              <g fill="#777">
+                <rect x="9" y="21" width="9" height="24" />
+                <rect x="312" y="21" width="9" height="24" />
+                <rect x="9" y="74" width="9" height="24" />
+                <rect x="312" y="74" width="9" height="24" />
+                <rect x="9" y="127" width="9" height="24" />
+                <rect x="312" y="127" width="9" height="24" />
+              </g>
+              <g fill="#f2f2f2">
+                <circle cx="35" cy="39" r="4" />
+                <circle cx="46" cy="39" r="4" />
+                <circle cx="57" cy="39" r="4" />
+                <circle cx="120" cy="92" r="4" />
+                <circle cx="132" cy="92" r="4" />
+                <circle cx="144" cy="92" r="4" />
+                <circle cx="156" cy="92" r="4" />
+                <circle cx="168" cy="92" r="4" />
+                <circle cx="180" cy="92" r="4" />
+                <circle cx="192" cy="92" r="4" />
+                <circle cx="249" cy="145" r="4" />
+                <circle cx="261" cy="145" r="4" />
+                <circle cx="273" cy="145" r="4" />
+                <circle cx="285" cy="145" r="4" />
+                <circle cx="297" cy="145" r="4" />
+              </g>
+              <g fill="#888">
+                <circle cx="48" cy="27" r="4" />
+                <circle cx="59" cy="27" r="4" />
+                <circle cx="70" cy="27" r="4" />
+                <circle cx="81" cy="27" r="4" />
+                <circle cx="92" cy="27" r="4" />
+                <circle cx="185" cy="80" r="4" />
+                <circle cx="197" cy="80" r="4" />
+                <circle cx="209" cy="80" r="4" />
+              </g>
+            </svg>
+            <p>
+              <b>Freeze:</b> mantén un pequeño excedente enemigo fuera del rango
+              de tu torre; cerca de ella, suelen servir 3–4 casters de ventaja,
+              según posición y vida. <b>Slow push:</b> crea una pequeña ventaja
+              de súbditos y acumula waves. <b>Crash:</b> empuja hasta que la
+              torre reciba tu oleada; después puede rebotar. Si no puedes hacer
+              crash sin morir, acepta un reset imperfecto.
+            </p>
+          </details>
+          <div id="laneChecks"></div>
+        </section>
+        <section class="section" id="items" data-name="Itemización">
+          <div class="sectionhead">
+            <span class="num">04</span>
+            <h2>Itemización y timing</h2>
+          </div>
+          <p class="lead">
+            No preguntes solo qué objeto contrarresta al rival. Pregunta si
+            resolver ese problema ahora vale más que completar tu siguiente
+            spike.
+          </p>
+          <div class="card">
+            <h3>Asistente de compra</h3>
+            <div class="controls">
+              <label class="field"
+                >Objetos principales terminados (sin botas)<select id="cores">
+                  <option value="0">0 · fase de líneas</option>
+                  <option value="1">1 · primer core</option>
+                  <option value="2">2 · segundo core</option>
+                  <option value="3">3 o más</option>
+                </select></label
+              ><label class="field"
+                >Problema principal<select id="problem">
+                  <option value="none">Ninguno importante</option>
+                  <option value="heal">Curaciones</option>
+                  <option value="armor">Armadura acumulada</option>
+                  <option value="both">Curaciones + armadura</option>
+                  <option value="magic">Burst mágico</option>
+                  <option value="physical">Burst físico</option>
+                  <option value="cc">CC que me mata</option>
+                  <option value="poke">Poke / desgaste</option>
+                </select></label
+              ><label class="field"
+                >Impacto del problema<select id="severity">
+                  <option value="future">Potencial, todavía no decisivo</option>
+                  <option value="now">Afecta a trades o peleas ahora</option>
+                  <option value="critical">Me impide ganar / pegar</option>
+                </select></label
+              ><label class="field"
+                >¿Un aliado ya lo soluciona de forma fiable?<select
+                  id="covered"
+                >
+                  <option value="no">No / no lo sé</option>
+                  <option value="yes">Sí, en los objetivos relevantes</option>
+                </select></label
+              ><label class="field"
+                >¿Puedo completar el core en esta compra?<select id="finish">
+                  <option value="no">No</option>
+                  <option value="yes">Sí</option>
+                </select></label
+              ><label class="field"
+                >¿Hay pelea decisiva pronto?<select id="soon">
+                  <option value="no">No</option>
+                  <option value="yes">Sí, antes del siguiente reset</option>
+                </select></label
+              >
+            </div>
+            <div class="result" id="itemResult" aria-live="polite"></div>
+            <p class="mini">
+              Heurística de entrenamiento, no optimizador de DPS. Comprueba oro,
+              receta, restricciones y datos de tu build en la tienda.
+            </p>
+          </div>
+          <div class="grid" style="margin-top: 12px">
+            <div class="card">
+              <div class="itemline">
+                <img
+                  src="DATA_URI_REMOVED"
+                  alt=""
+                  loading="lazy"
+                />
+                <div>
+                  <div class="eyebrow">Antiheal · componente</div>
+                  <h3>Llamada del verdugo</h3>
+                </div>
+              </div>
+              <div class="metric">800 g</div>
+              <p>
+                40% de heridas graves durante 3 s al infligir daño físico a
+                campeones. Reduce curación, no escudos. No se acumula con otras
+                heridas graves.
+              </p>
+              <details open>
+                <summary>¿Antes del primer core?</summary>
+                <p>
+                  Solo si la curación ya cambia el resultado de tus intercambios
+                  o all-ins y puedes aplicar el efecto al receptor de la
+                  curación. Contra Soraka + Senna, por ejemplo, pega al objetivo
+                  que están curando. Si solo te curan el poke entre trades
+                  cuando ya caducó el efecto, comprarlo puede aportar poco.
+                </p>
+              </details>
+              <details>
+                <summary>¿Cuándo completar Recordatorio letal?</summary>
+                <p>
+                  Cuando necesites penetración y crítico, normalmente en el
+                  tercer o cuarto objeto. Si ya llevas el componente, no corras
+                  a completarlo solo por el antiheal: el porcentaje no aumenta.
+                  Si necesitas mucha penetración muy pronto, puedes adelantarlo.
+                  Si otro aliado cubre bien la curación y no tienes componente,
+                  valora Dominik.
+                </p>
+              </details>
+            </div>
+            <div class="card">
+              <div class="itemline">
+                <img
+                  src="DATA_URI_REMOVED"
+                  alt=""
+                  loading="lazy"
+                />
+                <div>
+                  <div class="eyebrow">Penetración · objeto</div>
+                  <h3>Recuerdos de lord Dominik</h3>
+                </div>
+              </div>
+              <div class="metric">35%</div>
+              <p>
+                Penetración de armadura porcentual (26.23). Recordatorio letal:
+                30% + heridas graves. Son alternativas excluyentes, no dos
+                objetos para combinar.
+              </p>
+              <details open>
+                <summary>¿Tercero o cuarto?</summary>
+                <p>
+                  Tercero si la frontline que puedes pegar ya tiene armadura
+                  relevante; cuarto si todavía puedes matar eficientemente a los
+                  objetivos accesibles y otro objeto te da un spike mayor.
+                  Segundo es excepcional: tu primer core debe permitirte
+                  funcionar y la armadura ya debe estar bloqueando las peleas.
+                </p>
+              </details>
+              <details>
+                <summary>¿Qué miro con TAB?</summary>
+                <p>
+                  Quién está fed, qué armadura tiene realmente (nivel y
+                  objetos), a quién podrás pegar y cuándo luchas. No compres por
+                  ver dos tanques en draft si todavía no tienen armadura o ni
+                  siquiera serán tus objetivos. Últimas palabras puede ser un
+                  puente si la penetración ya importa.
+                </p>
+              </details>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 12px">
+            <h3>Simulador de penetración</h3>
+            <p>
+              Daño físico de un golpe hipotético de 100 antes de armadura. Mueve
+              la armadura del objetivo y compara.
+            </p>
+            <label class="field" style="margin-top: 14px"
+              >Armadura enemiga: <strong id="armorVal">150</strong
+              ><input
+                class="range"
+                type="range"
+                min="0"
+                max="350"
+                step="5"
+                value="150"
+                id="armor" /></label
+            ><label class="field"
+              >Penetración porcentual<select id="pen">
+                <option value="35">35% · Dominik (26.23)</option>
+                <option value="30">30% · Recordatorio letal (26.23)</option>
+                <option value="20">20% · ejemplo</option>
+              </select></label
+            >
+            <div class="compare">
+              <div>
+                <div class="eyebrow">Sin penetración</div>
+                <div class="metric" id="damage0"></div>
+                <div class="meter"><i id="damageBar0"></i></div>
+              </div>
+              <div>
+                <div class="eyebrow">Con penetración</div>
+                <div class="metric" id="damage1"></div>
+                <div class="meter"><i id="damageBar1"></i></div>
+              </div>
+            </div>
+            <p id="penExplain"></p>
+            <p class="mini">
+              Fórmula para armadura no negativa: 100 × 100 / (100 + armadura
+              efectiva). Mantiene AD, crítico y velocidad de ataque constantes;
+              no compara objetos completos ni contempla reducción de armadura,
+              letalidad u otras pasivas.
+            </p>
+          </div>
+          <details class="deep">
+            <summary>Defensivos: cuándo romper el core</summary>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Problema</th>
+                    <th>Componente / objeto</th>
+                    <th>Timing</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>AP fed te mata de una rotación</td>
+                    <td>Componente de RM / Hexdrinker → Fauces</td>
+                    <td>
+                      Antes del siguiente core si no sobrevives; verifica
+                      incompatibilidad de Lifeline con Arcoescudo.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Asesino físico</td>
+                    <td>
+                      Armadura / componente de Ángel de la guarda; Arcoescudo si
+                      procede
+                    </td>
+                    <td>
+                      Si cambia tu supervivencia en la próxima pelea. GA tarde
+                      normalmente; resurrección no sirve si todo el equipo
+                      pierde.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Malzahar R u otra supresión</td>
+                    <td>
+                      Fajín de mercurio si está disponible y es compatible
+                    </td>
+                    <td>
+                      Compra cuando esa habilidad sea el motivo real de tus
+                      muertes. Limpiar no quita supresión ni levantamientos.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Poke antes de combatir</td>
+                    <td>Robo de vida / Sanguinaria</td>
+                    <td>
+                      Adelanta si puedes recuperar vida atacando. No sacrifiques
+                      daño por sustain que no puedes utilizar.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Control limpiable en draft</td>
+                    <td>Limpiar + Flash, según composición</td>
+                    <td>
+                      Desde selección. Barrera contra burst si encaja; Fantasmal
+                      solo si el posicionamiento lo requiere.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="deep">
+            <summary>Ejemplos de compra y regla económica</summary>
+            <p>
+              <strong>Jinx, primer reset, 800 g, Soraka:</strong> si dos trades
+              por wave se revierten por curaciones durante el intercambio y
+              puedes mantener heridas, Verdugo. Si la línea es pasiva y puedes
+              completar tu primer gran spike pronto, sigue core.
+            </p>
+            <p>
+              <strong>Ashe, dos objetos, Ornn y Sejuani con armadura:</strong>
+              tercer objeto penetración si son quienes bloquean tus básicos. Si
+              además curan mucho y nadie lo cubre, Recordatorio letal.
+            </p>
+            <p>
+              <strong>Xayah, un objeto, Fizz muy fed:</strong> si mueres incluso
+              utilizando bien R y Flash, compra RM antes del segundo core; si
+              con posicionamiento/R puedes sobrevivir, prioriza daño.
+            </p>
+            <p>
+              El coste de oportunidad es el retraso del siguiente objeto
+              completo. A 350 g/min de oro disponible, 800 g equivalen a unos
+              2,3 min en un modelo simplificado, no a una predicción de partida.
+              Si puedes completar el core ahora y el problema aún no es urgente,
+              suele ser mejor hacerlo.
+            </p>
+          </details>
+          <div id="itemChecks"></div>
+        </section>
+        <section class="section" id="macro" data-name="Mid game y objetivos">
+          <div class="sectionhead">
+            <span class="num">05</span>
+            <h2>Mid game y objetivos</h2>
+          </div>
+          <div class="card">
+            <h3>El ciclo de recursos</h3>
+            <div class="steps" style="margin-top: 12px">
+              <div class="step">
+                <div class="big">1</div>
+                <h3>Recoge</h3>
+                <p>Una oleada segura, sin disputar farm innecesariamente.</p>
+              </div>
+              <div class="step">
+                <div class="big">2</div>
+                <h3>Empuja</h3>
+                <p>Solo hasta donde puedas salir sin regalarte.</p>
+              </div>
+              <div class="step">
+                <div class="big">3</div>
+                <h3>Muévete</h3>
+                <p>Compra, rota o acompaña. Repite según el mapa.</p>
+              </div>
+            </div>
+            <p>
+              Mid suele ser preferible tras la fase de líneas por seguridad y
+              acceso a objetivos. Si está ocupado, recoge una side segura; no
+              seas splitpusher por defecto.
+            </p>
+          </div>
+          <div class="card" style="margin-top: 12px">
+            <h3>¿Voy a esa pelea?</h3>
+            <div class="controls">
+              <label class="field"
+                >¿Llegas antes de que termine?<select id="arrive">
+                  <option value="yes">Sí</option>
+                  <option value="no">No</option>
+                </select></label
+              ><label class="field"
+                >¿Ruta segura?<select id="route">
+                  <option value="yes">Sí</option>
+                  <option value="no">No</option>
+                </select></label
+              ><label class="field"
+                >¿Pelea razonable?<select id="fight">
+                  <option value="yes">Sí / oportunidad clara</option>
+                  <option value="no">No / inferioridad sin opción</option>
+                </select></label
+              ><label class="field"
+                >¿Objetivo decisivo o nexo?<select id="decisive">
+                  <option value="no">No</option>
+                  <option value="yes">Sí</option>
+                </select></label
+              >
+            </div>
+            <div class="result" id="rotateResult"></div>
+          </div>
+          <div class="card" style="margin-top: 12px">
+            <h3>Cuenta atrás de objetivos</h3>
+            <div class="steps" style="margin-top: 12px">
+              <div class="step">
+                <div class="big">90–60 s</div>
+                <p>Oro, vida, maná, hechizos. ¿Necesitas reset?</p>
+              </div>
+              <div class="step">
+                <div class="big">60–40 s</div>
+                <p>Compra y vuelve al mapa con antelación.</p>
+              </div>
+              <div class="step">
+                <div class="big">40–0 s</div>
+                <p>
+                  Empuja si puedes, acompaña visión, identifica flancos. No seas
+                  el primero en entrar a ciegas.
+                </p>
+              </div>
+            </div>
+            <p class="mini">
+              Tiempos orientativos según distancia, estado de oleadas y
+              objetivos. No pegues al monstruo mientras tu equipo pierde una
+              pelea a tu lado.
+            </p>
+          </div>
+          <div id="macroChecks"></div>
+        </section>
+        <section class="section" id="teamfight" data-name="Teamfights">
+          <div class="sectionhead">
+            <span class="num">06</span>
+            <h2>Teamfights y daño</h2>
+          </div>
+          <p class="lead">
+            Tu problema no es necesariamente el KDA: es el tiempo de daño útil
+            que estás dejando escapar.
+          </p>
+          <div class="card">
+            <h3>Semáforo de amenazas</h3>
+            <div class="controls">
+              <label class="field"
+                >Amenaza principal<select id="threat">
+                  <option value="ready">Disponible o desaparecida</option>
+                  <option value="used">Gastada / controlada</option>
+                  <option value="none">No puede alcanzarme</option>
+                </select></label
+              ><label class="field"
+                >¿Tengo objetivo seguro?<select id="target">
+                  <option value="yes">Sí, puedo pegar al menos a uno</option>
+                  <option value="no">No</option>
+                </select></label
+              ><label class="field"
+                >¿Tengo cobertura / defensa?<select id="peel">
+                  <option value="yes">Sí, aliado o habilidad propia</option>
+                  <option value="no">No</option>
+                </select></label
+              >
+            </div>
+            <div class="result" id="fightResult" aria-live="polite"></div>
+            <p class="mini">
+              Reevalúa tras cada habilidad relevante: una amenaza gastada no
+              hace desaparecer las demás.
+            </p>
+          </div>
+          <div class="grid" style="margin-top: 12px">
+            <div class="card">
+              <h3>Front-to-back</h3>
+              <svg
+                class="diagram"
+                viewBox="0 0 310 170"
+                role="img"
+                aria-label="Ataca al tanque accesible desde detrás de tus aliados, en vez de cruzar la primera línea"
+              >
+                <g fill="#777">
+                  <circle cx="70" cy="24" r="13" />
+                  <circle cx="240" cy="24" r="13" />
+                  <circle cx="155" cy="59" r="20" />
+                </g>
+                <g fill="#ddd">
+                  <circle cx="155" cy="100" r="17" />
+                  <circle cx="100" cy="134" r="13" />
+                  <circle cx="210" cy="145" r="14" />
+                </g>
+                <g font-size="9" text-anchor="middle">
+                  <g fill="#fff">
+                    <text x="70" y="27">MID</text>
+                    <text x="240" y="27">ADC</text>
+                    <text x="155" y="62">TANK</text>
+                  </g>
+                  <g fill="#111">
+                    <text x="155" y="103">TOP</text>
+                    <text x="100" y="137">SUP</text>
+                    <text x="210" y="148">TÚ</text>
+                  </g>
+                </g>
+                <path
+                  d="M210 130Q238 90 177 62"
+                  stroke="#eee"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-dasharray="5 4"
+                />
+                <path
+                  d="M223 144Q299 95 247 37"
+                  stroke="#777"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-dasharray="4 5"
+                />
+                <path
+                  d="M284 86l12 12m0-12l-12 12"
+                  stroke="#aaa"
+                  stroke-width="2"
+                />
+              </svg>
+              <p>
+                Pega al objetivo accesible más seguro. Cambia si aparece una
+                amenaza o carry vulnerable sin aumentar demasiado el riesgo.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Tiempo de daño</h3>
+              <p class="mini">Ejemplo conceptual · 12 segundos</p>
+              <div id="uptime"></div>
+              <p>
+                Recolócate para esquivar, pero vuelve a pegar. No esperes a que
+                muera todo el equipo rival para participar.
+              </p>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 12px">
+            <h3>Contra qué estás jugando</h3>
+            <div class="switch" id="compBtns">
+              <button data-comp="dive">Dive / asesinos</button
+              ><button data-comp="tank">Tanques</button
+              ><button data-comp="poke">Poke</button
+              ><button data-comp="cc">CC</button>
+            </div>
+            <div class="result" id="compResult"></div>
+          </div>
+          <details class="deep">
+            <summary>Amenazas concretas y cuándo volver a pegar</summary>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Enemigo</th>
+                    <th>Respeta</th>
+                    <th>Ventana de daño</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Malphite</td>
+                    <td>R, rango de iniciación, no agruparte</td>
+                    <td>
+                      R gastada, si las demás amenazas no pueden alcanzarte.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Vi</td>
+                    <td>R dirigida y Q; cercanía al peel</td>
+                    <td>
+                      R usada sobre otro, Vi controlada o fuera de alcance.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Zed</td>
+                    <td>Flancos, sombras y R</td>
+                    <td>
+                      Está comprometido, sin escape relevante o controlado.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Nautilus</td>
+                    <td>Q y R; los súbditos bloquean Q, no R</td>
+                    <td>Ambas herramientas gastadas o posición segura.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <div id="fightChecks"></div>
+        </section>
+        <section class="section" id="training" data-name="Entrenamiento">
+          <div class="sectionhead">
+            <span class="num">07</span>
+            <h2>Entrenamiento y revisión</h2>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3>CS por minuto</h3>
+              <div class="controls">
+                <label class="field"
+                  >Minutos<input
+                    id="minutes"
+                    type="number"
+                    min="1"
+                    max="120"
+                    value="30" /></label
+                ><label class="field"
+                  >CS<input
+                    id="cs"
+                    type="number"
+                    min="0"
+                    max="2000"
+                    value="210"
+                /></label>
+              </div>
+              <div class="metric" id="csRate"></div>
+              <p id="csTarget"></p>
+              <p class="mini">
+                Orientativo: 70–80 CS al 10, 105–120 al 15, 7–8/min global. No
+                sacrifiques objetivos decisivos por farm.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Ascenso estimado</h3>
+              <div class="controls">
+                <label class="field"
+                  >Rango<select id="rank">
+                    <option value="1200">Oro IV</option>
+                    <option value="1000">Oro II</option>
+                    <option value="800" selected>Platino IV</option>
+                    <option value="600">Platino II</option>
+                    <option value="400">Esmeralda IV</option>
+                    <option value="200">Esmeralda II</option>
+                    <option value="100">Esmeralda I</option>
+                  </select></label
+                ><label class="field"
+                  >LP actuales<input
+                    id="lp"
+                    type="number"
+                    min="0"
+                    max="99"
+                    value="0" /></label
+                ><label class="field"
+                  >LP por victoria<input
+                    id="gain"
+                    type="number"
+                    min="1"
+                    max="100"
+                    value="25" /></label
+                ><label class="field"
+                  >LP por derrota<input
+                    id="loss"
+                    type="number"
+                    min="1"
+                    max="100"
+                    value="25"
+                /></label>
+              </div>
+              <label class="field"
+                >Winrate: <strong id="wrVal">56%</strong
+                ><input
+                  id="wr"
+                  class="range"
+                  type="range"
+                  min="45"
+                  max="75"
+                  value="56"
+              /></label>
+              <div class="metric" id="games"></div>
+              <p id="lpRate"></p>
+              <p class="mini">
+                Modelo de LP constantes, sin MMR, placements, protección de
+                descenso ni resets. No predice tu rango real.
+              </p>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 12px">
+            <h3>Plan de 60 partidas</h3>
+            <label class="field" style="margin-top: 12px"
+              >Partidas completadas: <strong id="practiceVal">0</strong
+              ><input
+                id="practice"
+                class="range"
+                type="range"
+                min="0"
+                max="60"
+                value="0"
+            /></label>
+            <div class="meter"><i id="practiceBar"></i></div>
+            <div class="result" id="practiceResult"></div>
+            <div class="tablewrap deep">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Partidas</th>
+                    <th>Foco</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1–10</td>
+                    <td>
+                      Jinx/Ashe: farm, nivel 2, resets y posición en paralelo.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>11–25</td>
+                    <td>
+                      Ashe: castigar last hits y cooldowns, sin esperar al
+                      support.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>26–40</td>
+                    <td>Jinx: recursos mid game, rotaciones y compras.</td>
+                  </tr>
+                  <tr>
+                    <td>41–50</td>
+                    <td>Jinx/Xayah: amenazas, uptime y reentrada.</td>
+                  </tr>
+                  <tr>
+                    <td>51–60</td>
+                    <td>
+                      Selección, objetos y consistencia. Juega Xayah en normales
+                      si aún no la dominas.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="grid" style="margin-top: 12px">
+            <div class="card">
+              <h3>Revisión de 5–10 minutos</h3>
+              <p>
+                Primeras tres oleadas, primer trade, primer reset, primera
+                muerte y una pelea donde sobreviviste sin pegar suficiente. ¿Qué
+                ventana dejaste pasar? ¿Qué podías saber en ese momento?
+              </p>
+              <p>
+                Controla oro/CS al 15, DPM por campeón, muertes evitables,
+                objetivos y peleas a las que llegaste preparado. No uses KDA o
+                daño total aisladamente.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Calentamiento y mentalidad</h3>
+              <p>
+                5 min de last hit, 3 min de kiting, 2 min de mecánicas. Bloques
+                de 2–3 ranked; para si pierdes atención o entras en tilt. No
+                atribuyas el resultado a una sola jugada o al support.
+              </p>
+              <p>
+                Usa ataque-movimiento hacia cursor si te resulta cómodo. «Solo
+                campeones» no restringe ataque-movimiento. No canceles básicos
+                antes del disparo.
+              </p>
+            </div>
+          </div>
+          <div id="reviewChecks"></div>
+        </section>
+        <section class="section" id="rules" data-name="Reglas y recursos">
+          <div class="sectionhead">
+            <span class="num">08</span>
+            <h2>Reglas de oro</h2>
+          </div>
+          <div class="card" id="goldenRules"></div>
+          <details class="deep" open>
+            <summary>Recursos y referencias</summary>
+            <ul>
+              <li>
+                <a
+                  href="https://www.leagueoflegends.com/es-es/news/game-updates/league-of-legends-patch-26-23-notes/"
+                  target="_blank"
+                  rel="noopener"
+                  >Riot · parche 26.23</a
+                >
+                (17 noviembre 2026).
+              </li>
+              <li>
+                <a
+                  href="https://www.leagueoflegends.com/en-au/news/game-updates/patch-26-1-notes/"
+                  target="_blank"
+                  rel="noopener"
+                  >Riot · cambios de objetos y temporada 26.1</a
+                >.
+              </li>
+              <li>
+                <a
+                  href="https://lockit.gg/lol/items/executioners-calling/"
+                  target="_blank"
+                  rel="noopener"
+                  >Verdugo: coste, heridas graves y receta</a
+                >
+                ·
+                <a
+                  href="https://lockit.gg/lol/items/lord-dominiks-regards/"
+                  target="_blank"
+                  rel="noopener"
+                  >Dominik</a
+                >
+                ·
+                <a
+                  href="https://metabot.gg/en/league/item/3033/overview"
+                  target="_blank"
+                  rel="noopener"
+                  >Recordatorio letal</a
+                >
+                (26.23).
+              </li>
+              <li>
+                <a
+                  href="https://www.skill-capped.com/lol/guides/builds/jinx/adc"
+                  target="_blank"
+                  rel="noopener"
+                  >Jinx</a
+                >
+                ·
+                <a
+                  href="https://www.skill-capped.com/lol/guides/builds/ashe/adc"
+                  target="_blank"
+                  rel="noopener"
+                  >Ashe</a
+                >
+                ·
+                <a
+                  href="https://www.skill-capped.com/lol/guides/builds/xayah/adc"
+                  target="_blank"
+                  rel="noopener"
+                  >Xayah</a
+                >: builds y alternativas por parche.
+              </li>
+              <li>
+                <a href="https://lolalytics.com/" target="_blank" rel="noopener"
+                  >Lolalytics</a
+                >
+                ·
+                <a
+                  href="https://u.gg/lol/adc-tier-list"
+                  target="_blank"
+                  rel="noopener"
+                  >U.GG</a
+                >
+                ·
+                <a href="https://www.op.gg/" target="_blank" rel="noopener"
+                  >OP.GG</a
+                >
+                ·
+                <a
+                  href="https://wiki.leagueoflegends.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Wiki</a
+                >.
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/results?search_query=xFSN+Saber+ADC+laning+coaching"
+                  target="_blank"
+                  rel="noopener"
+                  >xFSN Saber: laning y coaching ADC</a
+                >
+                ·
+                <a
+                  href="https://mobalytics.gg/lol/guides/wave-management"
+                  target="_blank"
+                  rel="noopener"
+                  >Mobalytics: oleadas</a
+                >.
+              </li>
+            </ul>
+            <p>
+              Datos de objetos revisados el 6 de diciembre de 2026; el meta
+              puede cambiar. Las recomendaciones son heurísticas, no resultados
+              garantizados. No se ha analizado tu historial ni VOD.
+            </p>
+          </details>
+        </section>
+        <footer>
+          ADC / Road to Diamond · Guía personal no oficial. League of Legends y
+          sus ilustraciones pertenecen a Riot Games. Ilustraciones de Data
+          Dragon incluidas para consultar la guía sin conexión. Tus selecciones
+          se guardan en localStorage cuando está permitido.
+        </footer>
+      </main>
+    </div>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        val = (id) => $(id).value;
+      const read = () => {
+        try {
+          return JSON.parse(localStorage.getItem("adcDiamondV1") || "{}") || {};
+        } catch {
+          return {};
+        }
+      };
+      let saved = read();
+      const portraits = {
+        Jinx: "DATA_URI_REMOVED",
+        Ashe: "DATA_URI_REMOVED",
+        Xayah:
+          "DATA_URI_REMOVED",
+      };
+      const champs = {
+        Jinx: {
+          role: "Daño sostenido",
+          win: "Gana con recursos, alcance y daño sostenido. Busca la primera baja segura para activar la pasiva; no esperes a que otros la consigan sin ti.",
+          plans: {
+            ahead: [
+              "Convierte la ventaja",
+              "Presiona oleadas y torres con cobertura; compra antes de objetivos. Protege tu recompensa y no persigas solo por activar la pasiva.",
+            ],
+            even: [
+              "Escala sin desaparecer",
+              "Farmea, utiliza cohetes para trades y pelea por tus spikes. Ayuda a conseguir la primera baja de la pelea.",
+            ],
+            behind: [
+              "Recupera recursos",
+              "Conserva XP, limpia desde rango seguro y evita forzar 2v2. Busca resets en peleas favorables.",
+            ],
+          },
+          abilities: [
+            "Q · Ametralladora para DPS seguro a un objetivo; cohetes para rango y área.",
+            "W · Ralentiza o remata; no sustituye básicos eficientes.",
+            "E · Encadena CC, corta rutas y protege tu espacio.",
+            "R · Remate a distancia; no dejes de atacar gratuitamente.",
+          ],
+          supports:
+            "Lulu / Milio para protección y rango; Thresh para peel y linterna; Nami o Nautilus para generar presión.",
+          risk: "Tu riesgo: esperar demasiado para pegar. Usa los cohetes desde el primer momento seguro.",
+        },
+        Ashe: {
+          role: "Control e iniciación",
+          win: "Gana con presión de rango, slows, información y picks. Tu R puede abrir una pelea aunque vayas por detrás.",
+          plans: {
+            ahead: [
+              "Niega espacio",
+              "Presiona last hits, castiga con básicos y ralentización. Flechas fiables para convertir ventajas en objetivos.",
+            ],
+            even: [
+              "Crea oportunidades",
+              "Utiliza alcance y slows, prepara Q y busca R con seguimiento. E para identificar jungla y flancos.",
+            ],
+            behind: [
+              "Aporta utilidad",
+              "Flechas para proteger o iniciar, E para información, farmea de forma segura y acompaña al carry fuerte.",
+            ],
+          },
+          abilities: [
+            "Pasiva · Ralentiza para controlar distancias.",
+            "Q · Prepárala para intercambios largos.",
+            "W · Poke y slow; cuida maná y oleada.",
+            "E · Explora sin exponerte.",
+            "R · Pick, seguimiento o defensa; prefiere flechas fiables.",
+          ],
+          supports:
+            "Braum para encadenar básicos; Karma para presión; Nautilus / Leona para all-in; Milio para rango.",
+          risk: "Tu riesgo: jugar como si fueras un hipercarry sin presión temprana. Usa tu rango y tus herramientas.",
+        },
+        Xayah: {
+          role: "Defensa contra dive",
+          win: "Gana castigando a quien entra hacia ti. Coloca plumas y conserva R/E para neutralizar amenazas.",
+          plans: {
+            ahead: [
+              "Obliga a entrar al rival",
+              "Presiona oleadas y objetivos con cobertura. Controla entradas estrechas con plumas.",
+            ],
+            even: [
+              "Juega al contraataque",
+              "W para DPS, E para raíz y R para esquivar amenazas. Evita perseguir enemigos que te superan en rango.",
+            ],
+            behind: [
+              "Defiende y espera ventanas",
+              "Limpia oleadas seguras; conserva R para sobrevivir y E para frenar al que entre.",
+            ],
+          },
+          abilities: [
+            "Q · Coloca plumas y prepara raíces.",
+            "W · DPS y movilidad al conectar básicos.",
+            "E · Recupera plumas; 3 impactos en un objetivo lo enraízan.",
+            "R · Inalcanzable temporalmente; úsala contra la amenaza importante, no por daño gratuito.",
+          ],
+          supports:
+            "Rakan para sinergia; Rell / Nautilus / Leona para CC; Thresh / Braum para protección.",
+          risk: "Tu riesgo: gastar R o E antes de que llegue el diver. Contra mucho poke o rango, elige con cuidado.",
+        },
+      };
+      let champion = Object.hasOwn(champs, saved.champion)
+          ? saved.champion
+          : "Jinx",
+        state = ["ahead", "even", "behind"].includes(saved.state)
+          ? saved.state
+          : "even",
+        comp = ["dive", "tank", "poke", "cc"].includes(saved.comp)
+          ? saved.comp
+          : "dive",
+        checks =
+          saved.checks && typeof saved.checks === "object" ? saved.checks : {};
+      let quick = !!saved.quick,
+        wizard = !!saved.wizard;
+      const sections = [...document.querySelectorAll(".section")];
+      let phase = Math.min(
+        sections.length - 1,
+        Math.max(0, Math.trunc(Number(saved.phase)) || 0),
+      );
+      const fields = [
+        ...document.querySelectorAll(
+          "main select:not(#mobileNav), main input:not([type=checkbox])",
+        ),
+      ];
+      fields.forEach((el) => {
+        if (!saved.fields || !Object.hasOwn(saved.fields, el.id)) return;
+        const value = saved.fields[el.id];
+        if (
+          el.tagName !== "SELECT" ||
+          Array.from(el.options).some((option) => option.value === value)
+        )
+          el.value = value;
+      });
+      function save() {
+        try {
+          localStorage.setItem(
+            "adcDiamondV1",
+            JSON.stringify({
+              champion,
+              state,
+              comp,
+              checks,
+              quick,
+              wizard,
+              phase,
+              fields: Object.fromEntries(fields.map((e) => [e.id, e.value])),
+            }),
+          );
+        } catch {}
+      }
+      function result(id, title, description, kicker = "Plan recomendado") {
+        const box = $(id);
+        box.replaceChildren();
+        let tag = document.createElement("div");
+        tag.className = "eyebrow";
+        tag.textContent = kicker;
+        let h = document.createElement("h3");
+        h.textContent = title;
+        let p = document.createElement("p");
+        p.textContent = description;
+        box.append(tag, h, p);
+      }
+      function selectChamp(name) {
+        champion = name;
+        renderChamp();
+        save();
+      }
+      $("champCards").innerHTML = Object.entries(champs)
+        .map(
+          ([name, c]) =>
+            `<button class="champ" data-champ="${name}" aria-pressed="false"><div class="art" style="background-image:url('${portraits[name]}')"></div><div class="info"><strong>${name}</strong><small>${c.role}</small></div></button>`,
+        )
+        .join("");
+      document
+        .querySelectorAll("[data-champ]")
+        .forEach((b) => (b.onclick = () => selectChamp(b.dataset.champ)));
+      function draft() {
+        let e = val("enemy"),
+          s = val("support"),
+          t = val("team"),
+          x = val("confidence") === "yes",
+          score = { Jinx: 3, Ashe: 2, Xayah: x ? 1 : -8 };
+        if (e === "dive") {
+          score.Xayah += 6;
+          score.Jinx -= 2;
+          score.Ashe -= 1;
+        }
+        if (e === "poke") {
+          score.Ashe += 3;
+          score.Xayah -= 3;
+        }
+        if (e === "tank") {
+          score.Jinx += 3;
+          score.Ashe += 1;
+        }
+        if (t === "damage") score.Jinx += 2;
+        if (t === "engage") score.Ashe += 3;
+        if (s === "enchant") score.Jinx += 2;
+        if (s === "rakan") score.Xayah += 2;
+        if (s === "braum" || s === "poke") score.Ashe += 2;
+        if (s === "engage") {
+          score.Ashe++;
+          score.Xayah++;
+        }
+        let pick = Object.keys(score).sort((a, b) => score[b] - score[a])[0];
+        let desc = {
+          Jinx: "Daño sostenido y escalado. Asegúrate de contar con espacio para pegar.",
+          Ashe: "Control, rango y picks. Tu R puede iniciar contra poke o compensar falta de engage.",
+          Xayah:
+            "Autoprotección contra campeones que entran hacia ti. Conserva R y E.",
+        }[pick];
+        if (!x && e === "dive")
+          desc +=
+            " Xayah sería una opción natural si ya la dominas; no la fuerces en ranked.";
+        if (e === "dive" && pick !== "Xayah")
+          desc += " Identifica protección y guarda defensas para el dive.";
+        result("draftResult", pick, desc, "Recomendación orientativa");
+        $("usePick").onclick = () => {
+          selectChamp(pick);
+          go(1);
+        };
+      }
+      function renderChamp() {
+        let c = champs[champion];
+        $("currentChamp").textContent = champion;
+        document.querySelectorAll("[data-champ]").forEach((b) => {
+          let a = b.dataset.champ === champion;
+          b.classList.toggle("active", a);
+          b.setAttribute("aria-pressed", a);
+        });
+        $("champLabel").textContent = c.role;
+        $("champTitle").textContent = champion;
+        $("champWin").textContent = c.win;
+        document.querySelectorAll("[data-state]").forEach((b) => {
+          let a = b.dataset.state === state;
+          b.classList.toggle("active", a);
+          b.setAttribute("aria-pressed", a);
+        });
+        result("champPlan", ...c.plans[state]);
+        $("abilities").innerHTML = c.abilities
+          .map((a) => `<p>${a}</p>`)
+          .join("");
+        $("synergies").textContent = c.supports;
+        $("champRisk").textContent = c.risk;
+        $("buildLink").href =
+          "https://www.skill-capped.com/lol/guides/builds/" +
+          champion.toLowerCase() +
+          "/adc";
+      }
+      document.querySelectorAll("[data-state]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            state = b.dataset.state;
+            renderChamp();
+            save();
+          }),
+      );
+      const lanePlans = {
+        scale: {
+          engage: [
+            "Sobrevive y contraataca",
+            "Respeta nivel 2 y el rango de engage. Castiga el gancho fallado con tu support; si escalas mejor, no necesitas forzar.",
+          ],
+          poke: [
+            "Conserva vida y XP",
+            "Usa súbditos contra habilidades bloqueables; evita regalar vida por un CS. Aprovecha maná bajo o habilidades gastadas.",
+          ],
+          sustain: [
+            "Presión con intención",
+            "Evita poke que se cure gratis; busca trades largos favorables o ventaja de recursos.",
+          ],
+          scale: [
+            "Construye ventaja pequeña",
+            "Disputa push si puedes, castiga last hits y prepara mejores resets.",
+          ],
+        },
+        engage: {
+          engage: [
+            "Gana la primera ventana",
+            "Nivel 2, tamaño de wave y cooldowns deciden. No inicies en oleada grande enemiga.",
+          ],
+          poke: [
+            "Busca un all-in limpio",
+            "Conserva vida; entra al fallar su CC o con ventaja de nivel. No encajes poke mientras esperas sin propósito.",
+          ],
+          sustain: [
+            "All-in, no poke infinito",
+            "Coordina CC y daño; evita intercambios pequeños que se curan por completo.",
+          ],
+          scale: [
+            "Presiona antes del escalado",
+            "Disputa nivel 2 y busca crash o freeze según jungla. No fuerces dives malos.",
+          ],
+        },
+        poke: {
+          engage: [
+            "Pokea fuera de su alcance",
+            "Castiga desde rango y respeta Flash + engage. Aprovecha habilidades falladas.",
+          ],
+          poke: [
+            "Controla espacio y maná",
+            "Esquiva, disputa push y pega cuando el rival last hitea. No te agrupes con tu support.",
+          ],
+          sustain: [
+            "Haz que gasten recursos",
+            "Presiona vida y maná sin vaciar los tuyos. Convierte ventajas en resets o all-ins.",
+          ],
+          scale: [
+            "No regales una línea gratis",
+            "Aprovecha rango y push para negar farm, visión y placas sin sobreextenderte.",
+          ],
+        },
+        sustain: {
+          engage: [
+            "Evita el daño explosivo",
+            "Sustain no te salva si mueres en un all-in. Mantén distancia y castiga fallos.",
+          ],
+          poke: [
+            "Gana por eficiencia",
+            "Intercambia si puedes recuperar vida y conservar maná. No recibas habilidades gratuitas.",
+          ],
+          sustain: [
+            "Gana por recursos",
+            "Prioriza last hits, XP y resets; no conviertas la línea en una guerra de maná inútil.",
+          ],
+          scale: [
+            "Presiona si puedes",
+            "Utiliza tu sustain para trades favorables y control de oleada; respeta el escalado rival.",
+          ],
+        },
+      };
+      const waves = {
+        reset: [
+          "Fast push + crash",
+          "Empuja hasta torre y resetea si hay tiempo y seguridad. Si no puedes, acepta un reset imperfecto.",
+        ],
+        gank: [
+          "Recibe / freeze",
+          "Mantén al rival lejos de su torre si puedes sobrevivir. No fuerces un freeze con demasiados súbditos.",
+        ],
+        ahead: [
+          "Freeze o slow push",
+          "Congela si puedes negar recursos sin perder objetivos. Si necesitas placas o rotar, acumula y crashea.",
+        ],
+        objective: [
+          "Crash y rota",
+          "Empuja con antelación si tienes prioridad; no llegues tarde por forzar una wave imposible.",
+        ],
+        roam: [
+          "Recibe en seguridad",
+          "No te expongas al 1v2. Mantén XP y vida; cede CS si hace falta.",
+        ],
+        danger: [
+          "Limita exposición",
+          "No empujes sin plan. Si necesitas crash para escapar y puedes hacerlo seguro, hazlo.",
+        ],
+        frozen: [
+          "Rompe con ayuda",
+          "Pide a support/jungla que ayuden; no camines solo hacia dos enemigos.",
+        ],
+        dead: [
+          "Crash o reset",
+          "Empuja si puedes llegar a torre antes del regreso. Si no, considera mantener la wave o resetear.",
+        ],
+      };
+      function item() {
+        let n = +val("cores"),
+          p = val("problem"),
+          severity = val("severity"),
+          covered = val("covered") === "yes",
+          finish = val("finish") === "yes",
+          soon = val("soon") === "yes",
+          urgent = severity === "critical" || (severity === "now" && soon),
+          now = severity !== "future";
+        let title, desc;
+        const core = "Completa tu siguiente core",
+          why =
+            "El problema todavía no justifica retrasar un objeto completo. Reevalúa en tu próximo reset.";
+        if (p === "none" || !now) {
+          title = core;
+          desc = why;
+          if (p === "armor" || p === "both")
+            desc +=
+              " Vigila la armadura de los objetivos que realmente podrás atacar.";
+        } else if (p === "heal" || p === "both") {
+          if (covered) {
+            if (p === "both") {
+              title =
+                n >= 2 || (urgent && n >= 1) ? "Valora Dominik ahora" : core;
+              desc =
+                "Tu equipo cubre heridas graves: decide según la armadura real, no dupliques antiheal por defecto.";
+            } else {
+              title = core;
+              desc =
+                "Las heridas graves fiables no se acumulan. Confirma que el aliado aplica el efecto a los receptores correctos.";
+            }
+          } else if (p === "both" && n >= 2) {
+            title = "Recordatorio letal como próximo objeto";
+            desc =
+              "Combina penetración y heridas graves. Si no puedes completarlo, compra el componente que resuelva la amenaza inmediata.";
+          } else if (finish && !urgent) {
+            title = core + "; luego Verdugo";
+            desc =
+              "Aprovecha el spike disponible; compra 800 g de antiheal en el siguiente reset si sigue siendo necesario.";
+          } else {
+            title = "Llamada del verdugo · 800 g";
+            desc =
+              "Cómprala si puedes aplicar las heridas durante el intercambio decisivo. Mantén el componente y termina tu core; completa Recordatorio cuando también necesites penetración.";
+            if (n === 0)
+              desc +=
+                " Antes del primer core es una excepción justificada por curaciones que ya ganan la línea.";
+            if (p === "both" && n === 1 && urgent)
+              desc +=
+                " Si la armadura ya bloquea tu daño, incluso Recordatorio segundo puede tener sentido, pero verifica tu DPS base.";
+          }
+        } else if (p === "armor") {
+          if (n >= 2 || (n === 1 && severity === "critical")) {
+            title = "Penetración como próximo objeto";
+            desc =
+              "Dominik si no necesitas antiheal; Recordatorio si también es necesario. " +
+              (n === 1
+                ? "Segundo solo en caso extremo y con un primer core funcional."
+                : "Tercero es razonable; no esperes al cuarto por rutina.");
+          } else if (urgent && n === 1 && !finish) {
+            title = "Considera Últimas palabras";
+            desc =
+              "Si la frontline está frenando tu daño en peleas inmediatas, valora el componente y una compra temprana de penetración.";
+          } else {
+            title = core;
+            desc =
+              "Planifica penetración para el tercer objeto si los enemigos accesibles acumulan armadura; retrasa al cuarto si otro spike es mejor.";
+          }
+        } else if (
+          p === "magic" ||
+          p === "physical" ||
+          p === "cc" ||
+          p === "poke"
+        ) {
+          let names = {
+            magic: "Componente de resistencia mágica",
+            physical: "Componente defensivo contra AD",
+            cc: "Fajín de mercurio, si limpia la amenaza",
+            poke: "Componente de robo de vida",
+          };
+          let tips = {
+            magic:
+              "Valora Hexdrinker/Fauces; no combines pasivas Lifeline incompatibles.",
+            physical:
+              "Armadura o escudo según la amenaza; GA suele ser tardío y exige que puedas sobrevivir tras revivir.",
+            cc: "Limpiar no elimina supresiones ni levantamientos. Comprueba qué CC realmente te mata.",
+            poke: "El sustain solo sirve si puedes atacar para recuperar vida.",
+          };
+          title = urgent || (!finish && severity === "now") ? names[p] : core;
+          desc =
+            (title === core
+              ? "Si puedes sobrevivir hasta el siguiente reset, aprovecha el spike. "
+              : "Adelántalo si cambia tu capacidad de sobrevivir y hacer daño. ") +
+            tips[p];
+        }
+        result("itemResult", title, desc, "Próxima compra · orientativa");
+      }
+      function pen() {
+        let a = +val("armor"),
+          p = +val("pen") / 100,
+          d0 = 10000 / (100 + a),
+          d1 = 10000 / (100 + a * (1 - p));
+        $("armorVal").textContent = a;
+        $("damage0").textContent = d0.toFixed(1);
+        $("damage1").textContent = d1.toFixed(1);
+        $("damageBar0").style.width = d0 + "%";
+        $("damageBar1").style.width = d1 + "%";
+        $("penExplain").textContent =
+          `Armadura efectiva: ${(a * (1 - p)).toFixed(1)}. Daño físico relativo: +${((d1 / d0 - 1) * 100).toFixed(1)}%.`;
+      }
+      function rotation() {
+        let a = val("arrive") === "yes",
+          r = val("route") === "yes",
+          f = val("fight") === "yes",
+          d = val("decisive") === "yes";
+        if (!a)
+          result(
+            "rotateResult",
+            d ? "Busca la mejor defensa" : "No llegues tarde",
+            d
+              ? "Si puedes defender el nexo o retrasar el objetivo desde una posición segura, hazlo; evita regalarte."
+              : "Aprovecha tiempo para recursos, torre o reset y avisa al equipo.",
+          );
+        else if (!r)
+          result(
+            "rotateResult",
+            "Busca una ruta alternativa",
+            "No entres a ciegas; pings, visión y compañeros antes de avanzar.",
+          );
+        else if (f || d)
+          result(
+            "rotateResult",
+            "Rota y busca hacer daño",
+            d
+              ? "Es decisiva: no exijas condiciones perfectas. Elige la opción menos mala."
+              : "Si ya puedes llegar a tiempo, no te quedes por unos pocos súbditos.",
+          );
+        else
+          result(
+            "rotateResult",
+            "No fuerces la pelea",
+            "Cede si no hay forma razonable de disputarla; busca recursos o un objetivo opuesto.",
+          );
+      }
+      function fightPlan() {
+        let t = val("threat"),
+          a = val("target") === "yes",
+          p = val("peel") === "yes";
+        if (!a)
+          result(
+            "fightResult",
+            "ESPERA · recolócate",
+            "No hay objetivo seguro. Mantente cerca del rango de acción y busca otra posición.",
+            "Semáforo · rojo",
+          );
+        else if (t === "ready")
+          result(
+            "fightResult",
+            "DAÑO CONTROLADO",
+            p
+              ? "Pega al objetivo seguro; conserva defensas y cobertura."
+              : "Ataca solo fuera del alcance real de la amenaza. Si no puedes hacerlo, retrocede.",
+            "Semáforo · amarillo",
+          );
+        else
+          result(
+            "fightResult",
+            "AVANZA Y PEGA",
+            "Aumenta tu tiempo de daño si las demás amenazas lo permiten. No abandones tu cobertura gratuitamente.",
+            "Semáforo · verde",
+          );
+      }
+      const compPlans = {
+        dive: [
+          "Neutraliza la entrada",
+          "No te aísles ni cruces niebla. Juega cerca de peel, conserva Flash/R y reentra después de esquivar. Xayah es buena opción.",
+        ],
+        tank: [
+          "Daño sostenido",
+          "Pega a la primera línea, compra penetración cuando sea relevante y conserva espacio. Jinx es buena opción.",
+        ],
+        poke: [
+          "Evita el desgaste infinito",
+          "Busca engage rápido, rutas seguras o repliegue. Ashe puede generar picks, aunque también sufre contra rango superior.",
+        ],
+        cc: [
+          "Identifica el CC decisivo",
+          "Juega fuera de su alcance, conserva defensas y valora Limpiar/QSS según el tipo de habilidad.",
+        ],
+      };
+      function renderComp() {
+        document.querySelectorAll("[data-comp]").forEach((b) => {
+          let a = b.dataset.comp === comp;
+          b.classList.toggle("active", a);
+          b.setAttribute("aria-pressed", a);
+        });
+        result("compResult", ...compPlans[comp]);
+      }
+      document.querySelectorAll("[data-comp]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            comp = b.dataset.comp;
+            renderComp();
+            save();
+          }),
+      );
+      $("uptime").innerHTML = [
+        ["Pasivo", [0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0]],
+        ["Activo", [0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1]],
+      ]
+        .map(
+          ([s, a]) =>
+            `<p>${s} · ${a.filter(Boolean).length}/12 s</p><div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0">${a.map((x) => `<i style="height:24px;border-radius:3px;background:${x ? "#eee" : "#363639"}"></i>`).join("")}</div>`,
+        )
+        .join("");
+      function calc() {
+        let m = +val("minutes"),
+          c = +val("cs");
+        $("csRate").textContent =
+          m > 0 && c >= 0 && val("cs") !== ""
+            ? (c / m).toFixed(2) + " CS/min"
+            : "—";
+        $("csTarget").textContent =
+          m > 0
+            ? `A 7–8 CS/min: ${Math.ceil(m * 7)}–${Math.ceil(m * 8)} CS.`
+            : "Introduce una duración válida.";
+        let w = +val("wr") / 100,
+          g = +val("gain"),
+          l = +val("loss"),
+          lp = +val("lp"),
+          e = w * g - (1 - w) * l,
+          d = Math.max(0, +val("rank") - lp);
+        $("wrVal").textContent = val("wr") + "%";
+        let valid = g > 0 && l > 0 && lp >= 0 && lp <= 99 && val("lp") !== "";
+        $("games").textContent =
+          valid && e > 0 ? Math.ceil(d / e) + " partidas" : "—";
+        $("lpRate").textContent = !valid
+          ? "Introduce valores válidos."
+          : `${e > 0 ? "+" : ""}${e.toFixed(1)} LP esperados por partida. ` +
+            (e <= 0
+              ? "Sin ascenso esperado con estos parámetros."
+              : "Estimación, no garantía.");
+        let n = +val("practice");
+        $("practiceVal").textContent = n;
+        $("practiceBar").style.width = (n / 60) * 100 + "%";
+        let stages =
+          n < 10
+            ? ["Fundamentos", "Jinx/Ashe: farm, nivel 2, posición y resets."]
+            : n < 25
+              ? ["Trading", "Ashe: castigar last hits y cooldowns."]
+              : n < 40
+                ? ["Macro", "Jinx: recursos, rotaciones y compras."]
+                : n < 50
+                  ? ["Teamfights", "Jinx/Xayah: amenazas, uptime y reentrada."]
+                  : n < 60
+                    ? [
+                        "Consistencia",
+                        "Draft, adaptación de objetos y revisión.",
+                      ]
+                    : [
+                        "Ciclo completo",
+                        "Revisa tus errores repetidos y empieza un nuevo ciclo de entrenamiento.",
+                      ];
+        result("practiceResult", ...stages, "Fase de práctica");
+      }
+      const checklist = {
+        draftChecks: [
+          "Identifico condición de victoria de las botlanes.",
+          "Sé quién puede matarme y qué hechizos necesito.",
+        ],
+        laneChecks: [
+          "Disputo o cedo nivel 2 con intención.",
+          "Juego en paralelo y castigo habilidades falladas.",
+          "Decido el estado de wave y preparo el reset.",
+        ],
+        itemChecks: [
+          "Compruebo armadura y curaciones reales.",
+          "Adapto el próximo objeto sin retrasar un core por rutina.",
+        ],
+        macroChecks: [
+          "Recojo oleadas seguras, sin tiempo muerto.",
+          "Compro antes de objetivos y roto a tiempo.",
+        ],
+        fightChecks: [
+          "Identifico 2–3 amenazas y tengo salida.",
+          "Pego a un objetivo accesible, avanzo al desaparecer amenazas.",
+          "Me recoloco y vuelvo a pegar.",
+        ],
+        reviewChecks: [
+          "Reviso una ventana de agresividad perdida.",
+          "Identifico un error repetido y un foco para la próxima partida.",
+        ],
+      };
+      let total = 0;
+      Object.entries(checklist).forEach(([id, arr]) => {
+        let box = $(id);
+        box.className = "card";
+        box.style.marginTop = "12px";
+        let h = document.createElement("h3");
+        h.textContent = "Repaso de la fase";
+        box.append(h);
+        arr.forEach((s, i) => {
+          total++;
+          let key = id + i,
+            l = document.createElement("label");
+          l.className = "check";
+          let input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = !!checks[key];
+          input.dataset.check = key;
+          let span = document.createElement("span");
+          span.textContent = s;
+          l.append(input, span);
+          box.append(l);
+          input.onchange = () => {
+            checks[key] = input.checked;
+            checkProgress();
+            save();
+          };
+        });
+      });
+      function checkProgress() {
+        let n = [...document.querySelectorAll("[data-check]")].filter(
+          (e) => e.checked,
+        ).length;
+        $("checkCount").textContent = n + " / " + total + " tareas";
+        $("checkBar").style.width = (n / total) * 100 + "%";
+      }
+      const rules = [
+        [
+          "Máximo tres campeones",
+          "No cambies de main por perder dos partidas.",
+        ],
+        ["No regales oleadas", "Valora oro y XP frente a una kill hipotética."],
+        ["Identifica quién puede matarte", "Antes de cada pelea."],
+        ["Pega al objetivo seguro", "No atravieses frontline por el carry."],
+        [
+          "Castiga habilidades falladas",
+          "Avanza cuando las demás amenazas lo permitan.",
+        ],
+        ["Juega en paralelo", "Mantén respuesta mutua con tu support."],
+        ["Respeta niveles 2, 3 y 6", "Anticípate a la subida de nivel."],
+        ["Respeta waves grandes", "Los súbditos también hacen daño."],
+        [
+          "Crash antes de base si puedes",
+          "No mueras por intentar un reset perfecto.",
+        ],
+        [
+          "Igualar una mala línea es ganar",
+          "Conserva vida, oro y experiencia.",
+        ],
+        ["No intentes remontar de golpe", "Evita encadenar muertes."],
+        ["Llega antes a objetivos", "Compra, empuja y rota."],
+        ["No facecheck", "Usa visión y aliados."],
+        ["Gasta el oro", "Un spike en inventario vale más que oro acumulado."],
+        [
+          "Flash antes del CC si es necesario",
+          "Revisa si mueres con defensas disponibles.",
+        ],
+        ["Adapta los objetos", "Resuelve amenazas reales, no hipotéticas."],
+        ["Reentrada", "No abandones la pelea solo por recibir daño."],
+        ["Convierte kills", "Torres, waves, objetivos o resets."],
+        ["No persigas sin propósito", "El tiempo también es un recurso."],
+        ["Evalúa decisiones", "No solo KDA, LP o resultado."],
+      ];
+      $("goldenRules").innerHTML = rules
+        .map(
+          ([t, d], i) =>
+            `<div class="rule"><b>${String(i + 1).padStart(2, "0")}</b><div><strong>${t}</strong><p>${d}</p></div></div>`,
+        )
+        .join("");
+      function renderAll() {
+        draft();
+        renderChamp();
+        result("laneResult", ...lanePlans[val("ourLane")][val("theirLane")]);
+        result("waveResult", ...waves[val("wave")]);
+        item();
+        pen();
+        rotation();
+        fightPlan();
+        renderComp();
+        calc();
+        checkProgress();
+      }
+      const refreshGroups = [
+        ["enemy support team confidence", draft],
+        [
+          "ourLane theirLane",
+          () =>
+            result(
+              "laneResult",
+              ...lanePlans[val("ourLane")][val("theirLane")],
+            ),
+        ],
+        ["wave", () => result("waveResult", ...waves[val("wave")])],
+        ["cores problem severity covered finish soon", item],
+        ["armor pen", pen],
+        ["arrive route fight decisive", rotation],
+        ["threat target peel", fightPlan],
+        ["minutes cs rank lp gain loss wr practice", calc],
+      ];
+      for (const [ids, refresh] of refreshGroups)
+        for (const id of ids.split(" "))
+          $(id).addEventListener("input", () => {
+            refresh();
+            save();
+          });
+      $("sideNav").innerHTML = sections
+        .map(
+          (s, i) =>
+            `<a href="#${s.id}" data-nav="${i}"><span>${String(i + 1).padStart(2, "0")}</span>${s.dataset.name}</a>`,
+        )
+        .join("");
+      $("mobileNav").innerHTML = sections
+        .map(
+          (s, i) => `<option value="${i}">${i + 1}. ${s.dataset.name}</option>`,
+        )
+        .join("");
+      document.querySelectorAll("[data-nav]").forEach(
+        (a) =>
+          (a.onclick = (e) => {
+            e.preventDefault();
+            go(+a.dataset.nav);
+          }),
+      );
+      $("mobileNav").onchange = () => go(+val("mobileNav"));
+      sections.forEach((s, i) => {
+        let n = document.createElement("div");
+        n.className = "phase-nav";
+        n.innerHTML = `<button ${i === 0 ? "disabled" : ""} data-go="${i - 1}">← Anterior</button><button ${i === sections.length - 1 ? "disabled" : ""} class="primary" data-go="${i + 1}">Siguiente fase →</button>`;
+        s.append(n);
+      });
+      document
+        .querySelectorAll("[data-go]")
+        .forEach((b) => (b.onclick = () => go(+b.dataset.go)));
+      function setPhase(i) {
+        phase = i;
+        sections.forEach((s, j) => s.classList.toggle("shown", j === i));
+        document
+          .querySelectorAll("[data-nav]")
+          .forEach((a) => a.classList.toggle("current", +a.dataset.nav === i));
+        $("mobileNav").value = String(i);
+      }
+      function go(i) {
+        if (i < 0 || i >= sections.length) return;
+        setPhase(i);
+        if (wizard) {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        } else {
+          sections[i].scrollIntoView({ behavior: "auto", block: "start" });
+        }
+        save();
+      }
+      function modes() {
+        document.body.classList.toggle("quick", quick);
+        document.body.classList.toggle("wizard", wizard);
+        $("quickBtn").classList.toggle("active", quick);
+        $("wizardBtn").classList.toggle("active", wizard);
+        $("quickBtn").setAttribute("aria-pressed", quick);
+        $("wizardBtn").setAttribute("aria-pressed", wizard);
+        setPhase(phase);
+        save();
+      }
+      $("quickBtn").onclick = () => {
+        quick = !quick;
+        modes();
+      };
+      $("wizardBtn").onclick = () => {
+        wizard = !wizard;
+        modes();
+        go(phase);
+      };
+      $("resetBtn").onclick = () => {
+        if (
+          !confirm(
+            "¿Iniciar una nueva partida? Se restablecen selección, decisiones y checklist; se conserva el contador de práctica y las calculadoras.",
+          )
+        )
+          return;
+        checks = {};
+        document
+          .querySelectorAll("[data-check]")
+          .forEach((e) => (e.checked = false));
+        fields
+          .filter(
+            (e) =>
+              ![
+                "minutes",
+                "cs",
+                "rank",
+                "lp",
+                "gain",
+                "loss",
+                "wr",
+                "practice",
+                "armor",
+                "pen",
+              ].includes(e.id),
+          )
+          .forEach((e) => {
+            if (e.tagName === "SELECT") e.selectedIndex = 0;
+            else e.value = e.defaultValue;
+          });
+        champion = "Jinx";
+        state = "even";
+        comp = "dive";
+        renderAll();
+        go(0);
+        save();
+      };
+      window.addEventListener(
+        "scroll",
+        () => {
+          let doc = document.documentElement;
+          let max = doc.scrollHeight - innerHeight;
+          $("scrollProgress").style.width =
+            (max > 0 ? Math.max(0, Math.min(100, (scrollY / max) * 100)) : 0) +
+            "%";
+          if (!wizard) {
+            let i = 0;
+            sections.forEach((s, j) => {
+              if (s.getBoundingClientRect().top <= 130) i = j;
+            });
+            if (i !== phase) setPhase(i);
+          }
+        },
+        { passive: true },
+      );
+      renderAll();
+      modes();
+      if (wizard) go(phase);
+    </script>
+  </body>
+</html>

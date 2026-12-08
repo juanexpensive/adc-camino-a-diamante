@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Camino a Diamante · Manual de ADC</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #141516;
+        --ink: #eeede7;
+        --muted: #b3b3ac;
+        --line: #393b3b;
+        --gold: #e5ca90;
+        --surface: #202222;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      .wrap {
+        width: min(100% - 32px, 960px);
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      .brand,
+      .context,
+      nav,
+      .actions,
+      .switch {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand {
+        justify-content: space-between;
+        padding: 18px 0;
+      }
+      .brand h1 {
+        font:
+          400 clamp(25px, 4vw, 36px)/1.1 Georgia,
+          serif;
+        margin: 0;
+      }
+      .brand i,
+      .context b,
+      a {
+        color: var(--gold);
+      }
+      .brand span,
+      small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      main {
+        padding-bottom: 72px;
+      }
+      details {
+        border-block-start: 1px solid var(--line);
+        margin: 16px 0;
+        padding: 12px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      summary small {
+        margin-left: 8px;
+      }
+      #setup {
+        border: 0;
+        margin: 0;
+        padding: 16px 0;
+      }
+      .draft,
+      .controls,
+      .columns,
+      .overview {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .draft {
+        margin: 16px 0;
+      }
+      fieldset {
+        min-width: 0;
+        margin: 0;
+        border: 1px solid var(--line);
+        padding: 12px 16px;
+      }
+      legend {
+        color: var(--gold);
+        padding: 0 6px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .draft label {
+        grid-template-columns: 65px minmax(0, 1fr);
+        align-items: center;
+        margin: 5px 0;
+      }
+      .draft .confidence {
+        display: flex;
+        margin-top: 12px;
+      }
+      .confidence input {
+        accent-color: var(--gold);
+      }
+      button,
+      select {
+        font: inherit;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid #575959;
+        padding: 7px 10px;
+        border-radius: 4px;
+      }
+      button {
+        cursor: pointer;
+      }
+      .quiet {
+        background: transparent;
+      }
+      button[aria-pressed="true"],
+      #ready {
+        color: #181714;
+        background: var(--gold);
+        border-color: var(--gold);
+      }
+      .pin {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--bg);
+        border-block: 1px solid var(--line);
+      }
+      .context {
+        padding: 10px 0;
+        align-items: baseline;
+      }
+      .context b {
+        font:
+          600 21px Georgia,
+          serif;
+      }
+      .context span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      nav {
+        overflow-x: auto;
+        gap: 20px;
+        scrollbar-width: thin;
+      }
+      nav a {
+        white-space: nowrap;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 7px 0;
+        border-bottom: 2px solid transparent;
+        font-size: 14px;
+      }
+      nav a[aria-current="page"] {
+        border-color: var(--gold);
+        color: var(--ink);
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .view {
+        padding-top: 18px;
+        scroll-margin-top: 110px;
+      }
+      .view h2 {
+        font:
+          400 clamp(27px, 4vw, 38px) Georgia,
+          serif;
+        margin: 0 0 16px;
+      }
+      .view h3 {
+        line-height: 1.25;
+        margin: 1.1em 0 0.4em;
+        font-size: 19px;
+      }
+      p {
+        margin: 0.5em 0;
+      }
+      .overview {
+        background: var(--surface);
+        grid-template-columns: 1.7fr 1fr;
+        gap: 0;
+        align-items: stretch;
+      }
+      .overview > div {
+        padding: 15px 20px;
+      }
+      .overview img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        object-position: 70% 30%;
+        min-height: 150px;
+      }
+      .switch {
+        gap: 4px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      .switch button {
+        font-size: 14px;
+      }
+      .three,
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .card,
+      .step,
+      article {
+        min-width: 0;
+      }
+      .step .big {
+        display: none;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: minmax(135px, 1fr) 3fr;
+        margin: 12px 0;
+      }
+      dt,
+      dd {
+        margin: 0;
+        padding: 10px 4px;
+        border-top: 1px solid var(--line);
+      }
+      dt {
+        font-weight: 650;
+      }
+      li {
+        margin: 6px 0;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      .signals dt {
+        border-left: 4px solid #d88b82;
+        padding-left: 9px;
+      }
+      .signals dt:nth-of-type(2) {
+        border-left-color: #d6b570;
+      }
+      .signals dt:nth-of-type(3) {
+        border-left-color: #8fbea0;
+      }
+      .diagram {
+        max-width: 100%;
+        width: 360px;
+      }
+      .tablewrap {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        padding: 8px;
+      }
+      .compare,
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .metric {
+        font-size: 28px;
+      }
+      .meter {
+        height: 5px;
+        background: var(--line);
+      }
+      .meter i {
+        height: 100%;
+        display: block;
+        background: var(--gold);
+      }
+      .itemline img {
+        width: 42px;
+      }
+      .result {
+        margin: 10px 0;
+        border-left: 2px solid var(--gold);
+        padding: 8px 12px;
+      }
+      .controls select,
+      input[type="range"] {
+        width: 100%;
+      }
+      #sim .card > h3:first-child {
+        display: none;
+      }
+      @media (max-width: 640px) {
+        .draft,
+        .columns,
+        .overview,
+        .grid,
+        .steps,
+        .three {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .overview img {
+          display: none;
+        }
+        .brand span {
+          display: none;
+        }
+        .context {
+          gap: 8px;
+        }
+        .context span {
+          font-size: 12px;
+        }
+        .switch button {
+          font-size: 13px;
+        }
+        .overview > div {
+          padding: 12px;
+        }
+        .view {
+          padding-top: 14px;
+        }
+        .controls {
+          gap: 8px;
+        }
+        .controls select {
+          min-width: 0;
+        }
+        .signals {
+          grid-template-columns: 100px 1fr;
+        }
+        dl {
+          grid-template-columns: minmax(95px, 1fr) 1.8fr;
+        }
+        nav {
+          gap: 16px;
+        }
+        .three {
+          gap: 0;
+        }
+        .step h3 {
+          margin-top: 8px;
+        }
+      }
+      #macro .step .big {
+        display: block;
+        color: var(--gold);
+        font-weight: 650;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap brand">
+        <h1>Camino a <i>Diamante</i></h1>
+        <span>Manual de ADC</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <details id="setup">
+        <summary>Composición de la partida <small id="count"></small></summary>
+        <div class="draft">
+          <fieldset>
+            <legend>Equipo rival</legend>
+            <label>Top<select id="enemy0" class="pick"></select></label
+            ><label>Jungla<select id="enemy1" class="pick"></select></label
+            ><label>Medio<select id="enemy2" class="pick"></select></label
+            ><label>ADC<select id="enemy3" class="pick"></select></label
+            ><label>Apoyo<select id="enemy4" class="pick"></select></label>
+          </fieldset>
+          <fieldset>
+            <legend>Tu equipo</legend>
+            <label>Top<select id="ally0" class="pick"></select></label
+            ><label>Jungla<select id="ally1" class="pick"></select></label
+            ><label>Medio<select id="ally2" class="pick"></select></label
+            ><label>Apoyo<select id="ally4" class="pick"></select></label
+            ><label class="confidence"
+              ><input id="confidence" type="checkbox" /> Domino a Xayah en
+              ranked</label
+            >
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button id="ready">Ver plan de partida</button
+          ><button id="clear" class="quiet">Nueva partida</button>
+        </div>
+      </details>
+      <div class="pin">
+        <div class="context"><b id="pick"></b><span id="summary"></span></div>
+        <nav aria-label="Consultas">
+          <a href="#partida">Partida</a><a href="#lane">Línea</a
+          ><a href="#macro">Objetivos y peleas</a><a href="#items">Compras</a
+          ><a href="#sim">Simulador</a><a href="#rules">Reglas y recursos</a>
+        </nav>
+      </div>
+      <section id="partida" class="view" hidden>
+        <h2>Plan de partida</h2>
+        <div class="overview">
+          <div>
+            <p id="reason"></p>
+            <div class="switch" aria-label="Estado de la partida">
+              <button data-state="ahead">Voy ganando</button
+              ><button data-state="even">Voy igualado</button
+              ><button data-state="behind">Voy perdiendo</button>
+            </div>
+            <h3 id="planTitle"></h3>
+            <p id="planText"></p>
+          </div>
+          <img id="portrait" alt="" />
+        </div>
+        <div class="columns">
+          <article>
+            <h3>Contra esta composición</h3>
+            <ul id="threats"></ul>
+          </article>
+          <article>
+            <h3>Próxima compra</h3>
+            <ul id="shopBrief"></ul>
+          </article>
+        </div>
+        <details>
+          <summary>Habilidades y sinergias</summary>
+          <ul id="abilities"></ul>
+          <p id="synergy"></p>
+        </details>
+      </section>
+      <section id="lane" class="view" hidden>
+        <h2>Fase de líneas</h2>
+        <div class="card">
+          <h3>Plan del 2v2</h3>
+          <div class="controls">
+            <label class="field"
+              >Tu botlane<select id="ourLane">
+                <option value="scale">Escalado / protección</option>
+                <option value="engage">Engage / all-in</option>
+                <option value="poke">Poke / rango</option>
+                <option value="sustain">Sustain</option>
+              </select></label
+            ><label class="field"
+              >Botlane rival<select id="theirLane">
+                <option value="engage">Engage / all-in</option>
+                <option value="poke">Poke / rango</option>
+                <option value="sustain">Sustain</option>
+                <option value="scale">Escalado / protección</option>
+              </select></label
+            >
+          </div>
+          <div class="result" id="laneResult" aria-live="polite"></div>
+        </div>
+        <div class="columns three">
+          <div class="step">
+            <div class="big">01</div>
+            <h3>Primera wave</h3>
+            <p>
+              Disputa el push si tu 2v2 lo permite; si no, conserva vida y
+              experiencia.
+            </p>
+          </div>
+          <div class="step">
+            <div class="big">02</div>
+            <h3>Nivel 2</h3>
+            <p>
+              Con la experiencia compartida de toda la primera oleada, el tercer
+              súbdito cuerpo a cuerpo de la segunda suele darte nivel 2. Si el
+              rival llega antes, retrocede.
+            </p>
+          </div>
+          <div class="step">
+            <div class="big">03</div>
+            <h3>Crash</h3>
+            <p>
+              Si ganaste push, lleva la wave a torre para visión, reset o
+              presión. Evita regalarte al jungla.
+            </p>
+          </div>
+        </div>
+        <div class="columns">
+          <div class="card">
+            <h3>Ventanas de trading</h3>
+            <div class="stack">
+              <div>01 · ADC enemigo va a last hitear.</div>
+              <div>02 · Falla el gancho, stun o habilidad clave.</div>
+              <div>03 · Ventaja de nivel, vida, maná o compra.</div>
+              <div>04 · Tu support puede responder contigo.</div>
+            </div>
+            <p><strong>Un básico y salir ya es ganar un trade.</strong></p>
+          </div>
+          <div class="card">
+            <h3>Juega en paralelo</h3>
+            <svg
+              class="diagram"
+              viewBox="0 0 320 116"
+              role="img"
+              aria-label="Dos aliados a la misma altura permiten responder juntos; un aliado adelantado puede quedar solo"
+            >
+              <g fill="none" stroke="#555">
+                <rect x="3" y="4" width="152" height="106" rx="8"></rect>
+                <rect x="165" y="4" width="152" height="106" rx="8"></rect>
+              </g>
+              <g fill="#888">
+                <circle cx="39" cy="30" r="9"></circle>
+                <circle cx="115" cy="30" r="9"></circle>
+                <circle cx="201" cy="30" r="9"></circle>
+                <circle cx="277" cy="30" r="9"></circle>
+              </g>
+              <g fill="#eee">
+                <circle cx="39" cy="76" r="9"></circle>
+                <circle cx="115" cy="76" r="9"></circle>
+                <circle cx="201" cy="90" r="9"></circle>
+                <circle cx="277" cy="54" r="9"></circle>
+              </g>
+              <path
+                d="M39 76H115 M201 90L277 54"
+                stroke="#ccc"
+                stroke-dasharray="4 5"
+              ></path>
+              <g fill="#ccc" font-size="10" text-anchor="middle">
+                <text x="79" y="103">Respuesta mutua</text>
+                <text x="241" y="103">Riesgo de 1v2</text>
+              </g>
+            </svg>
+            <p>
+              La posición importa más que estar en una coordenada idéntica.
+              Respeta las habilidades y el alcance de ambos.
+            </p>
+          </div>
+        </div>
+        <h3>Decisiones de oleada</h3>
+        <dl>
+          <dt>Quiero volver a base</dt>
+          <dd>
+            <strong>Fast push + crash.</strong> Empuja hasta torre y resetea si
+            hay tiempo y seguridad. Si no puedes, acepta un reset imperfecto.
+          </dd>
+          <dt>Mi jungla quiere gankear</dt>
+          <dd>
+            <strong>Recibe / freeze.</strong> Mantén al rival lejos de su torre
+            si puedes sobrevivir. No fuerces un freeze con demasiados súbditos.
+          </dd>
+          <dt>Voy por delante y puedo negar farm</dt>
+          <dd>
+            <strong>Freeze o slow push.</strong> Congela si puedes negar
+            recursos sin perder objetivos. Si necesitas placas o rotar, acumula
+            y crashea.
+          </dd>
+          <dt>Objetivo próximo</dt>
+          <dd>
+            <strong>Crash y rota.</strong> Empuja con antelación si tienes
+            prioridad; no llegues tarde por forzar una wave imposible.
+          </dd>
+          <dt>Mi support se ha ido</dt>
+          <dd>
+            <strong>Recibe en seguridad.</strong> No te expongas al 1v2. Mantén
+            XP y vida; cede CS si hace falta.
+          </dd>
+          <dt>Jungla enemigo desaparecido</dt>
+          <dd>
+            <strong>Limita exposición.</strong> No empujes sin plan. Si
+            necesitas crash para escapar y puedes hacerlo seguro, hazlo.
+          </dd>
+          <dt>Rival me ha congelado</dt>
+          <dd>
+            <strong>Rompe con ayuda.</strong> Pide a support/jungla que ayuden;
+            no camines solo hacia dos enemigos.
+          </dd>
+          <dt>El rival ha muerto</dt>
+          <dd>
+            <strong>Crash o reset.</strong> Empuja si puedes llegar a torre
+            antes del regreso. Si no, considera mantener la wave o resetear.
+          </dd>
+        </dl>
+        <details class="deep">
+          <summary>Freeze, slow push y crash: conceptos</summary>
+          <svg
+            class="diagram"
+            viewBox="0 0 330 155"
+            aria-label="Diagramas de oleadas"
+            role="img"
+          >
+            <g fill="#aaa" font-size="11">
+              <text x="3" y="12">Freeze</text>
+              <text x="3" y="65">Slow push</text>
+              <text x="3" y="118">Fast push / crash</text>
+            </g>
+            <g fill="#333">
+              <rect x="3" y="18" width="324" height="30" rx="5"></rect>
+              <rect x="3" y="71" width="324" height="30" rx="5"></rect>
+              <rect x="3" y="124" width="324" height="30" rx="5"></rect>
+            </g>
+            <g fill="#777">
+              <rect x="9" y="21" width="9" height="24"></rect>
+              <rect x="312" y="21" width="9" height="24"></rect>
+              <rect x="9" y="74" width="9" height="24"></rect>
+              <rect x="312" y="74" width="9" height="24"></rect>
+              <rect x="9" y="127" width="9" height="24"></rect>
+              <rect x="312" y="127" width="9" height="24"></rect>
+            </g>
+            <g fill="#f2f2f2">
+              <circle cx="35" cy="39" r="4"></circle>
+              <circle cx="46" cy="39" r="4"></circle>
+              <circle cx="57" cy="39" r="4"></circle>
+              <circle cx="120" cy="92" r="4"></circle>
+              <circle cx="132" cy="92" r="4"></circle>
+              <circle cx="144" cy="92" r="4"></circle>
+              <circle cx="156" cy="92" r="4"></circle>
+              <circle cx="168" cy="92" r="4"></circle>
+              <circle cx="180" cy="92" r="4"></circle>
+              <circle cx="192" cy="92" r="4"></circle>
+              <circle cx="249" cy="145" r="4"></circle>
+              <circle cx="261" cy="145" r="4"></circle>
+              <circle cx="273" cy="145" r="4"></circle>
+              <circle cx="285" cy="145" r="4"></circle>
+              <circle cx="297" cy="145" r="4"></circle>
+            </g>
+            <g fill="#888">
+              <circle cx="48" cy="27" r="4"></circle>
+              <circle cx="59" cy="27" r="4"></circle>
+              <circle cx="70" cy="27" r="4"></circle>
+              <circle cx="81" cy="27" r="4"></circle>
+              <circle cx="92" cy="27" r="4"></circle>
+              <circle cx="185" cy="80" r="4"></circle>
+              <circle cx="197" cy="80" r="4"></circle>
+              <circle cx="209" cy="80" r="4"></circle>
+            </g>
+          </svg>
+          <p>
+            <b>Freeze:</b> mantén un pequeño excedente enemigo fuera del rango
+            de tu torre; cerca de ella, suelen servir 3–4 casters de ventaja,
+            según posición y vida. <b>Slow push:</b> crea una pequeña ventaja de
+            súbditos y acumula waves. <b>Crash:</b> empuja hasta que la torre
+            reciba tu oleada; después puede rebotar. Si no puedes hacer crash
+            sin morir, acepta un reset imperfecto.
+          </p>
+        </details>
+      </section>
+      <section id="macro" class="view" hidden>
+        <h2>Objetivos y peleas</h2>
+        <div class="card">
+          <h3>El ciclo de recursos</h3>
+          <div class="steps" style="margin-top: 12px">
+            <div class="step">
+              <div class="big">1</div>
+              <h3>Recoge</h3>
+              <p>Una oleada segura, sin disputar farm innecesariamente.</p>
+            </div>
+            <div class="step">
+              <div class="big">2</div>
+              <h3>Empuja</h3>
+              <p>Solo hasta donde puedas salir sin regalarte.</p>
+            </div>
+            <div class="step">
+              <div class="big">3</div>
+              <h3>Muévete</h3>
+              <p>Compra, rota o acompaña. Repite según el mapa.</p>
+            </div>
+          </div>
+          <p>
+            Mid suele ser preferible tras la fase de líneas por seguridad y
+            acceso a objetivos. Si está ocupado, recoge una side segura; no seas
+            splitpusher por defecto.
+          </p>
+        </div>
+        <div class="card" style="margin-top: 12px">
+          <h3>Cuenta atrás de objetivos</h3>
+          <div class="steps" style="margin-top: 12px">
+            <div class="step">
+              <div class="big">90–60 s</div>
+              <p>Oro, vida, maná, hechizos. ¿Necesitas reset?</p>
+            </div>
+            <div class="step">
+              <div class="big">60–40 s</div>
+              <p>Compra y vuelve al mapa con antelación.</p>
+            </div>
+            <div class="step">
+              <div class="big">40–0 s</div>
+              <p>
+                Empuja si puedes, acompaña visión, identifica flancos. No seas
+                el primero en entrar a ciegas.
+              </p>
+            </div>
+          </div>
+          <p class="mini">
+            Tiempos orientativos según distancia, estado de oleadas y objetivos.
+            No pegues al monstruo mientras tu equipo pierde una pelea a tu lado.
+          </p>
+        </div>
+        <h3>¿Llego a la pelea?</h3>
+        <dl>
+          <dt>Antes del contacto</dt>
+          <dd>
+            Rota si tienes una ruta con visión y aliados que puedan aguantar
+            hasta que llegues.
+          </dd>
+          <dt>La pelea ya se perdió</dt>
+          <dd>
+            Si persiguen a tus aliados y llegarías solo, recoge la oleada o
+            defiende la siguiente torre.
+          </dd>
+          <dt>Se decide la partida</dt>
+          <dd>
+            Busca la entrada con tu equipo. Cede los súbditos si llegar a tiempo
+            cambia la defensa.
+          </dd>
+        </dl>
+        <h3>Semáforo de amenazas</h3>
+        <dl class="signals">
+          <dt>Espera</dt>
+          <dd>
+            La amenaza sigue fuera de visión y puede alcanzarte. Quédate junto a
+            quien pueda protegerte.
+          </dd>
+          <dt>Ataca desde cobertura</dt>
+          <dd>
+            La amenaza está localizada y conserva su entrada. Pega a quien entre
+            en tu rango sin cruzar el suyo.
+          </dd>
+          <dt>Avanza</dt>
+          <dd>
+            Ya gastaron la entrada y el control que podían matarte. Da un paso
+            adelante y enlaza básicos hasta que vuelva el peligro.
+          </dd>
+        </dl>
+        <details class="deep">
+          <summary>Amenazas concretas y cuándo volver a pegar</summary>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Enemigo</th>
+                  <th>Respeta</th>
+                  <th>Ventana de daño</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Malphite</td>
+                  <td>R, rango de iniciación, no agruparte</td>
+                  <td>
+                    R gastada, si las demás amenazas no pueden alcanzarte.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Vi</td>
+                  <td>R dirigida y Q; cercanía al peel</td>
+                  <td>R usada sobre otro, Vi controlada o fuera de alcance.</td>
+                </tr>
+                <tr>
+                  <td>Zed</td>
+                  <td>Flancos, sombras y R</td>
+                  <td>Está comprometido, sin escape relevante o controlado.</td>
+                </tr>
+                <tr>
+                  <td>Nautilus</td>
+                  <td>Q y R; los súbditos bloquean Q, no R</td>
+                  <td>Ambas herramientas gastadas o posición segura.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="items" class="view" hidden>
+        <h2>Compras</h2>
+        <ul id="buys"></ul>
+        <a id="build" target="_blank" rel="noopener"
+          >Consultar build del campeón ↗</a
+        >
+        <details class="deep">
+          <summary>Defensivos: cuándo romper el core</summary>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Problema</th>
+                  <th>Componente / objeto</th>
+                  <th>Timing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AP fed te mata de una rotación</td>
+                  <td>Componente de RM / Hexdrinker → Fauces</td>
+                  <td>
+                    Antes del siguiente core si no sobrevives; verifica
+                    incompatibilidad de Lifeline con Arcoescudo.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Asesino físico</td>
+                  <td>
+                    Armadura / componente de Ángel de la guarda; Arcoescudo si
+                    procede
+                  </td>
+                  <td>
+                    Si cambia tu supervivencia en la próxima pelea. GA tarde
+                    normalmente; resurrección no sirve si todo el equipo pierde.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Malzahar R u otra supresión</td>
+                  <td>Fajín de mercurio si está disponible y es compatible</td>
+                  <td>
+                    Compra cuando esa habilidad sea el motivo real de tus
+                    muertes. Limpiar no quita supresión ni levantamientos.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Poke antes de combatir</td>
+                  <td>Robo de vida / Sanguinaria</td>
+                  <td>
+                    Adelanta si puedes recuperar vida atacando. No sacrifiques
+                    daño por sustain que no puedes utilizar.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Control limpiable en draft</td>
+                  <td>Limpiar + Flash, según composición</td>
+                  <td>
+                    Desde selección. Barrera contra burst si encaja; Fantasmal
+                    solo si el posicionamiento lo requiere.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="deep">
+          <summary>Ejemplos de compra y regla económica</summary>
+          <p>
+            <strong>Jinx, primer reset, 800 g, Soraka:</strong> si dos trades
+            por wave se revierten por curaciones durante el intercambio y puedes
+            mantener heridas, Verdugo. Si la línea es pasiva y puedes completar
+            tu primer gran spike pronto, sigue core.
+          </p>
+          <p>
+            <strong>Ashe, dos objetos, Ornn y Sejuani con armadura:</strong>
+            tercer objeto penetración si son quienes bloquean tus básicos. Si
+            además curan mucho y nadie lo cubre, Recordatorio letal.
+          </p>
+          <p>
+            <strong>Xayah, un objeto, Fizz muy fed:</strong> si mueres incluso
+            utilizando bien R y Flash, compra RM antes del segundo core; si con
+            posicionamiento/R puedes sobrevivir, prioriza daño.
+          </p>
+          <p>
+            El coste de oportunidad es el retraso del siguiente objeto completo.
+            A 350 g/min de oro disponible, 800 g equivalen a unos 2,3 min en un
+            modelo simplificado, no a una predicción de partida. Si puedes
+            completar el core ahora y el problema aún no es urgente, suele ser
+            mejor hacerlo.
+          </p>
+        </details>
+        <details>
+          <summary>Heridas graves y penetración</summary>
+          <div class="grid" style="margin-top: 12px">
+            <div class="card">
+              <div class="itemline">
+                <img
+                  src="DATA_URI_REMOVED"
+                  alt=""
+                  loading="lazy"
+                />
+                <div>
+                  <div class="eyebrow">Antiheal · componente</div>
+                  <h3>Llamada del verdugo</h3>
+                </div>
+              </div>
+              <div class="metric">800 g</div>
+              <p>
+                40% de heridas graves durante 3 s al infligir daño físico a
+                campeones. Reduce curación, no escudos. No se acumula con otras
+                heridas graves.
+              </p>
+              <details open="">
+                <summary>¿Antes del primer core?</summary>
+                <p>
+                  Solo si la curación ya cambia el resultado de tus intercambios
+                  o all-ins y puedes aplicar el efecto al receptor de la
+                  curación. Contra Soraka + Senna, por ejemplo, pega al objetivo
+                  que están curando. Si solo te curan el poke entre trades
+                  cuando ya caducó el efecto, comprarlo puede aportar poco.
+                </p>
+              </details>
+              <details>
+                <summary>¿Cuándo completar Recordatorio letal?</summary>
+                <p>
+                  Cuando necesites penetración y crítico, normalmente en el
+                  tercer o cuarto objeto. Si ya llevas el componente, no corras
+                  a completarlo solo por el antiheal: el porcentaje no aumenta.
+                  Si necesitas mucha penetración muy pronto, puedes adelantarlo.
+                  Si otro aliado cubre bien la curación y no tienes componente,
+                  valora Dominik.
+                </p>
+              </details>
+            </div>
+            <div class="card">
+              <div class="itemline">
+                <img
+                  src="DATA_URI_REMOVED"
+                  alt=""
+                  loading="lazy"
+                />
+                <div>
+                  <div class="eyebrow">Penetración · objeto</div>
+                  <h3>Recuerdos de lord Dominik</h3>
+                </div>
+              </div>
+              <div class="metric">35%</div>
+              <p>
+                Penetración de armadura porcentual (26.23). Recordatorio letal:
+                30% + heridas graves. Son alternativas excluyentes, no dos
+                objetos para combinar.
+              </p>
+              <details open="">
+                <summary>¿Tercero o cuarto?</summary>
+                <p>
+                  Tercero si la frontline que puedes pegar ya tiene armadura
+                  relevante; cuarto si todavía puedes matar eficientemente a los
+                  objetivos accesibles y otro objeto te da un spike mayor.
+                  Segundo es excepcional: tu primer core debe permitirte
+                  funcionar y la armadura ya debe estar bloqueando las peleas.
+                </p>
+              </details>
+              <details>
+                <summary>¿Qué miro con TAB?</summary>
+                <p>
+                  Quién está fed, qué armadura tiene realmente (nivel y
+                  objetos), a quién podrás pegar y cuándo luchas. No compres por
+                  ver dos tanques en draft si todavía no tienen armadura o ni
+                  siquiera serán tus objetivos. Últimas palabras puede ser un
+                  puente si la penetración ya importa.
+                </p>
+              </details>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section id="sim" class="view" hidden>
+        <h2>Simulador de penetración</h2>
+        <div class="card" style="margin-top: 12px">
+          <h3>Simulador de penetración</h3>
+          <p>
+            Daño físico de un golpe hipotético de 100 antes de armadura. Mueve
+            la armadura del objetivo y compara.
+          </p>
+          <label class="field" style="margin-top: 14px"
+            >Armadura enemiga: <strong id="armorVal">150</strong
+            ><input
+              class="range"
+              type="range"
+              min="0"
+              max="350"
+              step="5"
+              value="150"
+              id="armor" /></label
+          ><label class="field"
+            >Penetración porcentual<select id="pen">
+              <option value="35">35% · Dominik (26.23)</option>
+              <option value="30">30% · Recordatorio letal (26.23)</option>
+              <option value="20">20% · ejemplo</option>
+            </select></label
+          >
+          <div class="compare">
+            <div>
+              <div class="eyebrow">Sin penetración</div>
+              <div class="metric" id="damage0"></div>
+              <div class="meter"><i id="damageBar0"></i></div>
+            </div>
+            <div>
+              <div class="eyebrow">Con penetración</div>
+              <div class="metric" id="damage1"></div>
+              <div class="meter"><i id="damageBar1"></i></div>
+            </div>
+          </div>
+          <p id="penExplain"></p>
+          <p class="mini">
+            Fórmula para armadura no negativa: 100 × 100 / (100 + armadura
+            efectiva). Mantiene AD, crítico y velocidad de ataque constantes; no
+            compara objetos completos ni contempla reducción de armadura,
+            letalidad u otras pasivas.
+          </p>
+        </div>
+      </section>
+      <section id="rules" class="view" hidden>
+        <h2>Reglas de oro</h2>
+        <ul>
+          <li>
+            <strong>Máximo tres campeones.</strong> No cambies de main por
+            perder dos partidas.
+          </li>
+          <li>
+            <strong>No regales oleadas.</strong> Valora oro y XP frente a una
+            kill hipotética.
+          </li>
+          <li>
+            <strong>Identifica quién puede matarte.</strong> Antes de cada
+            pelea.
+          </li>
+          <li>
+            <strong>Pega al objetivo seguro.</strong> No atravieses frontline
+            por el carry.
+          </li>
+          <li>
+            <strong>Castiga habilidades falladas.</strong> Avanza cuando las
+            demás amenazas lo permitan.
+          </li>
+          <li>
+            <strong>Juega en paralelo.</strong> Mantén respuesta mutua con tu
+            support.
+          </li>
+          <li>
+            <strong>Respeta niveles 2, 3 y 6.</strong> Anticípate a la subida de
+            nivel.
+          </li>
+          <li>
+            <strong>Respeta waves grandes.</strong> Los súbditos también hacen
+            daño.
+          </li>
+          <li>
+            <strong>Crash antes de base si puedes.</strong> No mueras por
+            intentar un reset perfecto.
+          </li>
+          <li>
+            <strong>Igualar una mala línea es ganar.</strong> Conserva vida, oro
+            y experiencia.
+          </li>
+          <li>
+            <strong>No intentes remontar de golpe.</strong> Evita encadenar
+            muertes.
+          </li>
+          <li>
+            <strong>Llega antes a objetivos.</strong> Compra, empuja y rota.
+          </li>
+          <li><strong>No facecheck.</strong> Usa visión y aliados.</li>
+          <li>
+            <strong>Gasta el oro.</strong> Un spike en inventario vale más que
+            oro acumulado.
+          </li>
+          <li>
+            <strong>Flash antes del CC si es necesario.</strong> Revisa si
+            mueres con defensas disponibles.
+          </li>
+          <li>
+            <strong>Adapta los objetos.</strong> Resuelve amenazas reales, no
+            hipotéticas.
+          </li>
+          <li>
+            <strong>Reentrada.</strong> No abandones la pelea solo por recibir
+            daño.
+          </li>
+          <li>
+            <strong>Convierte kills.</strong> Torres, waves, objetivos o resets.
+          </li>
+          <li>
+            <strong>No persigas sin propósito.</strong> El tiempo también es un
+            recurso.
+          </li>
+          <li>
+            <strong>Evalúa decisiones.</strong> No solo KDA, LP o resultado.
+          </li>
+        </ul>
+        <details class="deep" open="">
+          <summary>Recursos y referencias</summary>
+          <ul>
+            <li>
+              <a
+                href="https://www.leagueoflegends.com/es-es/news/game-updates/league-of-legends-patch-26-23-notes/"
+                target="_blank"
+                rel="noopener"
+                >Riot · parche 26.23</a
+              >
+              (17 noviembre 2026).
+            </li>
+            <li>
+              <a
+                href="https://www.leagueoflegends.com/en-au/news/game-updates/patch-26-1-notes/"
+                target="_blank"
+                rel="noopener"
+                >Riot · cambios de objetos y temporada 26.1</a
+              >.
+            </li>
+            <li>
+              <a
+                href="https://lockit.gg/lol/items/executioners-calling/"
+                target="_blank"
+                rel="noopener"
+                >Verdugo: coste, heridas graves y receta</a
+              >
+              ·
+              <a
+                href="https://lockit.gg/lol/items/lord-dominiks-regards/"
+                target="_blank"
+                rel="noopener"
+                >Dominik</a
+              >
+              ·
+              <a
+                href="https://metabot.gg/en/league/item/3033/overview"
+                target="_blank"
+                rel="noopener"
+                >Recordatorio letal</a
+              >
+              (26.23).
+            </li>
+            <li>
+              <a
+                href="https://www.skill-capped.com/lol/guides/builds/jinx/adc"
+                target="_blank"
+                rel="noopener"
+                >Jinx</a
+              >
+              ·
+              <a
+                href="https://www.skill-capped.com/lol/guides/builds/ashe/adc"
+                target="_blank"
+                rel="noopener"
+                >Ashe</a
+              >
+              ·
+              <a
+                href="https://www.skill-capped.com/lol/guides/builds/xayah/adc"
+                target="_blank"
+                rel="noopener"
+                >Xayah</a
+              >: builds y alternativas por parche.
+            </li>
+            <li>
+              <a href="https://lolalytics.com/" target="_blank" rel="noopener"
+                >Lolalytics</a
+              >
+              ·
+              <a
+                href="https://u.gg/lol/adc-tier-list"
+                target="_blank"
+                rel="noopener"
+                >U.GG</a
+              >
+              ·
+              <a href="https://www.op.gg/" target="_blank" rel="noopener"
+                >OP.GG</a
+              >
+              ·
+              <a
+                href="https://wiki.leagueoflegends.com/"
+                target="_blank"
+                rel="noopener"
+                >Wiki</a
+              >.
+            </li>
+            <li>
+              <a
+                href="https://www.youtube.com/results?search_query=xFSN+Saber+ADC+laning+coaching"
+                target="_blank"
+                rel="noopener"
+                >xFSN Saber: laning y coaching ADC</a
+              >
+              ·
+              <a
+                href="https://mobalytics.gg/lol/guides/wave-management"
+                target="_blank"
+                rel="noopener"
+                >Mobalytics: oleadas</a
+              >.
+            </li>
+          </ul>
+          <p>
+            Datos de objetos revisados el 6 de diciembre de 2026; el meta puede
+            cambiar. Las recomendaciones son heurísticas, no resultados
+            garantizados. No se ha analizado tu historial ni VOD.
+          </p>
+        </details>
+      </section>
+    </main>
+    <script>
+      const roster = [
+          { id: "Aatrox", name: "Aatrox", tags: ["Fighter"] },
+          { id: "Ahri", name: "Ahri", tags: ["Mage", "Assassin"] },
+          { id: "Akali", name: "Akali", tags: ["Assassin"] },
+          { id: "Akshan", name: "Akshan", tags: ["Marksman", "Assassin"] },
+          { id: "Alistar", name: "Alistar", tags: ["Tank", "Support"] },
+          { id: "Ambessa", name: "Ambessa", tags: ["Fighter", "Assassin"] },
+          { id: "Amumu", name: "Amumu", tags: ["Tank", "Support"] },
+          { id: "Anivia", name: "Anivia", tags: ["Mage"] },
+          { id: "Annie", name: "Annie", tags: ["Mage", "Support"] },
+          { id: "Aphelios", name: "Aphelios", tags: ["Marksman"] },
+          { id: "Ashe", name: "Ashe", tags: ["Marksman", "Support"] },
+          { id: "AurelionSol", name: "Aurelion Sol", tags: ["Mage"] },
+          { id: "Aurora", name: "Aurora", tags: ["Mage", "Assassin"] },
+          { id: "Azir", name: "Azir", tags: ["Mage", "Marksman"] },
+          { id: "Bard", name: "Bardo", tags: ["Support", "Mage"] },
+          { id: "Belveth", name: "Bel'Veth", tags: ["Fighter"] },
+          { id: "Blitzcrank", name: "Blitzcrank", tags: ["Tank", "Support"] },
+          { id: "Brand", name: "Brand", tags: ["Mage", "Support"] },
+          { id: "Braum", name: "Braum", tags: ["Tank", "Support"] },
+          { id: "Briar", name: "Briar", tags: ["Fighter", "Assassin"] },
+          { id: "Caitlyn", name: "Caitlyn", tags: ["Marksman"] },
+          { id: "Camille", name: "Camille", tags: ["Fighter", "Assassin"] },
+          { id: "Cassiopeia", name: "Cassiopeia", tags: ["Mage"] },
+          { id: "Chogath", name: "Cho'Gath", tags: ["Tank", "Mage"] },
+          { id: "Corki", name: "Corki", tags: ["Marksman", "Mage"] },
+          { id: "Darius", name: "Darius", tags: ["Fighter", "Tank"] },
+          { id: "Diana", name: "Diana", tags: ["Fighter", "Assassin"] },
+          { id: "DrMundo", name: "Dr. Mundo", tags: ["Tank", "Fighter"] },
+          { id: "Draven", name: "Draven", tags: ["Marksman"] },
+          { id: "Ekko", name: "Ekko", tags: ["Assassin", "Mage"] },
+          { id: "Elise", name: "Elise", tags: ["Assassin", "Mage"] },
+          { id: "Evelynn", name: "Evelynn", tags: ["Assassin", "Mage"] },
+          { id: "Ezreal", name: "Ezreal", tags: ["Marksman", "Mage"] },
+          {
+            id: "Fiddlesticks",
+            name: "Fiddlesticks",
+            tags: ["Mage", "Support"],
+          },
+          { id: "Fiora", name: "Fiora", tags: ["Fighter", "Assassin"] },
+          { id: "Fizz", name: "Fizz", tags: ["Assassin", "Fighter"] },
+          { id: "Galio", name: "Galio", tags: ["Tank", "Mage"] },
+          { id: "Gangplank", name: "Gangplank", tags: ["Fighter"] },
+          { id: "Garen", name: "Garen", tags: ["Fighter", "Tank"] },
+          { id: "Gnar", name: "Gnar", tags: ["Fighter", "Tank"] },
+          { id: "Gragas", name: "Gragas", tags: ["Fighter", "Mage"] },
+          { id: "Graves", name: "Graves", tags: ["Marksman"] },
+          { id: "Gwen", name: "Gwen", tags: ["Fighter"] },
+          { id: "Hecarim", name: "Hecarim", tags: ["Fighter", "Tank"] },
+          {
+            id: "Heimerdinger",
+            name: "Heimerdinger",
+            tags: ["Mage", "Support"],
+          },
+          { id: "Hwei", name: "Hwei", tags: ["Mage", "Support"] },
+          { id: "Illaoi", name: "Illaoi", tags: ["Fighter", "Tank"] },
+          { id: "Irelia", name: "Irelia", tags: ["Fighter", "Assassin"] },
+          { id: "Ivern", name: "Ivern", tags: ["Support", "Mage"] },
+          { id: "Janna", name: "Janna", tags: ["Support", "Mage"] },
+          { id: "JarvanIV", name: "Jarvan IV", tags: ["Fighter", "Tank"] },
+          { id: "Jax", name: "Jax", tags: ["Fighter"] },
+          { id: "Jayce", name: "Jayce", tags: ["Fighter", "Marksman"] },
+          { id: "Jhin", name: "Jhin", tags: ["Marksman", "Mage"] },
+          { id: "Jinx", name: "Jinx", tags: ["Marksman"] },
+          { id: "KSante", name: "K'Sante", tags: ["Tank", "Fighter"] },
+          { id: "Kaisa", name: "Kai'Sa", tags: ["Marksman", "Mage"] },
+          { id: "Kalista", name: "Kalista", tags: ["Marksman"] },
+          { id: "Karma", name: "Karma", tags: ["Mage", "Support"] },
+          { id: "Karthus", name: "Karthus", tags: ["Mage"] },
+          { id: "Kassadin", name: "Kassadin", tags: ["Assassin", "Mage"] },
+          { id: "Katarina", name: "Katarina", tags: ["Assassin", "Mage"] },
+          { id: "Kayle", name: "Kayle", tags: ["Marksman", "Mage"] },
+          { id: "Kayn", name: "Kayn", tags: ["Fighter", "Assassin"] },
+          { id: "Kennen", name: "Kennen", tags: ["Mage"] },
+          { id: "Khazix", name: "Kha'Zix", tags: ["Assassin"] },
+          { id: "Kindred", name: "Kindred", tags: ["Marksman"] },
+          { id: "Kled", name: "Kled", tags: ["Fighter"] },
+          { id: "KogMaw", name: "Kog'Maw", tags: ["Marksman", "Mage"] },
+          { id: "Leblanc", name: "LeBlanc", tags: ["Assassin", "Mage"] },
+          { id: "LeeSin", name: "Lee Sin", tags: ["Fighter", "Assassin"] },
+          { id: "Leona", name: "Leona", tags: ["Tank", "Support"] },
+          { id: "Lillia", name: "Lillia", tags: ["Fighter", "Mage"] },
+          { id: "Lissandra", name: "Lissandra", tags: ["Mage"] },
+          { id: "Locke", name: "Locke", tags: ["Assassin", "Mage"] },
+          { id: "Lucian", name: "Lucian", tags: ["Marksman", "Assassin"] },
+          { id: "Lulu", name: "Lulu", tags: ["Support", "Mage"] },
+          { id: "Lux", name: "Lux", tags: ["Mage", "Support"] },
+          { id: "MasterYi", name: "Maestro Yi", tags: ["Fighter", "Assassin"] },
+          { id: "Malphite", name: "Malphite", tags: ["Tank", "Mage"] },
+          { id: "Malzahar", name: "Malzahar", tags: ["Mage"] },
+          { id: "Maokai", name: "Maokai", tags: ["Tank", "Support"] },
+          { id: "Mel", name: "Mel", tags: ["Mage", "Support"] },
+          { id: "Milio", name: "Milio", tags: ["Support", "Mage"] },
+          {
+            id: "MissFortune",
+            name: "Miss Fortune",
+            tags: ["Marksman", "Mage"],
+          },
+          { id: "Mordekaiser", name: "Mordekaiser", tags: ["Fighter", "Mage"] },
+          { id: "Morgana", name: "Morgana", tags: ["Support", "Mage"] },
+          { id: "Naafiri", name: "Naafiri", tags: ["Assassin", "Fighter"] },
+          { id: "Nami", name: "Nami", tags: ["Support", "Mage"] },
+          { id: "Nasus", name: "Nasus", tags: ["Fighter", "Tank"] },
+          { id: "Nautilus", name: "Nautilus", tags: ["Tank", "Support"] },
+          { id: "Neeko", name: "Neeko", tags: ["Mage", "Support"] },
+          { id: "Nidalee", name: "Nidalee", tags: ["Assassin", "Mage"] },
+          { id: "Nilah", name: "Nilah", tags: ["Fighter", "Assassin"] },
+          { id: "Nocturne", name: "Nocturne", tags: ["Fighter", "Assassin"] },
+          { id: "Nunu", name: "Nunu y Willump", tags: ["Tank", "Mage"] },
+          { id: "Olaf", name: "Olaf", tags: ["Fighter", "Tank"] },
+          { id: "Orianna", name: "Orianna", tags: ["Mage", "Support"] },
+          { id: "Ornn", name: "Ornn", tags: ["Tank"] },
+          { id: "Pantheon", name: "Pantheon", tags: ["Fighter", "Assassin"] },
+          { id: "Poppy", name: "Poppy", tags: ["Tank", "Fighter"] },
+          { id: "Pyke", name: "Pyke", tags: ["Support", "Assassin"] },
+          { id: "Qiyana", name: "Qiyana", tags: ["Assassin"] },
+          { id: "Quinn", name: "Quinn", tags: ["Marksman", "Assassin"] },
+          { id: "Rakan", name: "Rakan", tags: ["Support"] },
+          { id: "Rammus", name: "Rammus", tags: ["Tank"] },
+          { id: "RekSai", name: "Rek'Sai", tags: ["Fighter", "Tank"] },
+          { id: "Rell", name: "Rell", tags: ["Tank", "Support"] },
+          { id: "Renata", name: "Renata Glasc", tags: ["Support", "Mage"] },
+          { id: "Renekton", name: "Renekton", tags: ["Fighter", "Tank"] },
+          { id: "Rengar", name: "Rengar", tags: ["Assassin", "Fighter"] },
+          { id: "Riven", name: "Riven", tags: ["Fighter", "Assassin"] },
+          { id: "Rumble", name: "Rumble", tags: ["Fighter", "Mage"] },
+          { id: "Ryze", name: "Ryze", tags: ["Mage"] },
+          { id: "Samira", name: "Samira", tags: ["Marksman", "Assassin"] },
+          { id: "Sejuani", name: "Sejuani", tags: ["Tank"] },
+          { id: "Senna", name: "Senna", tags: ["Support", "Marksman"] },
+          { id: "Seraphine", name: "Seraphine", tags: ["Support", "Mage"] },
+          { id: "Sett", name: "Sett", tags: ["Fighter", "Tank"] },
+          { id: "Shaco", name: "Shaco", tags: ["Assassin"] },
+          { id: "Shen", name: "Shen", tags: ["Tank"] },
+          { id: "Shyvana", name: "Shyvana", tags: ["Fighter", "Tank"] },
+          { id: "Singed", name: "Singed", tags: ["Tank", "Mage"] },
+          { id: "Sion", name: "Sion", tags: ["Tank", "Fighter"] },
+          { id: "Sivir", name: "Sivir", tags: ["Marksman"] },
+          { id: "Skarner", name: "Skarner", tags: ["Tank", "Fighter"] },
+          { id: "Smolder", name: "Smolder", tags: ["Marksman", "Mage"] },
+          { id: "Sona", name: "Sona", tags: ["Support", "Mage"] },
+          { id: "Soraka", name: "Soraka", tags: ["Support", "Mage"] },
+          { id: "Swain", name: "Swain", tags: ["Mage", "Support"] },
+          { id: "Sylas", name: "Sylas", tags: ["Mage", "Assassin"] },
+          { id: "Syndra", name: "Syndra", tags: ["Mage"] },
+          { id: "TahmKench", name: "Tahm Kench", tags: ["Tank", "Support"] },
+          { id: "Taliyah", name: "Taliyah", tags: ["Mage", "Support"] },
+          { id: "Talon", name: "Talon", tags: ["Assassin"] },
+          { id: "Taric", name: "Taric", tags: ["Support", "Tank"] },
+          { id: "Teemo", name: "Teemo", tags: ["Marksman", "Mage"] },
+          { id: "Thresh", name: "Thresh", tags: ["Support", "Tank"] },
+          { id: "Tristana", name: "Tristana", tags: ["Marksman", "Assassin"] },
+          { id: "Trundle", name: "Trundle", tags: ["Fighter", "Tank"] },
+          {
+            id: "Tryndamere",
+            name: "Tryndamere",
+            tags: ["Fighter", "Assassin"],
+          },
+          {
+            id: "TwistedFate",
+            name: "Twisted Fate",
+            tags: ["Mage", "Marksman"],
+          },
+          { id: "Twitch", name: "Twitch", tags: ["Marksman", "Assassin"] },
+          { id: "Udyr", name: "Udyr", tags: ["Fighter", "Tank"] },
+          { id: "Urgot", name: "Urgot", tags: ["Fighter", "Tank"] },
+          { id: "Varus", name: "Varus", tags: ["Marksman", "Mage"] },
+          { id: "Vayne", name: "Vayne", tags: ["Marksman", "Assassin"] },
+          { id: "Veigar", name: "Veigar", tags: ["Mage"] },
+          { id: "Velkoz", name: "Vel'Koz", tags: ["Mage", "Support"] },
+          { id: "Vex", name: "Vex", tags: ["Mage"] },
+          { id: "Vi", name: "Vi", tags: ["Fighter", "Assassin"] },
+          { id: "Viego", name: "Viego", tags: ["Fighter", "Assassin"] },
+          { id: "Viktor", name: "Viktor", tags: ["Mage"] },
+          { id: "Vladimir", name: "Vladimir", tags: ["Mage", "Fighter"] },
+          { id: "Volibear", name: "Volibear", tags: ["Fighter", "Tank"] },
+          { id: "Warwick", name: "Warwick", tags: ["Fighter", "Tank"] },
+          { id: "MonkeyKing", name: "Wukong", tags: ["Fighter", "Tank"] },
+          { id: "Xayah", name: "Xayah", tags: ["Marksman"] },
+          { id: "Xerath", name: "Xerath", tags: ["Mage", "Support"] },
+          { id: "XinZhao", name: "Xin Zhao", tags: ["Fighter", "Tank"] },
+          { id: "Yasuo", name: "Yasuo", tags: ["Fighter", "Assassin"] },
+          { id: "Yone", name: "Yone", tags: ["Fighter", "Assassin"] },
+          { id: "Yorick", name: "Yorick", tags: ["Fighter", "Tank"] },
+          { id: "Yunara", name: "Yunara", tags: ["Marksman"] },
+          { id: "Yuumi", name: "Yuumi", tags: ["Support", "Mage"] },
+          { id: "Zaahen", name: "Zaahen", tags: ["Fighter"] },
+          { id: "Zac", name: "Zac", tags: ["Tank", "Fighter"] },
+          { id: "Zed", name: "Zed", tags: ["Assassin"] },
+          { id: "Zeri", name: "Zeri", tags: ["Marksman"] },
+          { id: "Ziggs", name: "Ziggs", tags: ["Mage"] },
+          { id: "Zilean", name: "Zilean", tags: ["Support", "Mage"] },
+          { id: "Zoe", name: "Zoe", tags: ["Mage"] },
+          { id: "Zyra", name: "Zyra", tags: ["Mage", "Support"] },
+        ],
+        champions = {
+          Jinx: {
+            role: "Daño sostenido",
+            win: "Gana con recursos, alcance y daño sostenido. Busca la primera baja segura para activar la pasiva; no esperes a que otros la consigan sin ti.",
+            plans: {
+              ahead: [
+                "Convierte la ventaja",
+                "Presiona oleadas y torres con cobertura; compra antes de objetivos. Protege tu recompensa y no persigas solo por activar la pasiva.",
+              ],
+              even: [
+                "Escala sin desaparecer",
+                "Farmea, utiliza cohetes para trades y pelea por tus spikes. Ayuda a conseguir la primera baja de la pelea.",
+              ],
+              behind: [
+                "Recupera recursos",
+                "Conserva XP, limpia desde rango seguro y evita forzar 2v2. Busca resets en peleas favorables.",
+              ],
+            },
+            abilities: [
+              "Q · Ametralladora para DPS seguro a un objetivo; cohetes para rango y área.",
+              "W · Ralentiza o remata; no sustituye básicos eficientes.",
+              "E · Encadena CC, corta rutas y protege tu espacio.",
+              "R · Remate a distancia; no dejes de atacar gratuitamente.",
+            ],
+            supports:
+              "Lulu / Milio para protección y rango; Thresh para peel y linterna; Nami o Nautilus para generar presión.",
+            risk: "Tu riesgo: esperar demasiado para pegar. Usa los cohetes desde el primer momento seguro.",
+          },
+          Ashe: {
+            role: "Control e iniciación",
+            win: "Gana con presión de rango, slows, información y picks. Tu R puede abrir una pelea aunque vayas por detrás.",
+            plans: {
+              ahead: [
+                "Niega espacio",
+                "Presiona last hits, castiga con básicos y ralentización. Flechas fiables para convertir ventajas en objetivos.",
+              ],
+              even: [
+                "Crea oportunidades",
+                "Utiliza alcance y slows, prepara Q y busca R con seguimiento. E para identificar jungla y flancos.",
+              ],
+              behind: [
+                "Aporta utilidad",
+                "Flechas para proteger o iniciar, E para información, farmea de forma segura y acompaña al carry fuerte.",
+              ],
+            },
+            abilities: [
+              "Pasiva · Ralentiza para controlar distancias.",
+              "Q · Prepárala para intercambios largos.",
+              "W · Poke y slow; cuida maná y oleada.",
+              "E · Explora sin exponerte.",
+              "R · Pick, seguimiento o defensa; prefiere flechas fiables.",
+            ],
+            supports:
+              "Braum para encadenar básicos; Karma para presión; Nautilus / Leona para all-in; Milio para rango.",
+            risk: "Tu riesgo: jugar como si fueras un hipercarry sin presión temprana. Usa tu rango y tus herramientas.",
+          },
+          Xayah: {
+            role: "Defensa contra dive",
+            win: "Gana castigando a quien entra hacia ti. Coloca plumas y conserva R/E para neutralizar amenazas.",
+            plans: {
+              ahead: [
+                "Obliga a entrar al rival",
+                "Presiona oleadas y objetivos con cobertura. Controla entradas estrechas con plumas.",
+              ],
+              even: [
+                "Juega al contraataque",
+                "W para DPS, E para raíz y R para esquivar amenazas. Evita perseguir enemigos que te superan en rango.",
+              ],
+              behind: [
+                "Defiende y espera ventanas",
+                "Limpia oleadas seguras; conserva R para sobrevivir y E para frenar al que entre.",
+              ],
+            },
+            abilities: [
+              "Q · Coloca plumas y prepara raíces.",
+              "W · DPS y movilidad al conectar básicos.",
+              "E · Recupera plumas; 3 impactos en un objetivo lo enraízan.",
+              "R · Inalcanzable temporalmente; úsala contra la amenaza importante, no por daño gratuito.",
+            ],
+            supports:
+              "Rakan para sinergia; Rell / Nautilus / Leona para CC; Thresh / Braum para protección.",
+            risk: "Tu riesgo: gastar R o E antes de que llegue el diver. Contra mucho poke o rango, elige con cuidado.",
+          },
+        },
+        portraits = {
+          Jinx: "DATA_URI_REMOVED",
+          Ashe: "DATA_URI_REMOVED",
+          Xayah:
+            "DATA_URI_REMOVED",
+        },
+        lanePlans = {
+          scale: {
+            engage: [
+              "Sobrevive y contraataca",
+              "Respeta nivel 2 y el rango de engage. Castiga el gancho fallado con tu support; si escalas mejor, no necesitas forzar.",
+            ],
+            poke: [
+              "Conserva vida y XP",
+              "Usa súbditos contra habilidades bloqueables; evita regalar vida por un CS. Aprovecha maná bajo o habilidades gastadas.",
+            ],
+            sustain: [
+              "Presión con intención",
+              "Evita poke que se cure gratis; busca trades largos favorables o ventaja de recursos.",
+            ],
+            scale: [
+              "Construye ventaja pequeña",
+              "Disputa push si puedes, castiga last hits y prepara mejores resets.",
+            ],
+          },
+          engage: {
+            engage: [
+              "Gana la primera ventana",
+              "Nivel 2, tamaño de wave y cooldowns deciden. No inicies en oleada grande enemiga.",
+            ],
+            poke: [
+              "Busca un all-in limpio",
+              "Conserva vida; entra al fallar su CC o con ventaja de nivel. No encajes poke mientras esperas sin propósito.",
+            ],
+            sustain: [
+              "All-in, no poke infinito",
+              "Coordina CC y daño; evita intercambios pequeños que se curan por completo.",
+            ],
+            scale: [
+              "Presiona antes del escalado",
+              "Disputa nivel 2 y busca crash o freeze según jungla. No fuerces dives malos.",
+            ],
+          },
+          poke: {
+            engage: [
+              "Pokea fuera de su alcance",
+              "Castiga desde rango y respeta Flash + engage. Aprovecha habilidades falladas.",
+            ],
+            poke: [
+              "Controla espacio y maná",
+              "Esquiva, disputa push y pega cuando el rival last hitea. No te agrupes con tu support.",
+            ],
+            sustain: [
+              "Haz que gasten recursos",
+              "Presiona vida y maná sin vaciar los tuyos. Convierte ventajas en resets o all-ins.",
+            ],
+            scale: [
+              "No regales una línea gratis",
+              "Aprovecha rango y push para negar farm, visión y placas sin sobreextenderte.",
+            ],
+          },
+          sustain: {
+            engage: [
+              "Evita el daño explosivo",
+              "Sustain no te salva si mueres en un all-in. Mantén distancia y castiga fallos.",
+            ],
+            poke: [
+              "Gana por eficiencia",
+              "Intercambia si puedes recuperar vida y conservar maná. No recibas habilidades gratuitas.",
+            ],
+            sustain: [
+              "Gana por recursos",
+              "Prioriza last hits, XP y resets; no conviertas la línea en una guerra de maná inútil.",
+            ],
+            scale: [
+              "Presiona si puedes",
+              "Utiliza tu sustain para trades favorables y control de oleada; respeta el escalado rival.",
+            ],
+          },
+        };
+      function pen() {
+        let a = +val("armor"),
+          p = +val("pen") / 100,
+          d0 = 10000 / (100 + a),
+          d1 = 10000 / (100 + a * (1 - p));
+        $("armorVal").textContent = a;
+        $("damage0").textContent = d0.toFixed(1);
+        $("damage1").textContent = d1.toFixed(1);
+        $("damageBar0").style.width = d0 + "%";
+        $("damageBar1").style.width = d1 + "%";
+        $("penExplain").textContent =
+          `Armadura efectiva: ${(a * (1 - p)).toFixed(1)}. Daño físico relativo: +${((d1 / d0 - 1) * 100).toFixed(1)}%.`;
+      }
+      const $ = (id) => document.getElementById(id),
+        val = (id) => $(id).value;
+      const picks = [...document.querySelectorAll(".pick")],
+        byId = new Map(roster.map((c) => [c.id, c]));
+      const profiles = {
+        dive: "Akali Alistar Ambessa Amumu Briar Camille Diana Ekko Elise Evelynn Fiddlesticks Fizz Galio Gragas Hecarim Irelia JarvanIV Jax Kassadin Katarina Kayn Khazix Kled Leblanc LeeSin Leona Malphite MasterYi MonkeyKing Naafiri Nautilus Nocturne Pantheon Qiyana Rakan RekSai Rell Rengar Riven Sejuani Shyvana Talon Vi Viego Volibear Warwick XinZhao Yasuo Yone Zac Zed",
+        poke: "Caitlyn Ezreal Hwei Jayce Jhin Karma KogMaw Lux Mel Nidalee Seraphine Varus Velkoz Xerath Ziggs Zoe Zyra",
+        heal: "Aatrox Briar DrMundo Fiora Illaoi Maokai Nami Olaf Renekton Senna Seraphine Sona Soraka Swain Sylas Taric Vladimir Volibear Warwick Yuumi Zaahen",
+        guard:
+          "Braum Ivern Janna Lulu Milio Nami Renata TahmKench Taric Thresh Zilean",
+        engage:
+          "Alistar Amumu Ashe Blitzcrank Galio Leona Malphite Maokai Nautilus Neeko Ornn Rakan Rell Sejuani Skarner Zac",
+        lock: "Ashe Blitzcrank Leona Lissandra Malzahar Morgana Nautilus Rell Sejuani Skarner Thresh Varus Warwick",
+        magic:
+          "Akali Diana Ekko Evelynn Fizz Kassadin Katarina Kennen Leblanc Lissandra Syndra Veigar Vex",
+        armor:
+          "KSante Malphite Ornn Rammus Sejuani Shen Sion Skarner TahmKench Zac",
+      };
+      function has(group, c) {
+        return c && profiles[group].split(" ").includes(c.id);
+      }
+      function list(id, rows) {
+        $(id).replaceChildren(
+          ...rows.map((text) => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            return li;
+          }),
+        );
+      }
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem("adcDraftGuide2")) || {};
+      } catch {}
+      let state = ["ahead", "even", "behind"].includes(saved.state)
+        ? saved.state
+        : "even";
+      for (const el of picks) {
+        el.add(new Option("Sin revelar", ""));
+        for (const c of roster) el.add(new Option(c.name, c.id));
+        const id = saved.picks?.[el.id];
+        if (
+          byId.has(id) &&
+          !picks.some((other) => other !== el && other.value === id)
+        )
+          el.value = id;
+      }
+      $("confidence").checked = saved.confidence === true;
+      function persist() {
+        try {
+          localStorage.setItem(
+            "adcDraftGuide2",
+            JSON.stringify({
+              picks: Object.fromEntries(picks.map((el) => [el.id, el.value])),
+              confidence: $("confidence").checked,
+              state,
+              ourLane: val("ourLane"),
+              theirLane: val("theirLane"),
+            }),
+          );
+        } catch {}
+      }
+      function lane() {
+        const [title, desc] = lanePlans[val("ourLane")][val("theirLane")];
+        $("laneResult").textContent = title + ". " + desc;
+      }
+      function matchup(c) {
+        if (!c) return "scale";
+        if (has("engage", c)) return "engage";
+        if (["Soraka", "Sona", "Nami", "Yuumi", "Milio"].includes(c.id))
+          return "sustain";
+        return has("poke", c) || c.tags.includes("Mage") ? "poke" : "scale";
+      }
+      function render() {
+        const team = (prefix) =>
+          picks
+            .filter((el) => el.id.startsWith(prefix))
+            .map((el) => byId.get(el.value))
+            .filter(Boolean);
+        const enemies = team("enemy"),
+          allies = team("ally"),
+          taken = new Set([...allies, ...enemies].map((c) => c.id));
+        for (const el of picks)
+          for (const o of el.options)
+            o.disabled =
+              !!o.value && taken.has(o.value) && o.value !== el.value;
+        const support = byId.get(val("ally4")),
+          dives = enemies.filter((c) => has("dive", c)),
+          poke = enemies.filter((c) => has("poke", c)),
+          front = enemies.filter(
+            (c) => has("armor", c) || c.tags[0] === "Tank",
+          ),
+          heal = enemies.filter((c) => has("heal", c)),
+          lock = enemies.filter((c) => has("lock", c)),
+          magic = enemies.filter((c) => has("magic", c));
+        const names = (cs) => cs.map((c) => c.name).join(", ");
+        const scores = {
+          Jinx: 3 + (has("guard", support) ? 3 : 0) + Math.min(front.length, 2),
+          Ashe:
+            2 +
+            (allies.length >= 2 && !allies.some((c) => has("engage", c))
+              ? 2
+              : 0) +
+            (support?.id === "Braum" ? 3 : has("engage", support) ? 2 : 0) +
+            (poke.length >= 2 ? 2 : 0),
+          Xayah:
+            ($("confidence").checked ? 1 : -15) +
+            Math.min(dives.length, 3) * 2 +
+            (support?.id === "Rakan" ? 4 : 0) -
+            (poke.length >= 2 ? 3 : 0),
+        };
+        const pick = Object.keys(scores)
+            .filter((c) => !taken.has(c))
+            .sort((a, b) => scores[b] - scores[a])[0],
+          champ = champions[pick];
+        $("count").textContent = taken.size + " / 9";
+        $("pick").textContent = pick || "Pool ocupada";
+        const advice = [];
+        if (dives.length)
+          advice.push(
+            names(dives) +
+              " pueden entrar sobre ti. Guarda tu salida hasta ver su entrada.",
+          );
+        if (poke.length)
+          advice.push(
+            "Contra " +
+              names(poke) +
+              ", llega antes al objetivo y entra por una ruta con visión para evitar el desgaste.",
+          );
+        if (lock.length)
+          advice.push(
+            "Control de " +
+              names(lock) +
+              ". Mantén un aliado entre tú y la amenaza cuando el hechizo pueda bloquearse.",
+          );
+        if (front.length)
+          advice.push(
+            "Pega a " +
+              names(front) +
+              " si son los objetivos a tu alcance. Avanza cuando se abra espacio.",
+          );
+        if (!advice.length)
+          advice.push(
+            enemies.length
+              ? "Ataca al primer objetivo seguro. Localiza al rival que pueda alcanzarte antes de perseguir."
+              : "Con el draft abierto, prioriza una oleada segura y conserva una salida.",
+          );
+        const buys = [];
+        if (front.length)
+          buys.push(
+            "Contra " +
+              names(front) +
+              ", mira su armadura con Tab. Si ya limita tus básicos, adelanta la penetración porcentual.",
+          );
+        if (heal.length)
+          buys.push(
+            "Contra " +
+              names(heal) +
+              ", compra Llamada del verdugo si su curación decide los intercambios y nadie aplica heridas graves de forma fiable.",
+          );
+        if (front.length && heal.length)
+          buys.push(
+            "Si necesitas penetración y heridas graves, completa Recordatorio letal. Si otro aliado cubre la curación, valora Recuerdos de lord Dominik.",
+          );
+        if (
+          enemies.some((c) => ["Malzahar", "Skarner", "Warwick"].includes(c.id))
+        )
+          buys.push(
+            "Si su supresión acaba contigo, valora Fajín de mercurio. Limpiar no elimina una supresión.",
+          );
+        if (magic.length)
+          buys.push(
+            "Si " +
+              names(magic) +
+              " te elimina de una rotación incluso guardando tu defensa, compra resistencia mágica antes de la siguiente pelea.",
+          );
+        if (!magic.length && dives.length)
+          buys.push(
+            "Si el dive te elimina, revisa el daño recibido antes de comprar defensa. La armadura solo ayuda contra la parte física.",
+          );
+        if (!buys.length)
+          buys.push(
+            "Completa tu siguiente objeto de daño. Revisa armadura y curación reales al volver a base.",
+          );
+        $("summary").textContent =
+          (dives.length
+            ? "Guarda tu salida contra " + names(dives.slice(0, 2))
+            : poke.length
+              ? "Evita el desgaste de " + names(poke.slice(0, 2))
+              : front.length
+                ? "Pega desde rango contra " + names(front.slice(0, 2))
+                : enemies.length
+                  ? "Objetivo seguro primero"
+                  : "Draft abierto") +
+          " · " +
+          { ahead: "Con ventaja", even: "Igualado", behind: "Por detrás" }[
+            state
+          ] +
+          (champ ? " · " + champ.plans[state][0] : "");
+        $("reason").textContent =
+          pick === "Jinx"
+            ? has("guard", support)
+              ? support.name + " puede protegerte mientras acumulas básicos."
+              : "Prioriza el daño sostenido y busca la primera participación para activar la pasiva de Jinx."
+            : pick === "Ashe"
+              ? support?.id === "Braum"
+                ? "Tus básicos ayudan a activar la pasiva de Braum. Encadena su control con tu flecha."
+                : "La flecha de Ashe te da una iniciación a distancia. Úsala cuando un aliado pueda seguirte."
+              : pick === "Xayah"
+                ? dives.length
+                  ? "La R y las plumas de Xayah castigan la entrada de " +
+                    names(dives) +
+                    "."
+                  : "Conserva las plumas para encadenar la raíz con el control de tu apoyo."
+                : "Los tres campeones de la guía ya están seleccionados.";
+        $("portrait").hidden = !champ;
+        if (champ) $("portrait").src = portraits[pick];
+        $("planTitle").textContent =
+          champ?.plans[state][0] || "Plan de emergencia";
+        $("planText").textContent =
+          champ?.plans[state][1] ||
+          "Elige un tirador que domines y juega alrededor de los controles rivales.";
+        list("abilities", champ?.abilities || []);
+        $("synergy").textContent = champ?.supports || "";
+        $("build").hidden = !champ;
+        if (champ)
+          $("build").href =
+            "https://u.gg/lol/champions/" + pick.toLowerCase() + "/build";
+        list("threats", advice);
+        list("shopBrief", buys.slice(0, 2));
+        list("buys", buys);
+        document
+          .querySelectorAll("[data-state]")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", b.dataset.state === state),
+          );
+      }
+      function view() {
+        const id = location.hash.slice(1);
+        const active = document.querySelectorAll(".view");
+        const key = [...active].some((e) => e.id === id) ? id : "partida";
+        active.forEach((e) => (e.hidden = e.id !== key));
+        document
+          .querySelectorAll("nav a")
+          .forEach((a) =>
+            a.setAttribute(
+              "aria-current",
+              a.hash === "#" + key ? "page" : "false",
+            ),
+          );
+      }
+      function navigate(id) {
+        history.pushState(null, "", "#" + id);
+        view();
+        document.querySelector(".pin").scrollIntoView();
+      }
+      document.querySelectorAll("nav a").forEach(
+        (a) =>
+          (a.onclick = (e) => {
+            if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
+              e.preventDefault();
+              navigate(a.hash.slice(1));
+            }
+          }),
+      );
+      window.addEventListener("hashchange", view);
+      window.addEventListener("popstate", view);
+      picks.forEach(
+        (el) =>
+          (el.onchange = () => {
+            if (el.id === "ally4")
+              $("ourLane").value = matchup(byId.get(el.value));
+            if (el.id === "enemy4")
+              $("theirLane").value = matchup(byId.get(el.value));
+            lane();
+            render();
+            persist();
+          }),
+      );
+      $("confidence").onchange = () => {
+        render();
+        persist();
+      };
+      document.querySelectorAll("[data-state]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            state = b.dataset.state;
+            render();
+            persist();
+          }),
+      );
+      $("ready").onclick = () => {
+        $("setup").open = false;
+        navigate("partida");
+      };
+      $("clear").onclick = () => {
+        if (!confirm("¿Borrar la composición actual y preparar otra partida?"))
+          return;
+        picks.forEach((el) => (el.value = ""));
+        state = "even";
+        $("ourLane").selectedIndex = 0;
+        $("theirLane").selectedIndex = 0;
+        lane();
+        render();
+        persist();
+        navigate("partida");
+        $("setup").open = true;
+        $("enemy0").focus();
+      };
+      for (const id of ["ourLane", "theirLane"]) {
+        if ([...$(id).options].some((o) => o.value === saved[id]))
+          $(id).value = saved[id];
+        $(id).onchange = () => {
+          lane();
+          persist();
+        };
+      }
+      for (const id of ["armor", "pen"]) $(id).oninput = pen;
+      $("setup").open = !picks.some((el) => el.value) && !location.hash;
+      lane();
+      pen();
+      render();
+      view();
+    </script>
+  </body>
+</html>
