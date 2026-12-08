@@ -1,0 +1,326 @@
+/* Content and data for the guide. Loaded as a classic script (works from file:// and GitHub Pages). */
+window.ADC = {
+  meta: {
+    patch: "26.23",
+    next: "26.24 (9 dic 2026)",
+    reviewed: "8 dic 2026",
+  },
+
+  champions: {
+    jinx: {
+      name: "Jinx",
+      role: "Hipercarry · daño sostenido · resets",
+      share: "60 %",
+      win: "Llega a las peleas con tus objetos, consigue la primera baja segura y deja que la pasiva haga el resto.",
+      stats: "Tier S · 51,1 % WR (Skill-Capped) y 52,8 % (Lolalytics) en Emerald+ · sin cambios en 26.24",
+      plans: {
+        ahead: ["Convierte la ventaja", "Presiona oleadas y torres con cobertura y compra antes de cada objetivo. No persigas solo para activar la pasiva."],
+        even: ["Escala sin desaparecer", "Farmea, tradea con cohetes a distancia y pelea cuando tengas tus objetos. Empieza a pegar antes de la primera baja; no esperes a que otros la consigan."],
+        behind: ["Recupera recursos", "Conserva XP, limpia desde rango seguro y no fuerces 2v2. Tu herramienta son los resets: vuelve a aportar cuando llegue el primero."],
+      },
+      abilities: [
+        ["Q", "Ametralladora: DPS a un objetivo y torres. Cohetes: rango, poke y área."],
+        ["W", "Poke, ralentización y remate. No la gastes si un básico rinde más."],
+        ["E", "Encadena el CC de tu equipo, corta rutas y te protege del asesino. No la gastes antes de tiempo."],
+        ["R", "Remate a distancia y entrada a peleas a las que no llegas a pie."],
+      ],
+      supports: [
+        ["Lulu · Milio", "Protección y rango extra."],
+        ["Thresh", "Iniciación, peel y linterna."],
+        ["Nami", "Presión en línea y utilidad."],
+        ["Janna", "La mejor contra dive."],
+        ["Nautilus", "Conecta trampas y consigue resets."],
+      ],
+      risk: "Esperar demasiado para empezar a pegar. Usa los cohetes desde el primer momento seguro.",
+      rule: "El primer objetivo de la pelea es una baja segura, no necesariamente el carry enemigo.",
+      weak: "Sin movilidad: el dive y el CC la matan si no hay peel.",
+      build: {
+        start: "Objeto inicial de ADC + 2 pociones",
+        runes: "Lethal Tempo · Presence of Mind · Cut Down",
+        summs: "Flash + Barrier (Cleanse contra mucho CC)",
+        skill: "Q > W > E",
+        core: ["Hexoptics C44", "Berserker's Greaves", "Runaan's Hurricane"],
+        later: [
+          ["4.º", "Infinity Edge (dentro de los 3 primeros si vas fed). Phantom Dancer si el rival no tiene frontline."],
+          ["5.º", "Recuerdos de lord Dominik. Mortal Reminder solo si hace falta anti-curación y nadie más la lleva."],
+          ["6.º", "Ángel de la guarda · Sanguinaria contra poke · Cimitarra mercurial contra CC."],
+        ],
+      },
+    },
+
+    missfortune: {
+      name: "Miss Fortune",
+      role: "Lane bully · área · R en peleas agrupadas",
+      share: "25 %",
+      win: "Gana la línea con trades de básico → Q → básico, convierte la ventaja en torres y usa la R con CC aliado o con las amenazas gastadas.",
+      stats: "Tier S · 51,1 % WR (Skill-Capped) y 51,5 % (Lexu) en Emerald+ · A en Diamond · sin cambios en 26.24",
+      plans: {
+        ahead: ["Aplasta la línea", "Tradea cada vez que el rival tenga que farmear, empuja y cobra torre y placas. Sube la E en nivel 3 si vas ganando."],
+        even: ["Gana por trades pequeños", "Básico → Q → básico y retrocede para activar la runa. Pelea cerca de súbditos para que la pasiva pegue. Reserva la R para peleas agrupadas."],
+        behind: ["Aguanta y espera la pelea", "No fuerces trades con oleada enemiga grande. Farmea con Q seguro y espera una pelea agrupada: ahí tu R compensa."],
+      },
+      abilities: [
+        ["Pasiva", "Daño extra al cambiar de objetivo: golpea súbdito y luego campeón, o alterna campeones."],
+        ["Q", "Rebota a un segundo objetivo: pokea a través de un súbdito."],
+        ["W", "Velocidad de movimiento fuera de combate y de ataque en combate. Úsala para entrar y salir de trades."],
+        ["E", "Ralentiza y daña en área. Frena entradas y zona al rival."],
+        ["R", "Canalización de área. Úsala con CC aliado o cuando no tengas un asesino a tu alcance."],
+      ],
+      supports: [
+        ["Leona · Nautilus · Rell", "Su CC prepara tu R."],
+        ["Thresh", "Peel e iniciación."],
+        ["Lulu · Milio", "Protección mientras canalizas."],
+        ["Karma · Seraphine", "Presión de rango y línea agresiva."],
+      ],
+      risk: "Gastar la R sin CC previo o con un asesino a tu alcance: es una canalización, no un escape.",
+      rule: "Pelea cerca de súbditos y usa la R solo con CC aliado o amenazas gastadas.",
+      weak: "Matchups más duros: Zeri, Twitch y Smolder (Skill-Capped).",
+      build: {
+        start: "Doran's Blade + poción",
+        runes: "Press the Attack · Presence of Mind · Legend: Bloodline (Alacrity si el equipo tiene mucho engage)",
+        summs: "Flash + Barrier (Cleanse contra mucho CC)",
+        skill: "Q > W > E",
+        core: ["Sanguinaria", "Boots of Swiftness", "The Collector"],
+        later: [
+          ["4.º", "Infinity Edge (opción obligada según Skill-Capped)."],
+          ["5.º", "Recuerdos de lord Dominik."],
+          ["6.º", "Ángel de la guarda por defecto · Edge of Night si el rival interrumpe tu R."],
+        ],
+      },
+    },
+
+    xayah: {
+      name: "Xayah",
+      role: "Contraataque · autoprotección · daño sostenido",
+      share: "15 %",
+      win: "Hazles venir a ti: planta plumas, esquiva la amenaza con la R y castiga con la raíz.",
+      stats: "Tier S+ · 51,6-53,2 % WR en Emerald+ y 52 % en Diamond · nerf en 26.24: crecimiento de AD base 3,5 → 3 (preview)",
+      plans: {
+        ahead: ["Obliga al rival a entrar", "Presiona oleadas y objetivos con cobertura. Controla entradas estrechas con plumas."],
+        even: ["Juega al contraataque", "W para DPS, E para la raíz y R para esquivar. No persigas a quien te supera en rango."],
+        behind: ["Defiende y espera ventanas", "Limpia oleadas seguras. Guarda la R para sobrevivir y la E para frenar al que entre."],
+      },
+      abilities: [
+        ["Q", "Lanza plumas y prepara raíces."],
+        ["W", "DPS sostenido y velocidad al conectar básicos."],
+        ["E", "Recupera plumas: tres impactos en un objetivo lo enraízan."],
+        ["R", "Te hace inalcanzable un momento. Úsala contra la amenaza importante, no por daño gratuito."],
+      ],
+      supports: [
+        ["Rakan", "Sinergia propia del dúo."],
+        ["Rell · Nautilus · Leona", "CC para conectar la raíz."],
+        ["Thresh · Braum", "Peel contra los que entran."],
+      ],
+      risk: "Gastar la R o las plumas antes de que llegue el diver. Contra mucho poke o rango, elígela con cuidado.",
+      rule: "Contra dive, el enemigo tiene que venir a ti: no le facilites el trabajo.",
+      weak: "Poco rango: sufre bajo poke. Smolder, Draven y Yasuo le ganan (Lexu).",
+      build: {
+        start: "Objeto inicial de ADC + 2 pociones",
+        runes: "Lethal Tempo · Triumph · Cut Down (Presence of Mind si no llevas Essence Reaver)",
+        summs: "Flash + Barrier (Cleanse contra mucho CC)",
+        skill: "E > W > Q",
+        core: ["Essence Reaver", "Gluttonous Greaves", "Infinity Edge"],
+        later: [
+          ["4.º", "Navori Flickerblade (mejor que Infinity Edge si vas por detrás)."],
+          ["5.º", "Recuerdos de lord Dominik. Arcoescudo inmortal contra asesinos."],
+          ["6.º", "Ángel de la guarda · Sanguinaria contra poke · Cimitarra mercurial contra CC."],
+        ],
+      },
+    },
+  },
+
+  /* Champion selector: each rule adds/subtracts points to a champion. */
+  baseScore: { jinx: 3, missfortune: 2, xayah: 2 },
+  picks: {
+    enemy: [
+      ["dive", "Asesinos / dive"],
+      ["tank", "Mucho tanque"],
+      ["poke", "Poke / rango"],
+      ["cc", "Mucho CC"],
+    ],
+    support: [
+      ["peel", "Protección", "Lulu, Milio, Janna, Braum"],
+      ["engage", "Engage", "Nautilus, Leona, Rell, Rakan, Thresh"],
+      ["poke", "Poke / mago", "Karma, Lux, Seraphine, Nami"],
+      ["unknown", "Aún no lo sé", ""],
+    ],
+  },
+  rules: [
+    { c: "xayah", e: "dive", d: 3, t: "Los divers tienen que entrar a ti: R para esquivar y raíz para castigar." },
+    { c: "jinx", e: "dive", d: -2, t: "Sin escape: un dive sin peel te pone en riesgo." },
+    { c: "missfortune", e: "dive", d: -1, t: "Los divers aprovechan que tu R es una canalización." },
+    { c: "jinx", e: "tank", d: 2, t: "Su daño sostenido derrite frontlines." },
+    { c: "xayah", e: "tank", d: 1, t: "DPS constante contra frontline." },
+    { c: "missfortune", e: "tank", d: -1, t: "Tu valor está en línea y daño de área; contra frontlines rinde menos." },
+    { c: "jinx", e: "poke", d: 1, t: "El rango de los cohetes te permite contestar." },
+    { c: "missfortune", e: "poke", d: 1, t: "Tus trades cortos ganan al desgaste." },
+    { c: "xayah", e: "poke", d: -1, t: "Poco rango: sufres bajo poke." },
+    { c: "xayah", e: "cc", d: 1, t: "La R te hace inalcanzable frente a cadenas de CC." },
+    { c: "jinx", e: "cc", d: -1, t: "Sin movilidad: lleva Cimitarra mercurial y Cleanse." },
+    { c: "missfortune", s: "engage", d: 2, t: "Tu R encadena con el CC de tu support." },
+    { c: "xayah", s: "engage", d: 1, t: "Raíz + CC: kill rápida, sobre todo con Rakan." },
+    { c: "jinx", s: "peel", d: 2, t: "El peel protege tu DPS: es el dúo para escalar." },
+    { c: "missfortune", s: "peel", d: 1, t: "El peel te deja canalizar la R con seguridad." },
+    { c: "missfortune", s: "poke", d: 1, t: "Presión de rango más tu Q: línea agresiva." },
+  ],
+
+  /* 2v2 laning matrix: our -> their */
+  laneTypes: [
+    ["engage", "Engage / all-in", "Leona, Nautilus, Rell, Rakan"],
+    ["poke", "Poke / rango", "Lux, Xerath, Zyra, Vel'Koz"],
+    ["sustain", "Sustain", "Soraka, Sona, Nami"],
+    ["peel", "Protección", "Janna, Lulu, Milio, Braum"],
+  ],
+  lane: {
+    engage: {
+      engage: ["Gana la primera ventana", "Nivel 2, tamaño de oleada y cooldowns deciden. No inicies con oleada enemiga grande; castiga a quien falle su CC."],
+      poke: ["Busca un all-in limpio", "No te quedes encajando poke. Entra cuando fallen su CC o con ventaja de nivel; si no, aguanta bajo torre."],
+      sustain: ["All-in, no trades pequeños", "El sustain deshace los intercambios cortos. Coordina CC y daño para matar o no pelees."],
+      peel: ["Rompe antes del escalado", "Disputa el nivel 2 y haz crash o freeze según el jungla. Si su peel anula tu entrada, no fuerces."],
+    },
+    poke: {
+      engage: ["Pega fuera de su alcance", "Castiga a rango y respeta Flash + engage. Aprovecha las habilidades falladas y no te agrupes con tu support."],
+      poke: ["Controla espacio y maná", "Esquiva, disputa el push y pega cuando el rival hace last hit."],
+      sustain: ["Haz que gasten maná", "Presiona vida y maná sin vaciar los tuyos. Busca las ventanas en que no puedan curarse."],
+      peel: ["Gana por oleada", "Su peel protege el all-in, no el poke. Niega farm y placas sin sobreextenderte."],
+    },
+    sustain: {
+      engage: ["Evita el burst", "El sustain no te salva de un all-in. Mantén distancia y castiga los fallos."],
+      poke: ["Gana por eficiencia", "Tradea si recuperas la vida y conserva el maná. No recibas habilidades gratis."],
+      sustain: ["Gana por recursos", "Prioriza last hits, XP y resets. Evita guerras de maná inútiles."],
+      peel: ["Presiona si puedes", "Usa el sustain para trades favorables y control de oleada. Respeta su escalado."],
+    },
+    peel: {
+      engage: ["Neutraliza y contraataca", "Guarda el peel para su entrada. Cuando la fallen, el 2v2 es tuyo."],
+      poke: ["Aguanta y escala", "No te desgastes por un CS. Farmea seguro y deja que el poke gaste su maná."],
+      sustain: ["Construye una ventaja pequeña", "Castiga last hits, disputa el push si puedes y prepara buenos resets."],
+      peel: ["Juego de recursos", "Línea lenta: se gana por oleada, visión y resets, no por trades."],
+    },
+  },
+
+  /* Itemization assistant */
+  problems: [
+    {
+      k: "armor",
+      q: "Los tanques tienen demasiada armadura",
+      items: ["Recuerdos de lord Dominik"],
+      t: "Mira su armadura con Tab. Si ya limita tus básicos, adelanta la penetración porcentual antes de terminar el siguiente objeto de daño.",
+    },
+    {
+      k: "heal",
+      q: "El enemigo se cura demasiado",
+      items: ["Llamada del verdugo", "Recordatorio letal"],
+      t: "Llamada del verdugo (800 g) aplica heridas graves como componente barato. Si además necesitas penetración, completa Recordatorio letal. Si un aliado ya aplica heridas graves, no la compres.",
+    },
+    {
+      k: "ap",
+      q: "Un campeón AP me elimina de una rotación",
+      items: ["Fauces de Malmortius"],
+      t: "Fauces de Malmortius da resistencia mágica y un escudo cuando el daño mágico te deja por debajo del 30 % de vida. Adelanta el componente de resistencia mágica antes de la siguiente pelea.",
+    },
+    {
+      k: "ad",
+      q: "Un asesino AD me elimina rápido",
+      items: ["Ángel de la guarda", "Arcoescudo inmortal"],
+      t: "Ángel de la guarda (armadura y resurrección) o Arcoescudo inmortal (escudo bajo el 30 % de vida). Primero revisa si el daño recibido es físico.",
+    },
+    {
+      k: "cc",
+      q: "Muero por una habilidad de control concreta",
+      items: ["Cimitarra mercurial", "Fajín de mercurio"],
+      t: "Cimitarra mercurial (3.200 g) o Fajín de mercurio (1.300 g) eliminan casi todo el CC, pero no los lanzamientos por los aires. Comprueba en la wiki si tu CC concreto se puede limpiar.",
+    },
+    {
+      k: "poke",
+      q: "Llego a las peleas con poca vida por el poke",
+      items: ["Sanguinaria", "Gluttonous Greaves"],
+      t: "Sanguinaria convierte el exceso de robo de vida en escudo. Gluttonous Greaves como botas contra poke.",
+    },
+    {
+      k: "none",
+      q: "No tengo un problema concreto",
+      items: [],
+      t: "Continúa tu core de daño. No compres defensa por costumbre si no existe una amenaza que la justifique.",
+    },
+  ],
+
+  items: [
+    ["Infinity Edge", "Filo infinito", "3.500", "75 AD · 25 % crítico · 30 % daño crítico", "Core de crítico. Casi siempre dentro de los 3-4 primeros objetos."],
+    ["Lord Dominik's Regards", "Recuerdos de lord Dominik", "3.300", "35 AD · 25 % crítico · 35 % pen. armadura", "Enemigos con armadura. Más daño contra rivales con mucha vida adicional."],
+    ["Mortal Reminder", "Recordatorio letal", "3.000", "35 AD · 25 % crítico · 30 % pen. armadura", "Penetración + heridas graves en un solo objeto."],
+    ["Executioner's Calling", "Llamada del verdugo", "800", "15 AD · heridas graves 40 % durante 3 s", "Anti-curación barata. Componente de Recordatorio letal."],
+    ["Bloodthirster", "Sanguinaria", "3.400", "80 AD · 15 % robo de vida", "Sustain y escudo contra poke o desgaste."],
+    ["Guardian Angel", "Ángel de la guarda", "3.200", "55 AD · 45 armadura · renace", "Último objeto habitual. Protege tu pelea tardía."],
+    ["Maw of Malmortius", "Fauces de Malmortius", "3.100", "60 AD · 40 RM · 15 AH", "Burst mágico que te elimina."],
+    ["Immortal Shieldbow", "Arcoescudo inmortal", "3.000", "55 AD · 25 % crítico · escudo bajo el 30 %", "Supervivencia contra burst."],
+    ["Mercurial Scimitar", "Cimitarra mercurial", "3.200", "50 AD · 35 RM · 10 % robo de vida · activa", "Una habilidad de CC decide si vives."],
+    ["Quicksilver Sash", "Fajín de mercurio", "1.300", "30 RM · activa", "Versión barata para una cadena de CC."],
+    ["Phantom Dancer", "Bailarín espectral", "2.650", "60 % VA · 25 % crítico · 12 % VM", "DPS y kiting."],
+    ["Runaan's Hurricane", "Huracán de Runaan", "2.650", "40 % VA · 25 % crítico", "Daño a varios enemigos. Sinergia con Jinx."],
+    ["Navori Flickerblade", "Hojas raudas de Navori", "2.650", "40 % VA · 25 % crítico · reduce enfriamientos", "Xayah, sobre todo si vas por detrás."],
+  ],
+
+  examples: [
+    "Eres Jinx y el rival tiene Ornn y Sejuani acumulando armadura: puede ser mejor adelantar la penetración que completar el siguiente objeto de la build más popular.",
+    "Eres Xayah, vas 6/1 y su Fizz va 9/0: subir solo tu daño no sirve si mueres al empezar. Un componente de resistencia mágica te da segundos extra de DPS.",
+  ],
+
+  rules20: [
+    ["Máximo tres campeones", "No cambies de main por perder dos partidas."],
+    ["No regales oleadas", "Oro y XP garantizados valen más que una kill hipotética."],
+    ["Identifica quién puede matarte", "Antes de la pelea, no después."],
+    ["Pega al objetivo seguro", "No hace falta llegar al carry enemigo."],
+    ["Castiga habilidades falladas", "Cuando una amenaza entra en cooldown, avanza."],
+    ["Juega en paralelo a tu support", "Evita convertir un 2v2 en un 1v2."],
+    ["Respeta los niveles 2, 3 y 6", "Antes de que suban, no después."],
+    ["No pelees dentro de una oleada grande", "Los súbditos también hacen daño."],
+    ["Haz crash antes de volver a base", "Que no te congelen la línea."],
+    ["No necesitas ganar todas las líneas", "Igualar una mala línea es una victoria."],
+    ["No intentes recuperar de golpe", "Evita encadenar muertes por desesperación."],
+    ["Llega antes a los objetivos", "Compra, empuja y rota antes de la pelea."],
+    ["No entres primero sin visión", "El error de otro no te obliga a seguirlo."],
+    ["Gasta el oro", "2.000 de oro en el inventario no pegan."],
+    ["Flash antes del CC si hace falta", "Morir con recursos disponibles es un error revisable."],
+    ["Adapta los objetos", "Contra el enemigo que realmente importa, no seis objetos copiados."],
+    ["No abandones la pelea por recibir daño", "Recolócate y vuelve si hay ventana."],
+    ["Convierte kills en objetivos", "Oleadas, torres, dragón, Nashor."],
+    ["No persigas sin propósito", "Tu tiempo también es un recurso."],
+    ["Evalúa decisiones, no resultados", "Una buena decisión puede salir mal y al revés."],
+  ],
+
+  checklist: [
+    ["Antes", ["Sé cómo quiere ganar la botlane rival", "He elegido campeón con un propósito", "Sé qué enemigos pueden matarme", "He elegido los hechizos"]],
+    ["Línea", ["Sé si puedo disputar el nivel 2", "Juego en paralelo a mi support", "Castigo habilidades falladas y last hits", "Sé qué quiero hacer con la oleada"]],
+    ["Mid game", ["Preparo los objetivos antes de que aparezcan", "Adapto los objetos a la partida", "No avanzo sin visión por zonas peligrosas"]],
+    ["Peleas", ["Sé qué habilidades enemigas respeto", "Pego al objetivo accesible", "Avanzo cuando desaparecen las amenazas", "Vuelvo a participar tras recolocarme"]],
+    ["Después", ["He identificado mi error principal"]],
+  ],
+
+  trainingPlan: [
+    ["1-10", "Fundamentos", "Jinx y Miss Fortune. Farmeo, nivel 2, posición respecto al support y resets."],
+    ["11-25", "Trading", "Miss Fortune. Castiga last hits, habilidades falladas y ventajas de nivel."],
+    ["26-40", "Macro", "Jinx. CS en mid game, rotaciones, compras y preparación de objetivos."],
+    ["41-50", "Teamfights", "Jinx y Xayah. Identifica amenazas, aumenta el tiempo de daño y revisa peleas pasivas."],
+    ["51-60", "Consistencia", "Elige entre los tres, adapta objetos y comprueba qué problemas siguen apareciendo."],
+  ],
+
+  deathTypes: [
+    ["Mecánica", "Practica kiting, habilidades y Flash."],
+    ["Falta de visión", "Revisa rutas y posición enemiga."],
+    ["Exceso de agresividad", "Respeta habilidades y superioridad numérica."],
+    ["Mala anticipación", "Prepara objetivos y desplazamientos antes."],
+    ["Mala economía", "Compra antes de pelear."],
+    ["Seguir un error de equipo", "Aprende a abandonar malas jugadas."],
+  ],
+
+  links: [
+    ["Riot · notas de parche", "https://www.leagueoflegends.com/es-es/news/tags/patch-notes/"],
+    ["Skill-Capped · builds ADC", "https://www.skill-capped.com/lol/guides/builds/jinx/adc"],
+    ["Lolalytics", "https://lolalytics.com/"],
+    ["U.GG · tier list ADC", "https://u.gg/lol/adc-tier-list"],
+    ["OP.GG · historial", "https://www.op.gg/"],
+    ["Wiki de LoL · habilidades y objetos", "https://wiki.leagueoflegends.com/"],
+    ["Mobalytics · control de oleadas", "https://mobalytics.gg/lol/guides/wave-management"],
+    ["xFSN Saber · coaching ADC", "https://www.youtube.com/results?search_query=xFSN+Saber+ADC+laning+coaching"],
+  ],
+};
