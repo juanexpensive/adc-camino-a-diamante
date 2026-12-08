@@ -76,7 +76,7 @@
   }
   function renderRanking() {
     const score = { ...D.baseScore };
-    const notes = { jinx: [], missfortune: [], xayah: [] };
+    const notes = Object.fromEntries(Object.keys(score).map((id) => [id, []]));
     for (const r of D.rules) {
       const hit = (r.e && S.enemy.includes(r.e)) || (r.s && S.support === r.s);
       if (!hit) continue;

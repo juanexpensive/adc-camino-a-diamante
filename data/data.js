@@ -10,7 +10,7 @@ window.ADC = {
     jinx: {
       name: "Jinx",
       role: "Hipercarry · daño sostenido · resets",
-      share: "60 %",
+      share: "45 %",
       win: "Llega a las peleas con tus objetos, consigue la primera baja segura y deja que la pasiva haga el resto.",
       stats: "Tier S · 51,1 % WR (Skill-Capped) y 52,8 % (Lolalytics) en Emerald+ · sin cambios en 26.24",
       plans: {
@@ -51,7 +51,7 @@ window.ADC = {
     missfortune: {
       name: "Miss Fortune",
       role: "Lane bully · área · R en peleas agrupadas",
-      share: "25 %",
+      share: "20 %",
       win: "Gana la línea con trades de básico → Q → básico, convierte la ventaja en torres y usa la R con CC aliado o con las amenazas gastadas.",
       stats: "Tier S · 51,1 % WR (Skill-Capped) y 51,5 % (Lexu) en Emerald+ · A en Diamond · sin cambios en 26.24",
       plans: {
@@ -127,10 +127,51 @@ window.ADC = {
         ],
       },
     },
+
+    ashe: {
+      name: "Ashe",
+      role: "Utilidad · control · picks con la R",
+      share: "20 %",
+      win: "Ralentiza, ve antes que el rival y usa la R para iniciar o cazar. Gana con control y superioridad numérica, no con daño bruto.",
+      stats: "Tier B · 50,1 % WR en Emerald+ y 49,7 % en Diamond (Skill-Capped, 26.23). El pick más débil del grupo: elígela por la composición, no por inercia",
+      plans: {
+        ahead: ["Niega espacio", "Ralentiza con la pasiva, empuja y roba visión con la E. Cada baja segura vale una torre: convierte la ventaja en mapa."],
+        even: ["Crea oportunidades", "Pokea con la W, mantén la pasiva activa y busca la R cuando el equipo pueda seguir. Tu valor es la iniciación, no el DPS puro."],
+        behind: ["Aporta utilidad", "Farmea seguro, usa la E para ver amenazas y espera a que alguien se acerque. Una R bien puesta cambia la pelea aunque vayas por detrás."],
+      },
+      abilities: [
+        ["Pasiva", "Tus ataques ralentizan y pegan más a los ralentizados. Mantenla activa en cada intercambio."],
+        ["Q", "Aumenta la velocidad de ataque. Úsala al empezar la pelea y cuando persigas o hagas kiting."],
+        ["W", "Poke de rango en cono con ralentización. Úsala para castigar last hits y frenar entradas."],
+        ["E", "Explorador: revela zonas lejanas. Úsala antes de cada objetivo y para comprobar flancos."],
+        ["R", "Aturde a distancia. Úsala para iniciar, cazar un carry aislado o cortar el engage rival."],
+      ],
+      supports: [
+        ["Braum", "Dúo clásico: tu ralentización activa su pasiva."],
+        ["Karma · Seraphine", "Poke de rango y control de oleada."],
+        ["Nautilus · Leona", "Con CC aliado, tu R completa la kill."],
+        ["Milio", "Protección y rango extra para hacer kiting."],
+      ],
+      risk: "Jugarla como un hipercarry sin presión temprana. Sin una R acertada eres débil en daño.",
+      rule: "Si no puedes ganar por daño bruto, gana con control, información y superioridad numérica.",
+      weak: "Sin escape ni movilidad. Lanza la R con un compañero cerca; sufre contra asesinos y dive.",
+      build: {
+        start: "Doran's Bow + 2 pociones (Doran's Blade contra mucha presión temprana)",
+        runes: "Lethal Tempo · Approach Velocity · Cash Back",
+        summs: "Flash + Barrier (Ghost o Cleanse como alternativa)",
+        skill: "W > Q > E",
+        core: ["Hexoptics C44", "Berserker's Greaves", "Phantom Dancer"],
+        later: [
+          ["4.º", "Infinity Edge. Stormrazor si el rival tiene backline vulnerable al dive."],
+          ["5.º", "Recuerdos de lord Dominik."],
+          ["6.º", "Ángel de la guarda · Cimitarra mercurial contra mucho CC."],
+        ],
+      },
+    },
   },
 
   /* Champion selector: each rule adds/subtracts points to a champion. */
-  baseScore: { jinx: 3, missfortune: 2, xayah: 2 },
+  baseScore: { jinx: 3, missfortune: 2, xayah: 2, ashe: 1 },
   picks: {
     enemy: [
       ["dive", "Asesinos / dive"],
@@ -162,6 +203,12 @@ window.ADC = {
     { c: "jinx", s: "peel", d: 2, t: "El peel protege tu DPS: es el dúo para escalar." },
     { c: "missfortune", s: "peel", d: 1, t: "El peel te deja canalizar la R con seguridad." },
     { c: "missfortune", s: "poke", d: 1, t: "Presión de rango más tu Q: línea agresiva." },
+    { c: "ashe", e: "dive", d: -1, t: "Sin escape: un dive que te alcance te mata antes de lanzar la R." },
+    { c: "ashe", e: "poke", d: 1, t: "Tu W y tu rango contestan al poke; las ralentizaciones frenan su avance." },
+    { c: "ashe", e: "tank", d: -1, t: "Poco daño bruto contra frontlines." },
+    { c: "ashe", s: "engage", d: 2, t: "Tu R completa la kill del engage de tu support." },
+    { c: "ashe", s: "peel", d: 2, t: "Braum, Milio o Janna: peel y control, tu tipo de juego." },
+    { c: "ashe", s: "poke", d: 2, t: "Karma o Seraphine: poke de rango y control de línea." },
   ],
 
   /* 2v2 laning matrix: our -> their */
@@ -266,7 +313,7 @@ window.ADC = {
   ],
 
   rules20: [
-    ["Máximo tres campeones", "No cambies de main por perder dos partidas."],
+    ["Pocos campeones", "Jinx de base; los demás, por una razón. No cambies de main por perder dos partidas."],
     ["No regales oleadas", "Oro y XP garantizados valen más que una kill hipotética."],
     ["Identifica quién puede matarte", "Antes de la pelea, no después."],
     ["Pega al objetivo seguro", "No hace falta llegar al carry enemigo."],
@@ -300,8 +347,8 @@ window.ADC = {
     ["1-10", "Fundamentos", "Jinx y Miss Fortune. Farmeo, nivel 2, posición respecto al support y resets."],
     ["11-25", "Trading", "Miss Fortune. Castiga last hits, habilidades falladas y ventajas de nivel."],
     ["26-40", "Macro", "Jinx. CS en mid game, rotaciones, compras y preparación de objetivos."],
-    ["41-50", "Teamfights", "Jinx y Xayah. Identifica amenazas, aumenta el tiempo de daño y revisa peleas pasivas."],
-    ["51-60", "Consistencia", "Elige entre los tres, adapta objetos y comprueba qué problemas siguen apareciendo."],
+    ["41-50", "Teamfights", "Jinx, Xayah y Ashe. Identifica amenazas, aumenta el tiempo de daño y revisa peleas pasivas."],
+    ["51-60", "Consistencia", "Elige entre los cuatro, adapta objetos y comprueba qué problemas siguen apareciendo."],
   ],
 
   deathTypes: [

@@ -83,18 +83,19 @@ Fuentes: Skill-Capped, Lolalytics vía unplayed.gg, Lexu (Emerald y Diamond), pr
 | Kai'Sa | 49,6-51,5 % | A-D | 49,7 % | Más jugada; nerf en 26.24 |
 | Caitlyn, Ezreal | 47-48 % | D | 47-48 % | Evitar |
 
-### Decisión: Jinx + Xayah + Miss Fortune (Ashe sale)
+### Decisión: Jinx + Miss Fortune + Xayah + Ashe (Jhin queda fuera)
 
-- **Jinx (60 %)** se mantiene: está en S, es la opción más segura y obliga a trabajar posicionamiento y kiting.
+- **Jinx (45 %)** se mantiene: está en S, es la opción más segura y obliga a trabajar posicionamiento y kiting.
 - **Xayah (15 %)** se mantiene: top winrate tanto en Emerald como en Diamond, y cubre el hueco contra dive/asesinos. El nerf de 26.24 es pequeño.
-- **Miss Fortune (25 %)** sustituye a Ashe: Ashe estaba pensada para corregir la inseguridad en línea, pero está en B (50,1 %) y exige acertar flechas. MF es el lane bully clásico: el patrón básico → Q → básico enseña exactamente a castigar y retirarse, que es el problema del jugador, y tiene tier S.
-- **Suplentes** (no incluidos en la web para no inflar el contenido): Ashe si se quiere utilidad y control; Jhin como pick a ciegas. Se descartó Jhin como main por su cadencia de disparo, que no trabaja el daño sostenido ni el kiting.
+- **Miss Fortune (20 %)** entra por el patrón básico → Q → básico, que enseña a castigar y retirarse (el problema del jugador), y tiene tier S.
+- **Ashe (20 %)** se mantiene por petición del jugador, como pick de utilidad y control. Es la más débil estadísticamente (B, 50,1 % Emerald+, 49,7 % Diamond) y exige acertar la R, así que el selector la sube solo con supports de engage, peel o poke y le resta contra dive. Build y runas de Skill-Capped 26.23.
+- **Jhin** (mejor pick a ciegas según unplayed.gg, 50,4-51,8 %) se descartó por decisión del jugador y por su cadencia de disparo, que no trabaja el daño sostenido ni el kiting.
 - Riesgo de MF según Skill-Capped: matchups difíciles contra Zeri (47,6 %), Twitch y Smolder. Se indica en la ficha del campeón.
 
 ## 6. Correcciones de contenido respecto a la v1/v3
 
 - Se eliminó la afirmación "Limpiar no elimina supresiones, Fajín de mercurio sí": las páginas de lockit.gg (26.23) describen Quicksilver Sash y Mercurial Scimitar como "elimina todo el CC excepto lo que te lanza por los aires", sin distinguir supresiones. Ahora el texto dice eso y remite a la wiki para un CC concreto.
-- Se sustituyó Ashe por Miss Fortune en el selector, las composiciones, el plan de 60 partidas y las reglas.
+- Se añadió Miss Fortune junto a Jinx, Xayah y Ashe en el selector, las composiciones, el plan de 60 partidas y las reglas.
 - Se actualizaron costes y estadísticas de objetos con lockit.gg (26.23). **Conflicto resuelto**: Infinity Edge cuesta 3.500 g con 75 AD y 30 % de daño crítico en 26.23 (el artículo de dodge.gg de marzo daba 3.400 g / 70 AD; está desactualizado).
 - Builds actualizadas a Skill-Capped 26.23: Hexoptics C44, Essence Reaver, Navori de 4.º en Xayah, The Collector en MF, etc.
 
